@@ -172,7 +172,7 @@ const read = () => { const r = sec.getBoundingClientRect(); prog = clamp(-r.top 
 addEventListener('scroll', read, { passive: true });
 addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
 function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; narrow = W < 760; }
-addEventListener('resize', size);
+addEventListener('resize', size); new ResizeObserver(size).observe(cv);
 
 function draw(p, time) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -408,7 +408,7 @@ size(); read(); sp = prog;
   const t0 = words[i].t, t1 = i + 1 < words.length ? words[i + 1].t : 1, lp = clamp((sp - t0) / (t1 - t0));
   wordEl.style.setProperty('--lp', lp.toFixed(3));
   const dk = 1 - easeIO(seg(sp, .1, .3)); sec.style.setProperty('--dk', dk.toFixed(3));
-  const lt = dk < .5; if (lt !== sec.classList.contains('lightbg')) { sec.classList.toggle('lightbg', lt); sec.dataset.theme = lt ? 'light' : 'dark'; }
+  const lt = dk < .5; if (lt !== sec.classList.contains('lightbg')) { sec.classList.toggle('lightbg', lt); sec.dataset.theme = lt ? 'light' : 'dark'; dispatchEvent(new Event('scroll')); }
   bar.style.transform = `scaleX(${sp})`;
   sec.classList.toggle('end', sp > .93);
 })();
