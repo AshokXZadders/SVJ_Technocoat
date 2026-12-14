@@ -177,6 +177,19 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
   </div>
   <p class="ring-hint">drag to explore</p>
 </section>
+<section class="room" id="room" data-theme="dark">
+  <div class="rk-stick">
+    <canvas aria-label="Illustration: a blueprint floor plan tilts into a 3D room that is furnished piece by piece: dining table, chairs, tableware, pendant light, jali screens and gold patti strips"></canvas>
+    <div class="rk-ui">
+      <span class="br">from plan to room · keep scrolling</span>
+      <div class="rk-word" aria-live="polite"></div>
+      <p class="rk-sub"></p>
+      <a class="btn goldb rk-cta" href="contact.html">Design your room with SVJ <span class="arr">→</span></a>
+      <div class="rk-foot"><ol class="rk-steps"><li>Plan</li><li>Raise</li><li>Table</li><li>Seat</li><li>Set</li><li>Light</li><li>Jali</li><li>Patti</li><li>Elegant</li></ol><span class="rk-count"></span></div>
+    </div>
+    <div class="rk-bar"><i></i></div>
+  </div>
+</section>
 {old('hero').replace('<section class="hero" id="hero" data-theme="dark" data-name="">', '<section class="hero" id="hero" data-theme="dark">')}
 {old('statement').replace(' data-name="— what we do"', '')}
 <section class="sec paper2 stack-sec" id="stack" data-theme="light">
@@ -216,7 +229,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
 {old('colour').replace(' data-name="— the finishes"', '').replace('</section>', '<div class="wrap" style="margin-top:5vh"><a class="btn solid rv" href="pvd-coating.html">Explore every finish <span class="arr">→</span></a></div></section>', 1)}
 {films('brand,pvd,laser')}
 {cta()}
-''' + footer(())
+''' + footer(('room.js',))
 
 # ============================== PVD ==============================
 fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frames, railings, fittings and hospitality interiors.'),

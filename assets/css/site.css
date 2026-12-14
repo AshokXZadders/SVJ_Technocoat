@@ -310,3 +310,42 @@ footer:hover .f-word{color:#2d2a25}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .paper .furn-pts p{color:var(--ink2)}.paper .furn-pts .label{color:var(--gold)}.paper .furn-pts h3{color:var(--ink)}
+
+/* ---------- Plan → Room (illustrated, scroll-driven) ---------- */
+.room{position:relative;height:1000vh;--dk:1;--lp:0}
+.rk-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.room canvas{position:absolute;inset:0;width:100%;height:100%}
+.rk-ui{position:absolute;inset:0;pointer-events:none;padding:110px var(--pad) clamp(26px,5vh,46px);display:flex;flex-direction:column;color:#efe9df;transition:color .5s}
+.room.lightbg .rk-ui{color:#191814}
+.rk-ui .br{color:inherit;opacity:.6}
+.rk-word{font-size:clamp(64px,10.5vw,190px);font-weight:800;line-height:.86;letter-spacing:-.045em;margin-top:3vh;white-space:nowrap;
+  font-stretch:calc(70% + 55% * var(--lp));transition:color .4s}
+.rk-word span{display:inline-block;transform-origin:50% 100%}
+.rk-word.go span{animation:kin 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k) * 45ms)}
+@keyframes kin{0%{opacity:0;transform:translateY(55%) rotate(9deg) scaleY(1.5);font-weight:100}60%{opacity:1}100%{transform:none;font-weight:800}}
+.rk-word.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em;font-stretch:100%;color:#b8883a}
+.rk-word.serif.go span{animation-name:kinS}
+@keyframes kinS{0%{opacity:0;transform:translateY(40%) skewX(-12deg);filter:blur(6px)}100%{transform:none;filter:none}}
+.rk-sub{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,34px);line-height:1.15;margin-top:2.6vh;max-width:15em}
+.rk-sub.go{animation:subIn .8s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes subIn{from{opacity:0;transform:translateY(14px);letter-spacing:.06em}}
+.rk-foot{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:18px}
+.rk-steps{list-style:none;display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em}
+.rk-steps li{opacity:.4;transition:opacity .3s,color .3s}
+.rk-steps li.done{opacity:.75}
+.rk-steps li.on{opacity:1;color:#c9953f}
+.rk-count{font-family:var(--mono);font-size:12px;opacity:.7}
+.rk-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:16px;height:1px;background:currentColor;opacity:.25}
+.rk-bar i{display:block;height:100%;background:#c9953f;transform-origin:left;transform:scaleX(0)}
+.rk-ui .rk-cta{pointer-events:auto;align-self:flex-start;margin-top:3vh;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.room.end .rk-cta{opacity:1;transform:none}
+@media (max-width:760px){.room{height:800vh}.rk-word{font-size:17vw}.rk-steps{display:none}.rk-ui{padding-top:96px}}
+
+/* ---------- kinetic headings (site-wide) ---------- */
+.kin .kw{display:inline-block;white-space:nowrap}
+.kin .kl{display:inline-block;opacity:0;transform:translateY(.32em);font-stretch:62%;font-weight:200;
+  transition:font-stretch 1s cubic-bezier(.2,.8,.2,1),font-weight 1s cubic-bezier(.2,.8,.2,1),opacity .6s,transform 1s cubic-bezier(.2,.8,.2,1);
+  transition-delay:calc(min(var(--k), 36) * 22ms)}
+.kin.kin-in .kl{opacity:1;transform:none;font-stretch:inherit;font-weight:inherit}
+.kin.live .kl{transition:font-stretch .35s ease-out,font-weight .35s ease-out;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.kin .kl{opacity:1;transform:none;font-stretch:inherit;font-weight:inherit;transition:none}}

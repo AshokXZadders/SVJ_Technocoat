@@ -270,6 +270,37 @@ if (qb) {
   });
 }
 
+
+/* ---------- kinetic headings: letters arrive condensed & light, settle wide & bold; big ones react to the cursor ---------- */
+if (!reduce) {
+  const kio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('kin-in'); kio.unobserve(e.target); setTimeout(() => e.target.classList.add('live'), 1800); } }), { threshold: .3 });
+  $$('.h-xl, .h-l, .phero h1, .sec-top h2').forEach(el => {
+    if (el.closest('.ring-sec') || el.closest('.room')) return;
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    let k = 0;
+    (function walk(n) {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach(tok => {
+            if (!tok) return; if (/^\s+$/.test(tok)) { frag.append(tok); return; }
+            const w = document.createElement('span'); w.className = 'kw'; w.setAttribute('aria-hidden', 'true');
+            [...tok].forEach(ch => { const s = document.createElement('span'); s.className = 'kl'; s.style.setProperty('--k', k++); s.textContent = ch; w.append(s); });
+            frag.append(w);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && !c.classList.contains('pct')) walk(c);
+      });
+    })(el);
+    el.classList.add('kin'); kio.observe(el);
+    if (fine && (el.matches('.h-xl, .phero h1'))) {
+      const ls = $$('.kl', el);
+      el.addEventListener('pointermove', e => { if (!el.classList.contains('live')) return; ls.forEach(l => { if (l.closest('.serif')) return; const r = l.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)) + Math.abs(e.clientY - (r.top + r.height / 2)) * .5, t = Math.max(0, 1 - d / 220); l.style.fontStretch = (100 + 25 * t) + '%'; l.style.fontWeight = Math.round(500 + 350 * t); }); });
+      el.addEventListener('pointerleave', () => ls.forEach(l => { l.style.fontStretch = ''; l.style.fontWeight = ''; }));
+    }
+  });
+}
+
 /* ---------- marquee: duplicate content for a seamless loop ---------- */
 $$('.marq-t').forEach(t => { t.innerHTML += t.innerHTML; });
 
