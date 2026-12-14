@@ -275,7 +275,7 @@ if (qb) {
 if (!reduce) {
   const kio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('kin-in'); kio.unobserve(e.target); setTimeout(() => e.target.classList.add('live'), 1800); } }), { threshold: .3 });
   $$('.h-xl, .h-l, .phero h1, .sec-top h2').forEach(el => {
-    if (el.closest('.ring-sec') || el.closest('.room') || (el.matches('.phero h1') && window.WebGLRenderingContext && !reduce)) return;
+    if (el.closest('.ring-sec') || el.closest('.room')) return;
     el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
     let k = 0;
     (function walk(n) {
