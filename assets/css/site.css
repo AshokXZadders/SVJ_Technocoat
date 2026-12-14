@@ -312,7 +312,7 @@ footer:hover .f-word{color:#2d2a25}
 .paper .furn-pts p{color:var(--ink2)}.paper .furn-pts .label{color:var(--gold)}.paper .furn-pts h3{color:var(--ink)}
 
 /* ---------- Plan → Room (illustrated, scroll-driven) ---------- */
-.room{position:relative;height:1000vh;--dk:1;--lp:0}
+.room{position:relative;height:640vh;--dk:1;--lp:0}
 .rk-stick{position:sticky;top:0;height:100svh;overflow:hidden}
 .room canvas{position:absolute;inset:0;width:100%;height:100%}
 .rk-ui{position:absolute;inset:0;pointer-events:none;padding:110px var(--pad) clamp(26px,5vh,46px);display:flex;flex-direction:column;color:#efe9df;transition:color .5s}
@@ -339,7 +339,7 @@ footer:hover .f-word{color:#2d2a25}
 .rk-bar i{display:block;height:100%;background:#c9953f;transform-origin:left;transform:scaleX(0)}
 .rk-ui .rk-cta{pointer-events:auto;align-self:flex-start;margin-top:3vh;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
 .room.end .rk-cta{opacity:1;transform:none}
-@media (max-width:760px){.room{height:800vh}.rk-word{font-size:17vw}.rk-steps{display:none}.rk-ui{padding-top:96px}}
+@media (max-width:760px){.room{height:560vh}.rk-word{font-size:17vw}.rk-steps{display:none}.rk-ui{padding-top:96px}}
 
 /* ---------- kinetic headings (site-wide) ---------- */
 .kin .kw{display:inline-block;white-space:nowrap}
