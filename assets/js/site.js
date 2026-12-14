@@ -100,7 +100,7 @@ if (ringSec && window.SVJ_WORK) {
   const titleEl = $('#ringTitle'), capEl = $('#ringCap'), countEl = $('#ringCount');
   let cw, ch, R;
   function geo() {
-    cw = Math.round(innerWidth < 700 ? innerWidth * .44 : clamp(innerWidth * .15, 150, 250)); ch = Math.round(cw * 1.25);
+    cw = Math.round(innerWidth < 700 ? innerWidth * .44 : clamp(innerWidth * .165, 170, 290)); ch = Math.round(cw * 1.25);
     R = Math.round((cw + 34) * N / (2 * Math.PI));
     ring.style.setProperty('--cw', cw + 'px'); ring.style.setProperty('--ch', ch + 'px');
     $$('.card', ring).forEach((c, i) => c.style.transform = `rotateY(${i * 360 / N}deg) translateZ(${-R}px)`);
