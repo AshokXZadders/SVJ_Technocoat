@@ -349,3 +349,10 @@ footer:hover .f-word{color:#2d2a25}
 .kin.kin-in .kl{opacity:1;transform:none;font-stretch:inherit;font-weight:inherit}
 .kin.live .kl{transition:font-stretch .35s ease-out,font-weight .35s ease-out;transition-delay:0s}
 @media (prefers-reduced-motion:reduce){.kin .kl{opacity:1;transform:none;font-stretch:inherit;font-weight:inherit;transition:none}}
+
+/* ---------- liquid PVD type (WebGL) ---------- */
+.lq-c{position:absolute;pointer-events:none;z-index:1}
+.lq-on{-webkit-text-fill-color:transparent}
+.lq-on .serif{-webkit-text-fill-color:currentColor}
+.mega.lq-on{background:none!important}
+.ring-title.lq-on{font-weight:760}
