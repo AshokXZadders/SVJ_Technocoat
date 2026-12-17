@@ -1,6 +1,6 @@
 /* SVJ Technocoat — gallery data. Photos are served from svjtechnocoat.com's own media library.
    c = category · t = caption · w/h = pixel size (used to reserve space so the grid doesn't jump). */
-window.SVJ_BASE = 'https://www.svjtechnocoat.com/wp-content/uploads/';
+window.SVJ_BASE = 'assets/work/';   // photos are hosted with the site (the old site's bot check blocks hotlinking)
 window.SVJ_CATS = {
   furniture: 'Tables & consoles',
   seating: 'Chairs & stools',
@@ -135,4 +135,4 @@ window.SVJ_VIDEOS = [
   ['WIemHf-G36w', 'The art of PVD coating: dining table edition', 'furniture'],
   ['Wc7QsJbgNo8', 'PVD-coated dining tables: modern luxury', 'furniture']
 ];
-window.svjImg = f => window.SVJ_BASE + f;
+window.svjImg = f => window.SVJ_BASE + f.replace(/\//g, '-').replace(/\.(jpe?g|png)$/i, '.webp');
