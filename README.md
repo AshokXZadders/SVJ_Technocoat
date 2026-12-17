@@ -14,6 +14,6 @@ Live at https://ashokxzadders.github.io/SVJ_Technocoat/
 | `assets/img/` | Blender renders + SVJ logo |
 
 ## Good to know
-- Gallery photos and the catalogue PDF load from **svjtechnocoat.com**'s media library. Keep that library online (or copy the files into `assets/img/` and change `SVJ_BASE` in `work.js`).
+- Gallery photos (112, WebP, max 1400 px) live in `assets/work/`, named from the old upload path (`2026/06/gal-139.jpeg` → `2026-06-gal-139.webp`). Only the catalogue PDF still links to svjtechnocoat.com.
 - The quote form opens WhatsApp (+91 96381 03000) with the enquiry pre-filled — no server needed.
 - Figures (500+ projects, 100+ brands, 15+ finishes, 25 countries, 0.1 mm) are taken from the current svjtechnocoat.com.
