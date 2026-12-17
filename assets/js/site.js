@@ -126,7 +126,7 @@ if (ringSec && window.SVJ_WORK) {
     cards.forEach((c, i) => { let a = ((i * 360 / N + ang) % 360 + 540) % 360 - 180; const d = Math.abs(a); if (d < bd) { bd = d; best = i; } c.style.filter = `brightness(${.45 + .55 * Math.cos(a * Math.PI / 180) ** 2})`; });
     if (best !== cur) {
       cur = best; const w = items[cur];
-      countEl.innerHTML = `${String(cur + 1).padStart(2, '0')}<i>/</i>${String(N).padStart(2, '0')}`;
+      if (countEl) countEl.innerHTML = `${String(cur + 1).padStart(2, '0')}<i>/</i>${String(N).padStart(2, '0')}`;
       titleEl.firstChild.textContent = w[2];
       capEl.innerHTML = `<b>${esc(SVJ_CATS[w[1]])}</b>SVJ Technocoat · Surat`;
       lis.forEach((l, i) => l.classList.toggle('on', i === cur));

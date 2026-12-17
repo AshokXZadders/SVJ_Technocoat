@@ -81,12 +81,16 @@ function circle({ C, A, R, h, off = 0, mode = 'cyl', g, d0, d1, b = 1, words, ga
     t += dt + h * gap / R * (1 + rnd() * 2);
   }
 }
-function band({ C, A, R, hw, rows, h, g, d0, d1, b, mode = 'cyl' }) {
+function band({ C, A, R, hw, rows, h, g, d0, d1, b, mode = 'cyl', th = .022 }) {
   rows = Math.max(rows || 0, Math.floor(2 * hw / (h * 1.18)));
-  for (let i = 0; i < rows; i++) {
-    const s = rows === 1 ? 0 : lerp(-hw + h / 2, hw - h / 2, i / (rows - 1));
-    if (mode === 'cyl') circle({ C, A, R, h, off: s, g, d0, d1, b, startAt: rnd() * 6.28 });
-    else circle({ C, A, R: R + s, h, mode: 'flat', g, d0, d1, b, startAt: rnd() * 6.28 });
+  const a = A.clone().normalize();
+  for (const face of [0, 1]) {            // front and back face of the metal strip, so each ring has thickness
+    for (let i = 0; i < rows; i++) {
+      const s = rows === 1 ? 0 : lerp(-hw + h / 2, hw - h / 2, i / (rows - 1));
+      if (mode === 'cyl') circle({ C, A, R: R - face * th, h, off: s, g, d0, d1, b: b * (face ? .7 : 1), startAt: rnd() * 6.28 });
+      else circle({ C: C.clone().addScaledVector(a, face ? th : 0), A, R: R + s, h, mode: 'flat', g, d0, d1, b: b * (face ? .7 : 1), startAt: rnd() * 6.28 });
+    }
+    // the strip's edges: a thin line of words along each rim
   }
 }
 function rod({ P0, P1, r, rows, h, g, d0, d1, b = 1 }) {
@@ -171,7 +175,7 @@ function makeMesh() {
     vertexShader: `
       attribute vec3 iPos, iAx, iAy, iStart; attribute vec4 iUv, iMeta;
       uniform float uP, uTime; uniform mat4 uG0, uG1, uG2; uniform vec3 uFocus; uniform float uFocusK, uCZ;
-      varying vec2 vUv; varying float vA; varying float vE; varying float vR;
+      varying vec2 vUv; varying float vA; varying float vE; varying float vR; varying float vB;
       void main(){
         float a = smoothstep(iMeta.y, iMeta.y + .085, uP);
         float e = a * a * (3. - 2. * a);
@@ -185,17 +189,23 @@ function makeMesh() {
         vec3 pos = c + position.x * ax + position.y * ay;
         vUv = mix(iUv.xy, iUv.zw, uv);
         vec4 mv = modelViewMatrix * vec4(pos, 1.);
-        float near = smoothstep(-1.1, .9, mv.z - uCZ);           // words behind the sphere are dimmer
-        vA = iMeta.z * mix(.36 + .3 * iMeta.w, 1.0 + 1.0 * near, e);
+        float near = smoothstep(-1.2, 1.0, mv.z - uCZ);           // 0 = far side of the sphere, 1 = nearest
+        vec3 n = normalize(cross(ax1, ay1)), toCam = normalize(cameraPosition - p1);
+        float facing = abs(dot(n, toCam));                         // edge-on words fall dark, like light on a curved strip
+        float key = .55 + .45 * abs(dot(n, normalize(vec3(-.5, .7, .6))));
+        float lit = mix(.12, 1., pow(facing, .8)) * key;
+        float depthK = mix(.16, 1.35, near * near);
+        vA = iMeta.z * mix(.36 + .3 * iMeta.w, 2.1 * lit * depthK, e);
+        vB = (1. - near) * 2.2 * e;                                // soft focus on the far side
         vA *= 1. - uFocusK * .45 * (1. - exp(-distance(p1, uFocus) * 3.));
         vE = e; vR = iMeta.w;
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
       uniform sampler2D uAtlas; uniform float uGlow;
-      varying vec2 vUv; varying float vA; varying float vE; varying float vR;
+      varying vec2 vUv; varying float vA; varying float vE; varying float vR; varying float vB;
       void main(){
-        float raw = texture2D(uAtlas, vUv).r;
+        float raw = texture2D(uAtlas, vUv, vB).r;
         float mn = clamp(log2(max(fwidth(vUv.x) * 2048., fwidth(vUv.y) * 2048.)) * .6, 0., 1.);   // 0 = sharp close-up, 1 = tiny & far
         float t = mix(smoothstep(.12, .75, raw), min(1., raw * 2.6), mn);
         if (t < .01) discard;
@@ -210,7 +220,7 @@ function makeMesh() {
   mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
 }
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(32, 1, .02, 60);
+const camera = new THREE.PerspectiveCamera(40, 1, .02, 60);
 makeMesh();
 const TOTAL = inst.length, DELAYS = inst.map(q => q.d);
 const placed = p => { let lo = 0, hi = DELAYS.length; while (lo < hi) { const m = (lo + hi) >> 1; if (DELAYS[m] + .085 <= p) lo = m + 1; else hi = m; } return lo; };
@@ -265,7 +275,6 @@ function setWord(i) {
   wordEl.setAttribute('aria-label', w); wordEl.classList.remove('go'); void wordEl.offsetWidth; wordEl.classList.add('go');
   wordEl.classList.toggle('serif', w === 'GOLD');
   subEl.textContent = words[i].s; subEl.classList.remove('go'); void subEl.offsetWidth; subEl.classList.add('go');
-  cntEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(words.length).padStart(2, '0')}`;
   dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); });
 }
 
@@ -292,7 +301,7 @@ function frame(tms) {
   const build = ease(seg(sp, .06, .46)), dive = ease(seg(sp, .6, .72)) * (1 - ease(seg(sp, .8, .93)));
   const az = lerp(-.35, .55, build) + seg(sp, .46, .62) * .9 + seg(sp, .8, 1) * .35 + smx * .25 + (reduce ? 0 : Math.sin(t * .15) * .05);
   const el = .12 + smy * -.12 + seg(sp, .46, .62) * .1;
-  const dist = lerp(8.2, narrow() ? 7.6 : 6.4, ease(seg(sp, 0, .3)));
+  const dist = lerp(6.8, narrow() ? 6.2 : 5.1, ease(seg(sp, 0, .3)));
   camPos.set(Math.sin(az) * Math.cos(el) * dist, Math.sin(el) * dist - .15, Math.cos(az) * Math.cos(el) * dist);
   look.set(0, -.15, 0);
   if (dive > 0) {
@@ -320,10 +329,8 @@ function frame(tms) {
   if (i !== cur) { cur = i; setWord(i); }
   const t0 = words[i].t, t1 = i + 1 < words.length ? words[i + 1].t : 1;
   wordEl.style.setProperty('--lp', clamp((sp - t0) / (t1 - t0)).toFixed(3));
-  if (numEl) numEl.textContent = placed(sp).toLocaleString('en-IN');
   bar.style.transform = `scaleX(${sp})`;
   sec.classList.toggle('end', sp > .9);
 }
 requestAnimationFrame(frame);
-if (numEl) sec.querySelector('.rk-num i').textContent = `of ${TOTAL.toLocaleString('en-IN')} words, set in gold`;
 }
