@@ -34,6 +34,12 @@ FIN.forEach((f, i) => ITEM.forEach((it, j) => { if ((i + j) % 2 === 0) LINES.pus
 const SHORT = ['SVJ TECHNOCOAT', 'pvd gold', 'surat', 'since 2018', 'iso 9001:2015', 'stainless steel', 'laser cut', '0.1 mm', 'vacuum chamber',
   'anti-fingerprint', 'made in surat', 'colour that stays', 'rose gold', 'champagne', 'black chrome', 'antique bronze', 'gunmetal', 'rainbow', 'copper', 'gold'];
 const STR = [...SHORT, ...LINES];                    // word cells
+const BIG = ['PVD COATING', 'FABRICATION', 'LASER CUTTING', 'GOLD', 'TUBE BENDING', 'ROSE GOLD', 'WELDING', 'BLACK CHROME', 'POLISHING', 'CHAMPAGNE',
+  'STEEL FURNITURE', 'COPPER', 'JALI SCREENS', 'ANTIQUE BRONZE', 'RAILINGS', 'GUNMETAL', 'SS FABRICATION', 'RAINBOW', 'ANTI-FINGERPRINT', 'CUTLERY', 'INTERIORS'];
+// every word glows in the finish it names; everything else in gold. [r, g, b, rainbow]
+const COL = { 'rose gold': [1, .62, .56, 0], 'antique bronze': [.78, .52, .3, 0], 'black chrome': [.4, .43, .5, 0], 'champagne': [1, .9, .74, 0],
+  'gunmetal': [.62, .65, .7, 0], 'copper': [1, .52, .36, 0], 'rainbow': [1, 1, 1, 1], 'gold': [1, .78, .4, 0] };
+const colOf = t => { t = t.toLowerCase(); for (const k of Object.keys(COL)) if (t.includes(k)) return COL[k]; return COL.gold; };
 const AW = 2048, AH = 2048, CH = 40, FS = 26;
 const atlas = document.createElement('canvas'); atlas.width = AW; atlas.height = AH;
 const ax = atlas.getContext('2d'); ax.fillStyle = '#000'; ax.fillRect(0, 0, AW, AH);
@@ -46,12 +52,12 @@ const cell = (txt, cw, big) => {
   ax.font = `${big ? 500 : 400} ${big ? FS + 4 : FS}px "JetBrains Mono", ui-monospace, monospace`;
   ax.fillText(txt, x + 4, y + CH / 2 + 1);
   const w = Math.min(cw - 8, ax.measureText(txt).width + 2);
-  CELLS.push({ u0: (x + 3) / AW, v0: 1 - (y + CH) / AH, u1: (x + 4 + w) / AW, v1: 1 - y / AH, asp: (w + 1) / CH });
+  CELLS.push({ u0: (x + 3) / AW, v0: 1 - (y + CH) / AH, u1: (x + 4 + w) / AW, v1: 1 - y / AH, asp: (w + 1) / CH, col: colOf(txt) });
   col += cw; return CELLS.length - 1;
 };
 const wordIdx = STR.map(s => cell(s, 1024));
 col = 0; row++;
-const numIdx = []; for (let n = 1; n <= 72; n++) numIdx.push(cell(String(n), 64, true));
+const bigIdx = BIG.map(w => cell(w, 340, true));
 col = 0; row++;
 const tickIdx = cell("|''''|''''|''''|''''|''''|''''|", 512);
 const atlasTex = new THREE.CanvasTexture(atlas); atlasTex.anisotropy = renderer.capabilities.getMaxAnisotropy(); atlasTex.generateMipmaps = true; atlasTex.minFilter = THREE.LinearMipmapLinearFilter;
@@ -140,7 +146,7 @@ function build() {
   // the graduated band (ecliptic), like the ruler band on the real piece
   const ecl = AXIS.clone().applyAxisAngle(V(0, 0, 1), -TILT * 1.1).applyAxisAngle(V(0, 1, 0), .4).normalize();
   const RB = .99, HB = .085;
-  circle({ C: O, A: ecl, R: RB, h: H * 1.9, off: .018, g: 1, d0: .28, d1: .38, b: 1.25, gap: 0, words: k => numIdx[k % 72], startAt: 0 });
+  circle({ C: O, A: ecl, R: RB, h: H * 1.9, off: .018, g: 1, d0: .28, d1: .38, b: 1.25, gap: 1.1, words: k => bigIdx[k % BIG.length], startAt: 0 });
   circle({ C: O, A: ecl, R: RB, h: H * .85, off: .05, g: 1, d0: .28, d1: .38, b: .9, gap: 0, words: () => tickIdx });
   circle({ C: O, A: ecl, R: RB, h: H * .85, off: -.014, g: 1, d0: .28, d1: .38, b: .9, gap: 0, words: () => tickIdx });
   for (const off of [-.033, -.047, -.061, -.075, .072, .084]) circle({ C: O, A: ecl, R: RB, h: H * .9, off, g: 1, d0: .28, d1: .38, b: .8, startAt: rnd() * 6.28 });
@@ -157,7 +163,7 @@ let mesh, geo, mat;
 function makeMesh() {
   const n = inst.length;
   geo = new THREE.InstancedBufferGeometry(); geo.index = quad.index; geo.setAttribute('position', quad.getAttribute('position')); geo.setAttribute('uv', quad.getAttribute('uv'));
-  const P = new Float32Array(n * 3), AX = new Float32Array(n * 3), AY = new Float32Array(n * 3), S = new Float32Array(n * 3), UV = new Float32Array(n * 4), M = new Float32Array(n * 4);
+  const P = new Float32Array(n * 3), AX = new Float32Array(n * 3), AY = new Float32Array(n * 3), S = new Float32Array(n * 3), UV = new Float32Array(n * 4), M = new Float32Array(n * 4), CO = new Float32Array(n * 4);
   // scattered start: horizontal "lines of code" drifting across the screen
   const lines = []; for (let y = 2.3; y > -2.3; y -= .085) lines.push({ y, z: -1.2 + rnd() * 2.2, x: -4 + rnd() * 2 });
   inst.sort((a, b) => a.d - b.d);
@@ -165,17 +171,17 @@ function makeMesh() {
     const c = CELLS[q.c], L = q.ax.length();
     P.set([q.p.x, q.p.y, q.p.z], i * 3); AX.set([q.ax.x, q.ax.y, q.ax.z], i * 3); AY.set([q.ay.x, q.ay.y, q.ay.z], i * 3);
     const ln = lines[(rnd() * lines.length) | 0]; S.set([ln.x, ln.y, ln.z], i * 3); ln.x += L * 3.2 + .03 + rnd() * .3; if (ln.x > 4) ln.x -= 8;
-    UV.set([c.u0, c.v0, c.u1, c.v1], i * 4); M.set([q.g, q.d, q.b, rnd()], i * 4);
+    UV.set([c.u0, c.v0, c.u1, c.v1], i * 4); M.set([q.g, q.d, q.b, rnd()], i * 4); CO.set(c.col, i * 4);
   });
   const IA = (a, k) => new THREE.InstancedBufferAttribute(a, k);
-  geo.setAttribute('iPos', IA(P, 3)); geo.setAttribute('iAx', IA(AX, 3)); geo.setAttribute('iAy', IA(AY, 3)); geo.setAttribute('iStart', IA(S, 3)); geo.setAttribute('iUv', IA(UV, 4)); geo.setAttribute('iMeta', IA(M, 4));
+  geo.setAttribute('iPos', IA(P, 3)); geo.setAttribute('iAx', IA(AX, 3)); geo.setAttribute('iAy', IA(AY, 3)); geo.setAttribute('iStart', IA(S, 3)); geo.setAttribute('iUv', IA(UV, 4)); geo.setAttribute('iMeta', IA(M, 4)); geo.setAttribute('iCol', IA(CO, 4));
   geo.instanceCount = n;
   if (!mat) mat = new THREE.ShaderMaterial({
     uniforms: { uAtlas: { value: atlasTex }, uP: { value: 0 }, uTime: { value: 0 }, uG0: { value: new THREE.Matrix4() }, uG1: { value: new THREE.Matrix4() }, uG2: { value: new THREE.Matrix4() }, uGlow: { value: 0 }, uFocus: { value: new THREE.Vector3(0, 0, 0) }, uFocusK: { value: 0 }, uCZ: { value: -6 } },
     vertexShader: `
-      attribute vec3 iPos, iAx, iAy, iStart; attribute vec4 iUv, iMeta;
+      attribute vec3 iPos, iAx, iAy, iStart; attribute vec4 iUv, iMeta, iCol;
       uniform float uP, uTime; uniform mat4 uG0, uG1, uG2; uniform vec3 uFocus; uniform float uFocusK, uCZ;
-      varying vec2 vUv; varying float vA; varying float vE; varying float vR; varying float vB;
+      varying vec2 vUv; varying float vA; varying float vE; varying float vR; varying float vB; varying vec4 vCol; varying float vU;
       void main(){
         float a = smoothstep(iMeta.y, iMeta.y + .085, uP);
         float e = a * a * (3. - 2. * a);
@@ -198,18 +204,19 @@ function makeMesh() {
         vA = iMeta.z * mix(.36 + .3 * iMeta.w, 2.1 * lit * depthK, e);
         vB = (1. - near) * 2.2 * e;                                // soft focus on the far side
         vA *= 1. - uFocusK * .45 * (1. - exp(-distance(p1, uFocus) * 3.));
-        vE = e; vR = iMeta.w;
+        vE = e; vR = iMeta.w; vCol = iCol; vU = uv.x;
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: `
       uniform sampler2D uAtlas; uniform float uGlow;
-      varying vec2 vUv; varying float vA; varying float vE; varying float vR; varying float vB;
+      varying vec2 vUv; varying float vA; varying float vE; varying float vR; varying float vB; varying vec4 vCol; varying float vU;
       void main(){
         float raw = texture2D(uAtlas, vUv, vB).r;
         float mn = clamp(log2(max(fwidth(vUv.x) * 2048., fwidth(vUv.y) * 2048.)) * .6, 0., 1.);   // 0 = sharp close-up, 1 = tiny & far
         float t = mix(smoothstep(.12, .75, raw), min(1., raw * 2.6), mn);
         if (t < .01) discard;
-        vec3 gold = mix(vec3(1., .78, .42), vec3(1., .9, .7), vR * .6);
+        vec3 rb = .55 + .45 * cos(6.2832 * (vec3(0., .33, .67) + vU * 1.1 + vR));
+        vec3 gold = mix(vCol.rgb, rb, vCol.a) * mix(1., 1.12, vR);
         vec3 stream = mix(vec3(.85, .55, .3), vec3(.55, .45, .38), vR);
         vec3 col = mix(stream, gold, vE) * (1. + uGlow * .2);
         gl_FragColor = vec4(col * col * t * vA, t * vA);   // squared: authored in linear light for the sRGB output
