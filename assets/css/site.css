@@ -349,3 +349,11 @@ footer:hover .f-word{color:#2d2a25}
 .kin.kin-in .kl{opacity:1;transform:none;font-stretch:inherit;font-weight:inherit}
 .kin.live .kl{transition:font-stretch .35s ease-out,font-weight .35s ease-out;transition-delay:0s}
 @media (prefers-reduced-motion:reduce){.kin .kl{opacity:1;transform:none;font-stretch:inherit;font-weight:inherit;transition:none}}
+/* ---------- armillary sphere in words ---------- */
+.room{height:700vh}
+.rk-num{font-family:var(--mono);margin-top:2.4vh;display:flex;flex-direction:column;gap:4px}
+.rk-num b{font-family:var(--sans);font-weight:500;font-size:clamp(30px,3vw,48px);letter-spacing:-.03em;color:#e8c27a;font-variant-numeric:tabular-nums;line-height:1}
+.rk-num i{font-style:normal;font-size:11.5px;opacity:.6;letter-spacing:.02em}
+.rk-word.serif{color:#e0b35c}
+.room .rk-ui{background:linear-gradient(90deg,rgba(12,10,8,.55),rgba(12,10,8,0) 46%)}
+@media (max-width:760px){.room{height:600vh}.room .rk-ui{background:linear-gradient(180deg,rgba(12,10,8,.7),rgba(12,10,8,0) 50%)}.rk-num b{font-size:26px}}
