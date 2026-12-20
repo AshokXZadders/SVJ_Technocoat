@@ -379,3 +379,6 @@ footer:hover .f-word{color:#2d2a25}
 .menu .close.glass{position:absolute;top:26px;right:var(--pad);background:rgba(255,255,255,.1);color:var(--paper)}
 @media (max-width:560px){.top.glass{padding:7px 8px 7px 16px}}
 @media (prefers-reduced-transparency:reduce){.glass{background:rgba(24,20,16,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
+
+/* ---------- seamless section changes ---------- */
+.seam{position:absolute;left:0;right:0;top:0;height:clamp(80px,14vh,170px);pointer-events:none;z-index:1}
