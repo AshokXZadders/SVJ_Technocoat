@@ -17,20 +17,6 @@
     }
   }, { passive: true });
 
-  // dock: active page, shrink while scrolling down, light/dark like the top bar
-  const dock = document.getElementById('dock'), top = document.getElementById('top');
-  if (dock) {
-    const page = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
-    dock.querySelectorAll('a[data-page]').forEach(a => a.dataset.page === page && a.setAttribute('aria-current', 'page'));
-    let y0 = scrollY;
-    const shade = () => {   // light or dark glass, from whatever section is behind the dock itself
-      const r = dock.getBoundingClientRect(), under = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find(e => !dock.contains(e));
-      const sec = under && under.closest('[data-theme]'); dock.classList.toggle('on-light', !!sec && sec.dataset.theme === 'light');
-    };
-    addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - y0) > 6) { dock.classList.toggle('mini', y > y0 && y > 200); y0 = y; } shade(); }, { passive: true });
-    shade(); setTimeout(shade, 600);
-  }
-
   // refraction (Chromium only)
   const isChromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chrom|Edge|Opera/i.test(b.brand))) || (/Chrome\//.test(navigator.userAgent) && !/Firefox|CriOS/.test(navigator.userAgent));
   if (reduce || !isChromium) return;
@@ -48,7 +34,7 @@
       const s = sdf(px + .5, py + .5), i = (py * W + px) * 4;
       let dx = 0, dy = 0;
       if (s < 0 && -s < B) {
-        const t = 1 - (-s / B), bend = t * t * (3 - 2 * t);                      // strongest right at the rim
+        const t = 1 - (-s / B), bend = t * t * t;                                  // only the last few pixels bend, like a rounded glass edge
         const gx = sdf(px + 1.5, py + .5) - sdf(px - .5, py + .5), gy = sdf(px + .5, py + 1.5) - sdf(px + .5, py - .5), gl = Math.hypot(gx, gy) || 1;
         dx = -gx / gl * bend; dy = -gy / gl * bend;                             // pull the page in from beyond the edge
       }
@@ -60,7 +46,7 @@
   function build(el) {
     const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
     const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-    const big = r.width * r.height > 400000, bezel = big ? 40 : Math.min(r.height * .5, 26), scale = big ? 60 : Math.min(48, r.height * .7);
+    const big = r.width * r.height > 400000, bezel = big ? 18 : Math.min(r.height * .32, 14), scale = big ? 22 : Math.min(16, r.height * .28);   // a thin, gentle rim; the middle stays clear
     const key = `${Math.round(r.width)}x${Math.round(r.height)}x${rad}`; if (el._lgKey === key) return; el._lgKey = key;
     const id = el._lgId || (el._lgId = 'lg' + (n++));
     let f = document.getElementById(id);
@@ -69,8 +55,8 @@
     f.setAttribute('filterUnits', 'userSpaceOnUse'); f.setAttribute('color-interpolation-filters', 'sRGB');
     f.innerHTML = `<feImage href="${lensMap(r.width, r.height, rad, bezel)}" x="0" y="0" width="${r.width}" height="${r.height}" preserveAspectRatio="none" result="m"/>
       <feDisplacementMap in="SourceGraphic" in2="m" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>`;
-    const blur = big ? 22 : el.classList.contains('dock') ? 6 : 8;
-    el.style.backdropFilter = el.style.webkitBackdropFilter = `url(#${id}) blur(${blur}px) saturate(1.8) brightness(1.06)`;
+    const blur = big ? 6 : 2.5;
+    el.style.backdropFilter = el.style.webkitBackdropFilter = `url(#${id}) blur(${blur}px) saturate(${big ? 1.3 : 1.35})`;
   }
   const ro = new ResizeObserver(es => es.forEach(e => build(e.target)));
   els.forEach(el => ro.observe(el));
