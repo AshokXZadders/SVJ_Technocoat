@@ -357,3 +357,41 @@ footer:hover .f-word{color:#2d2a25}
 .rk-word.serif{color:#e0b35c}
 .room .rk-ui{background:linear-gradient(90deg,rgba(12,10,8,.55),rgba(12,10,8,0) 46%)}
 @media (max-width:760px){.room{height:600vh}.room .rk-ui{background:linear-gradient(180deg,rgba(12,10,8,.7),rgba(12,10,8,0) 50%)}.rk-num b{font-size:26px}}
+
+/* ---------- liquid glass: top bar, menu, bottom dock ---------- */
+.glass{isolation:isolate;background:rgba(255,255,255,.06);
+  -webkit-backdrop-filter:blur(16px) saturate(1.8) brightness(1.05);backdrop-filter:blur(16px) saturate(1.8) brightness(1.05);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.2),inset -1px 0 0 rgba(255,255,255,.1),
+    inset 0 0 18px rgba(255,255,255,.05),0 0 0 .5px rgba(255,255,255,.2),0 14px 40px -14px rgba(0,0,0,.55)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(140deg,rgba(255,255,255,.26),rgba(255,255,255,0) 34%,rgba(255,255,255,0) 66%,rgba(255,255,255,.1))}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:var(--gl,0);transition:opacity .4s;
+  background:radial-gradient(160px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+/* top bar: a floating glass pill */
+.top.glass{inset:12px auto auto 50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));border-radius:999px;padding:9px 10px 9px 24px;color:var(--paper)}
+.top.glass.scrolled:not(.on-light),.top.glass.scrolled.on-light{background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(16px) saturate(1.8) brightness(1.05);backdrop-filter:blur(16px) saturate(1.8) brightness(1.05)}
+.top.glass.scrolled.on-light{background:rgba(255,255,255,.42)}
+.top.glass.on-light{color:var(--ink);background:rgba(255,255,255,.42)}
+.top.glass.on-light .nav a{opacity:.8}
+.top.glass .logo-mark{height:34px;width:auto}
+.top.glass .pill:not(.q){background:rgba(255,255,255,.12);color:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 .5px rgba(255,255,255,.2)}
+.top.glass .pill.q{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,0,0,.15)}
+/* full-screen menu: one big sheet of glass over the page */
+.menu.glass{inset:10px;border-radius:30px;background:rgba(16,13,10,.66);-webkit-backdrop-filter:blur(30px) saturate(1.9);backdrop-filter:blur(30px) saturate(1.9)}
+.menu.glass nav a{border-bottom-color:rgba(255,255,255,.12)}
+.menu .close.glass{position:absolute;top:26px;right:var(--pad);background:rgba(255,255,255,.12);color:var(--paper)}
+/* bottom dock, like a phone tab bar; shrinks while you scroll down */
+.wa{display:none}
+.dock{position:fixed;left:50%;bottom:14px;z-index:58;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;color:var(--paper);transition:transform .45s cubic-bezier(.2,.8,.2,1),padding .45s}
+.dock a{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;padding:7px 10px 6px;border-radius:999px;font-size:11.5px;font-weight:500;line-height:1;opacity:.82;transition:background .25s,opacity .25s,min-width .45s,padding .45s}
+.dock a svg{width:21px;height:21px}
+.dock a:hover{opacity:1}
+.dock a[aria-current=page]{opacity:1;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.dock .dock-wa{min-width:0;width:46px;height:46px;padding:0;justify-content:center;background:var(--gold);color:#1b160c;opacity:1;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -2px 4px rgba(0,0,0,.18)}
+.dock .dock-wa svg{width:22px;height:22px}
+.dock.mini{transform:translateX(-50%) scale(.86);bottom:10px}
+.dock.mini a span{display:none}.dock.mini a:not(.dock-wa){min-width:46px;padding:12px 10px}
+.dock.on-light{color:var(--ink);background:rgba(255,255,255,.5)}
+.dock.on-light a[aria-current=page]{background:rgba(0,0,0,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+@media (max-width:560px){.dock a{min-width:56px;padding:7px 6px 6px}.top.glass{padding:7px 8px 7px 16px}}
+@media (prefers-reduced-transparency:reduce){.glass{background:rgba(24,20,16,.92)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
