@@ -394,8 +394,8 @@ footer:hover .f-word{color:#2d2a25}
 
 /* ---------- clients: name wall ---------- */
 .clients{overflow:hidden}
-.cl-row{display:flex;width:max-content;border-top:1px solid var(--rule);padding:clamp(18px,2.6vw,34px) 0;--dur:60s}
-.cl-row.r{--dur:46s}
+.cl-row{display:flex;width:max-content;border-top:1px solid var(--rule);padding:clamp(18px,2.6vw,34px) 0;--dur:80s}
+.cl-row.r{--dur:70s}
 .cl-row:last-of-type{border-bottom:1px solid var(--rule)}
 .clients .head-row{margin-bottom:clamp(30px,6vh,64px)}
 .cl-t{display:flex;align-items:flex-end;gap:0;margin:0;padding:0;list-style:none;animation:clmove var(--dur) linear infinite}
