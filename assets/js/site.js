@@ -67,7 +67,7 @@ function onScroll() {
   const y = scrollY, H = innerHeight;
   if (word && !reduce) {
     const set = word.closest('section').getBoundingClientRect();
-    if (set.bottom > 0 && set.top < H) { const k = Math.max(0, -set.top); word.style.transform = `translate3d(0,${k * 0.38}px,0)`; obj.style.transform = `translate3d(0,${k * -0.06}px,0) scale(${1 + Math.max(0, k) / H * 0.04})`; }
+    if (set.bottom > 0 && set.top < H) { const k = Math.max(0, -set.top); word.style.transform = `translate3d(0,${k * 0.38}px,0)`;   /* the furniture cut-out stays locked to the photo, so nothing doubles */ }
   }
   if (big && stmt) {
     const r = stmt.getBoundingClientRect(), p = clamp(-r.top / (r.height - H) * 1.15), n = Math.round(p * words.length);

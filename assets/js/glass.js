@@ -35,11 +35,11 @@
       const s = sdf(px + .5, py + .5), i = (py * W + px) * 4;
       let dx = 0, dy = 0;
       if (s < 0) {
-        dx = -(px - W / 2) / (W / 2) * .16; dy = -(py - H / 2) / (H / 2) * .2;      // magnify through the middle
+        dx = -(px - W / 2) / (W / 2) * .05; dy = -(py - H / 2) / (H / 2) * .06;      // barely magnify, so things crossing the edge line up      // magnify through the middle
         if (-s < B) {
           const t = 1 - (-s / B), bend = t * t;                                    // hard bend toward the rim
           const gx = sdf(px + 1.5, py + .5) - sdf(px - .5, py + .5), gy = sdf(px + .5, py + 1.5) - sdf(px + .5, py - .5), gl = Math.hypot(gx, gy) || 1;
-          dx += -gx / gl * bend * .9; dy += -gy / gl * bend * .9;
+          dx += -gx / gl * bend * .9; dy += -gy / gl * bend * .9;             // the rim samples from just inside it (never from outside, which would show twice)
         }
       }
       d.data[i] = 128 + Math.max(-1, Math.min(1, dx)) * 127; d.data[i + 1] = 128 + Math.max(-1, Math.min(1, dy)) * 127; d.data[i + 2] = 128; d.data[i + 3] = 255;
@@ -50,7 +50,7 @@
   function build(el) {
     const r = el.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
     const rad = parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0;
-    const big = r.width * r.height > 400000, bezel = big ? 60 : Math.min(r.height * .45, 30), scale = big ? 90 : Math.min(80, r.height * 1.1);
+    const big = r.width * r.height > 400000, bezel = big ? 60 : Math.min(r.height * .45, 30), scale = big ? 34 : Math.min(22, r.height * .36);   // small enough that nothing repeats across the rim
     const key = `${Math.round(r.width)}x${Math.round(r.height)}x${rad}`; if (el._lgKey === key) return; el._lgKey = key;
     const id = el._lgId || (el._lgId = 'lg' + (n++));
     let f = document.getElementById(id);
@@ -61,7 +61,7 @@
     f.innerHTML = `<feImage href="${lensMap(r.width, r.height, rad, bezel)}" x="0" y="0" width="${r.width}" height="${r.height}" preserveAspectRatio="none" result="lens"/>
       <feTurbulence type="fractalNoise" baseFrequency="${(big ? .004 : .009).toFixed(4)} ${(big ? .006 : .02).toFixed(4)}" numOctaves="2" seed="7" result="wave0"/>
       <feGaussianBlur in="wave0" stdDeviation="${big ? 6 : 3}" result="wave"/>
-      <feComposite in="lens" in2="wave" operator="arithmetic" k1="0" k2=".7" k3=".3" k4="0" result="m"/>
+      <feComposite in="lens" in2="wave" operator="arithmetic" k1="0" k2=".8" k3=".2" k4="0" result="m"/>
       <feDisplacementMap in="SourceGraphic" in2="m" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>`;
     const blur = big ? 4 : 1.2;
     el.style.backdropFilter = el.style.webkitBackdropFilter = `url(#${id}) blur(${blur}px) saturate(1.4) brightness(1.04)`;
