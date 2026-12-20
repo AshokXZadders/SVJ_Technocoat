@@ -412,3 +412,17 @@ footer:hover .f-word{color:#2d2a25}
 @media (prefers-reduced-motion:reduce){.cl-row{width:auto;flex-wrap:wrap}.cl-t{animation:none;flex-wrap:wrap;row-gap:26px}.cl-t[aria-hidden]{display:none}}
 .cl em{white-space:normal;max-width:24ch;line-height:1.6}
 .cl-t{align-items:flex-start}.cl::after{top:calc(clamp(34px,4.8vw,76px) * .45)}.cl.wide em{width:36ch;max-width:none}
+
+/* clients: hotel + airport skyline sitting on the first rule */
+.cl-head{position:relative}
+.cl-head>*:not(.cl-sky){position:relative;z-index:1}
+.cl-sky{position:absolute;z-index:0;right:calc(var(--pad) * .5);bottom:calc(-1 * clamp(30px,6vh,64px) - 1px);width:min(58vw,880px);color:var(--ink);opacity:.8;pointer-events:none}
+.cl-sky svg{display:block;width:100%;height:auto}
+.cl-sky .s{stroke-width:1.3}
+.clients .head-row{margin-bottom:clamp(30px,6vh,64px);padding-top:clamp(10px,3vh,40px)}
+@media (max-width:860px){.cl-sky{position:relative;right:auto;bottom:auto;width:100%;margin:28px 0 calc(-1 * clamp(30px,6vh,64px) - 1px);order:3}.cl-head{flex-direction:column}}
+.cl-head{flex-direction:column;align-items:flex-start;gap:22px}
+.cl-head>p.muted{max-width:40ch!important}
+.cl-sky{width:min(47vw,820px);right:calc(var(--pad) * .6)}
+@media (max-width:1100px){.cl-sky{width:min(42vw,620px)}}
+@media (max-width:860px){.cl-sky{width:100%;right:auto}}

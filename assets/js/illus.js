@@ -12,6 +12,48 @@
       (o.arm || S(`M${X(14)} ${y - 112} L${X(26)} ${y - 74}`));
   };
   const lib = {
+    skyline: `
+      ${S('M0 318 H900')}
+      <!-- heritage hotel: block, arcade, central dome and corner cupolas -->
+      ${S('M14 318 V176 H226 V318')}
+      ${S('M14 176 H226 M20 190 H220')}
+      ${[0,1,2,3,4,5,6].map(i => S(`M${34 + i * 28} 318 V286 a10 10 0 0 1 20 0 V318`)).join('')}
+      ${[0,1,2,3,4,5,6].map(i => S(`M${38 + i * 28} 262 V238 a6 6 0 0 1 12 0 V262 Z`)).join('')}
+      ${[0,1,2,3,4,5,6].map(i => S(`M${38 + i * 28} 222 V204 a6 6 0 0 1 12 0 V222 Z`)).join('')}
+      <rect class="f" x="122" y="242" width="12" height="20" rx="1"/><rect class="f" x="66" y="206" width="12" height="16" rx="1"/><rect class="f" x="178" y="208" width="12" height="14" rx="1"/>
+      ${S('M78 176 V150 H162 V176')}
+      ${S('M84 150 Q84 92 120 82 Q156 92 156 150')}
+      ${S('M120 82 V64')}<circle class="f" cx="120" cy="60" r="4.5"/>
+      <path class="f2" d="M92 150 Q92 100 120 90 Q148 100 148 150 Z"/>
+      ${S('M14 176 V156 H44 V176 M18 156 Q18 134 29 130 Q40 134 40 156 M29 130 V122')}
+      ${S('M196 176 V156 H226 V176 M200 156 Q200 134 211 130 Q222 134 222 156 M211 130 V122')}
+      <!-- tall slender hotel tower with crown -->
+      ${S('M262 318 V58 H338 V318')}
+      ${S('M270 58 L300 18 L330 58')}
+      ${S('M300 18 V2')}
+      ${[...Array(12)].map((_, i) => S(`M262 ${78 + i * 20} H338`, 'opacity=".55"')).join('')}
+      ${S('M287 58 V318 M313 58 V318', 'opacity=".55"')}
+      <rect class="f" x="289" y="100" width="22" height="16"/><rect class="f" x="315" y="180" width="21" height="16"/><rect class="f" x="264" y="240" width="21" height="16"/>
+      <!-- mid-rise with balconies -->
+      ${S('M362 318 V118 H468 V318')}
+      ${S('M356 118 H474 M362 132 H468')}
+      ${[...Array(9)].map((_, i) => S(`M356 ${154 + i * 18} H474`)).join('')}
+      ${S('M415 132 V318', 'opacity=".55"')}
+      <rect class="f2" x="362" y="210" width="53" height="18"/>
+      <!-- airport control tower -->
+      ${S('M520 318 L526 120 M552 318 L546 120')}
+      ${S('M508 120 H564 L572 96 H500 Z')}
+      ${S('M504 96 L512 76 H560 L568 96')}
+      <path class="f" d="M513 80 H559 L565 94 H507 Z" opacity=".75"/>
+      ${S('M512 76 V66 H560 V76 M536 66 V44')}<circle class="f spark" cx="536" cy="42" r="3"/>
+      <!-- terminal: long wave roof on columns -->
+      ${S('M588 318 V262 M890 318 V270')}
+      ${S('M578 262 Q660 226 740 252 T900 258')}
+      ${S('M588 270 H890', 'opacity=".55"')}
+      ${[...Array(11)].map((_, i) => S(`M${612 + i * 26} 318 V${272 + (i % 2)}`, 'opacity=".55"')).join('')}
+      <rect class="f2" x="640" y="282" width="120" height="36"/>
+      ${S('M800 214 l34 -8 l10 6 l-34 10 z M818 210 l-10 -12 h6 l14 10 M820 214 l-6 10 h6 l10 -12', 'class="s spark"')}
+    `,
     chamber: `
       ${floor}
       ${S('M176 286 V84 q0 -14 14 -14 H330 q14 0 14 14 V286')}
@@ -106,7 +148,7 @@
   };
   function mount(el) {
     const k = el.dataset.illus; if (!lib[k]) return;
-    el.innerHTML = `<svg viewBox="0 0 400 310" role="img" aria-label="${el.getAttribute('aria-label') || k + ' illustration'}">${lib[k]}</svg>`;
+    el.innerHTML = `<svg viewBox="${el.dataset.vb || '0 0 400 310'}" role="img" aria-label="${el.getAttribute('aria-label') || k + ' illustration'}">${lib[k]}</svg>`;
     el.querySelectorAll('.s').forEach(p => p.setAttribute('pathLength', '1'));
   }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
