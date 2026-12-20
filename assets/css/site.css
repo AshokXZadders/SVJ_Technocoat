@@ -385,3 +385,9 @@ footer:hover .f-word{color:#2d2a25}
 .stk{position:relative;display:block;width:100%;align-self:stretch;height:0;margin:0;pointer-events:none}
 .stk i{position:absolute;display:block;top:calc(-30px - var(--lift));height:calc(var(--lift) + 34px);border-radius:30px 30px 0 0;box-shadow:0 -3px 8px -2px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1);transform-origin:50% 100%}
 @media (max-width:700px){.sheet{margin-top:-22px;border-radius:22px 22px 0 0}.stk i{top:calc(-22px - var(--lift));border-radius:22px 22px 0 0}}
+
+/* jali cut into the loose sheets: a solid rim along the top edge, lattice below */
+.stk{filter:drop-shadow(0 -2px 4px rgba(0,0,0,.28))}
+.stk i{box-shadow:none;-webkit-mask:linear-gradient(#000 0 6px,transparent 6px) top/100% 100% no-repeat,var(--jali) var(--jx,0) 7px/var(--jt) repeat;mask:linear-gradient(#000 0 6px,transparent 6px) top/100% 100% no-repeat,var(--jali) var(--jx,0) 7px/var(--jt) repeat}
+.stk i[data-k="0"]{--jali:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'><defs><mask id='m'><rect width='16' height='16' fill='%23fff'/><path d='M8 2.6 13.4 8 8 13.4 2.6 8Z' fill='%23000'/></mask></defs><rect width='16' height='16' mask='url%28%23m%29'/></svg>");--jt:16px 16px}
+.stk i[data-k="1"]{--jali:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22'><defs><mask id='m'><rect width='22' height='22' fill='%23fff'/><g fill='%23000'><circle cx='11' cy='7.4' r='3.1'/><circle cx='11' cy='14.6' r='3.1'/><circle cx='7.4' cy='11' r='3.1'/><circle cx='14.6' cy='11' r='3.1'/><circle cx='0' cy='0' r='1.6'/><circle cx='22' cy='0' r='1.6'/><circle cx='0' cy='22' r='1.6'/><circle cx='22' cy='22' r='1.6'/></g><circle cx='11' cy='11' r='1.5' fill='%23fff'/></mask></defs><rect width='22' height='22' mask='url%28%23m%29'/></svg>");--jt:22px 22px}

@@ -36,9 +36,9 @@
       const s = document.createElement('i'), r1 = rand(i * 7 + k), r2 = rand(i * 13 + k * 3), r3 = rand(i * 5 + k * 11);
       s.style.left = (4 + r1 * 60 + k * 18) + 'px';
       s.style.right = (4 + r2 * 60 + k * 22) + 'px';
-      s.style.setProperty('--lift', (16 + k * 15 + r3 * 12).toFixed(1) + 'px');
+      s.style.setProperty('--lift', (24 + k * 18 + r3 * 12).toFixed(1) + 'px');
       s.dataset.rise = ((r1 - .5) * 30 * (k ? -1 : 1) + (k ? 6 : -5)).toFixed(1);   // px one end sits higher than the other
-      s.dataset.k = k; pk.append(s);
+      s.dataset.k = k; s.style.setProperty('--jx', Math.round(r2 * 20) + 'px'); pk.append(s);
     }
     sec.before(pk); peeks.push([pk, sec]);
   });
