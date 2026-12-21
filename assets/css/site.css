@@ -441,11 +441,14 @@ footer:hover .f-word{color:#2d2a25}
 .cl:hover::after{transform:rotate(225deg)}
 
 /* ---------- the gold globe: still, large, built from the site's photographs ---------- */
-.gg{position:relative;height:100svh;min-height:640px;background:#0d0b09;color:var(--paper);overflow:hidden}
-.gg canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:zoom-in;touch-action:pan-y}
-.gg canvas.near{cursor:zoom-out}
+.gg{position:relative;height:100svh;min-height:640px;background:#0d0b09;color:var(--paper);--rise:24svh;cursor:zoom-in}
+.gg.sheet{overflow:visible}                                   /* the globe breaks out of its card, over the jali sheets */
+.gg.near{cursor:zoom-out}
+.gg canvas{position:absolute;left:0;right:0;bottom:0;top:calc(-1 * var(--rise));width:100%;height:calc(100% + var(--rise));display:block;pointer-events:none;z-index:1;
+  -webkit-mask:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) calc(var(--rise) * .35),#000 calc(var(--rise) * .8));mask:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) calc(var(--rise) * .35),#000 calc(var(--rise) * .8))}
+.gg-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
 .gg-glow{position:absolute;left:62%;top:52%;width:min(80vw,980px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(226,194,126,.16),rgba(226,194,126,.04) 60%,transparent);pointer-events:none}
-.gg-ui{position:absolute;inset:0;pointer-events:none;padding:clamp(96px,14vh,130px) var(--pad) calc(clamp(26px,5vh,48px) + var(--sheet-clear,0px));display:flex;flex-direction:column;justify-content:space-between;z-index:1}
+.gg-ui{position:absolute;inset:0;pointer-events:none;z-index:2;padding:clamp(96px,14vh,130px) var(--pad) calc(clamp(26px,5vh,48px) + var(--sheet-clear,0px));display:flex;flex-direction:column;justify-content:space-between;z-index:1}
 .gg .br{color:rgba(239,233,223,.5)}
 .gg-h{font-size:clamp(44px,6.2vw,104px);line-height:.92;letter-spacing:-.05em;font-weight:500;margin-top:16px;max-width:8.5ch;transition:opacity .6s}
 .gg-h .serif{font-weight:400;letter-spacing:-.02em;color:var(--gold-l)}
@@ -461,4 +464,4 @@ footer:hover .f-word{color:#2d2a25}
 .gg.near-on .gg-back{opacity:1;pointer-events:auto;transform:none}
 .gg-cap{position:absolute;z-index:1;left:50%;bottom:calc(clamp(24px,5vh,48px) + var(--sheet-clear,0px));transform:translateX(-50%);font:400 11px/1 var(--mono);color:rgba(239,233,223,.55);opacity:0;transition:opacity .5s;pointer-events:none}
 .gg.near-on .gg-cap{opacity:1}
-@media (max-width:760px){.gg-glow{left:50%;top:60%}.gg-h{font-size:40px}.gg-sub{font-size:13.5px;max-width:30ch}.gg-cap{display:none}}
+@media (max-width:760px){.gg{--rise:16svh}.gg-glow{left:50%;top:60%}.gg-h{font-size:40px}.gg-sub{font-size:13.5px;max-width:30ch}.gg-cap{display:none}}

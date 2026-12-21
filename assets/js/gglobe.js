@@ -170,8 +170,9 @@ const home = { target: V(.42, .12, 0), dist: FAR() };
 let cur = { target: home.target.clone(), dist: home.dist }, goal = { target: home.target.clone(), dist: home.dist }, near = false;
 let ptr = { x: 0, y: 0 }, drag = null, yaw = -.5, pitch = -.2, yawG = -.5, pitchG = -.2;
 function size() {
-  const w = sec.clientWidth, h = sec.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
-  camera.clearViewOffset(); if (!narrow()) camera.setViewOffset(w, h, -w * .2, 0, w, h); else camera.setViewOffset(w, h, -w * .2, -h * .24, w, h);
+  const w = sec.clientWidth, h = sec.clientHeight, X = cv.clientHeight - h;      // X: how far the canvas rises above the card
+  renderer.setSize(w, h + X, false); camera.aspect = w / h;
+  camera.clearViewOffset(); if (!narrow()) camera.setViewOffset(w, h, -w * .2, -X, w, h + X); else camera.setViewOffset(w, h, -w * .2, -h * .24 - X, w, h + X);
   camera.updateProjectionMatrix(); if (!near) goal.dist = cur.dist = FAR();
 }
 size(); new ResizeObserver(size).observe(sec);
@@ -185,22 +186,23 @@ function pick(cx, cy) {
   for (let i = 0; i < n; i++) { tmp.set(aP[i * 3], aP[i * 3 + 1], aP[i * 3 + 2]).sub(o); const t = tmp.dot(d); if (t < 0) continue; const dist2 = tmp.lengthSq() - t * t; if (dist2 < .0016 && t < bd) { bd = t; best = i; } }
   return best === null ? null : V(aP[best * 3], aP[best * 3 + 1], aP[best * 3 + 2]).applyMatrix4(rig.matrixWorld);
 }
-cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; });
-cv.addEventListener('pointermove', e => {
+sec.addEventListener('pointerdown', e => { if (e.target.closest('.gg-back')) return; drag = { x: e.clientX, y: e.clientY, yaw, pitch, moved: false }; });
+sec.addEventListener('pointermove', e => {
   const rr = cv.getBoundingClientRect(); ptr.x = (e.clientX - rr.left) / rr.width - .5; ptr.y = (e.clientY - rr.top) / rr.height - .5;
   if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.hypot(dx, dy) > 6) drag.moved = true;
 
 });
-cv.addEventListener('pointerup', e => {
+sec.addEventListener('pointerup', e => {
+  if (e.target.closest('.gg-back')) return;
   const moved = drag && drag.moved; drag = null; if (moved) return;
   if (near) return stepBack();
   const hit = pick(e.clientX, e.clientY); if (!hit) return;
-  goal.target = hit; goal.dist = narrow() ? .11 : .09; near = true; sec.classList.add('near-on'); cv.classList.add('near');
+  goal.target = hit; goal.dist = narrow() ? .11 : .09; near = true; sec.classList.add('near-on'); sec.classList.add('near');
 });
-function stepBack() { goal.target = home.target.clone(); goal.dist = FAR(); near = false; sec.classList.remove('near-on'); cv.classList.remove('near'); }
+function stepBack() { goal.target = home.target.clone(); goal.dist = FAR(); near = false; sec.classList.remove('near-on'); sec.classList.remove('near'); }
 sec.querySelector('.gg-back').addEventListener('click', stepBack);
 addEventListener('keydown', e => { if (e.key === 'Escape' && near) stepBack(); });
-let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(frame); }).observe(sec);
+let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(frame); }).observe(cv);
 
 const clock = new THREE.Clock();
 function frame() {
