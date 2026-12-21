@@ -40,7 +40,14 @@ def head(title, desc, slug):
 '''
 
 def header():
-    links = ''.join(f'<a href="{p}.html" data-page="{p}">{n}</a>' for p, n in PAGES[1:6])
+    ICON = {   # page icons for the compact bar, drawn in the brand line style
+      'pvd-coating': '<rect x="4" y="5" width="16" height="13" rx="3"/><circle cx="12" cy="11.5" r="3.4"/><path d="M7 18v2.5M17 18v2.5M9 2.8h6"/>',
+      'steel-furniture': '<path d="M8 3.5v17M8 12.5h9v8M8 7.5h6M8 16h9"/>',
+      'laser-fabrication': '<path d="M9 3h6v5l-3 3.2L9 8z"/><path d="M12 11.5v5" stroke-dasharray="1.6 1.8"/><path d="M3.5 20.5h17M12 17.5l-2.6-1.6M12 17.5l2.6-1.6"/>',
+      'projects': '<path d="M5 21V6.5L12 3l7 3.5V21M3 21h18M9 9.5h2M13 9.5h2M9 13.5h2M13 13.5h2M10.2 21v-4h3.6v4"/>',
+      'about': '<path d="M3 21V10.5l5 3v-3l5 3v-3l5 3V4h3v17zM7 17.5h2M12 17.5h2"/>',
+    }
+    links = ''.join(f'<a href="{p}.html" data-page="{p}" data-label="{n}"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">{ICON[p]}</svg><span class="nt">{n}</span></a>' for p, n in PAGES[1:6])
     menu = ''.join(f'<a href="{p}.html" data-page="{p}"><span>{i:02d}</span>{n}</a>' for i, (p, n) in enumerate(PAGES, 1))
     return f'''<header class="top glass" id="top">
   <a href="index.html" class="brand" aria-label="SVJ Technocoat home"><img class="logo-mark" src="assets/img/svj-mark.webp" alt="SVJ" width="72" height="45"><span class="logo-word">TECHNOCOAT</span></a>

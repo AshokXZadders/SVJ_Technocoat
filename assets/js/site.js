@@ -327,3 +327,16 @@ if (!('onpagereveal' in window) && !reduce) {
 
 onScroll();
 })();
+
+/* compact menu bar: shrinks to logo + page icons after a few seconds; opens again on hover / keyboard focus */
+(() => {
+  const top = document.getElementById('top'); if (!top) return;
+  const wide = matchMedia('(min-width:1101px)'); let t;
+  const arm = ms => { clearTimeout(t); t = setTimeout(() => { if (wide.matches && !top.matches(':hover,:focus-within')) top.classList.add('mini'); }, ms); };
+  const open = () => { clearTimeout(t); top.classList.remove('mini'); };
+  let hov; const nav = top.querySelector('.nav');
+  top.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; hov = setTimeout(open, 450); });   // a quick pass over the icons keeps it compact
+  top.addEventListener('pointerleave', () => { clearTimeout(hov); arm(1400); });
+  top.addEventListener('focusin', open); top.addEventListener('focusout', () => arm(1400));
+  arm(3000);
+})();

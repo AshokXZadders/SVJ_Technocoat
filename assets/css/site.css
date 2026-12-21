@@ -542,3 +542,25 @@ footer:hover .f-word{color:#2d2a25}
 @media (max-width:760px){.lead-room::after{background:linear-gradient(#efe9df,transparent 14%,transparent 82%,#efe9df)}}
 .gg-ui{z-index:3}
 .gg-h,.gg-sub,.gg .br,.gg-legend{text-shadow:0 0 14px var(--paper),0 0 4px var(--paper),0 0 2px var(--paper)}
+
+/* ---------- compact menu bar: after a few seconds it shrinks to the logo + page icons; hover or focus opens it again ---------- */
+@media (min-width:1101px){
+ .top.glass{transition:width .7s var(--ease),padding .5s var(--ease),background .3s,color .3s}
+ .top .logo-word{display:inline-block;max-width:200px;overflow:hidden;white-space:nowrap;vertical-align:middle;transition:max-width .6s var(--ease),opacity .35s}
+ .top .top-r{max-width:220px;overflow:hidden;transition:max-width .6s var(--ease),opacity .35s}
+ .top .nav a{display:inline-flex;align-items:center}
+ .top .nav .nt{display:inline-block;max-width:200px;overflow:hidden;white-space:nowrap;transition:max-width .6s var(--ease),opacity .35s}
+ .top .nav .ni{width:0;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:width .6s var(--ease),opacity .35s}
+ .top.mini{width:min(372px,calc(100% - 24px))}
+ .top.mini .logo-word,.top.mini .top-r{max-width:0;opacity:0}
+ .top.mini .nav{gap:4px}
+ .top.mini .nav .nt{max-width:0;opacity:0}
+ .top.mini .nav .ni{width:24px;opacity:1}
+ .top.mini .nav a{padding:9px 10px;border-radius:999px;opacity:.78;transition:background .2s,opacity .2s}
+ .top.mini .nav a:hover{opacity:1;background:rgba(184,145,63,.16)}
+ .top.mini .nav a[aria-current=page]{opacity:1;color:#9a7530}
+ .top.mini .nav a[aria-current=page]::after{left:50%;right:auto;width:4px;height:4px;border-radius:50%;bottom:1px;transform:translateX(-50%);background:var(--gold)}
+ .top.mini:not(.on-light) .nav a[aria-current=page]{color:var(--gold-l)}
+ .top .nav a::before{content:attr(data-label);position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.02em;padding:7px 10px;border-radius:999px;background:var(--ink);color:var(--paper);text-shadow:none;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+ .top.mini .nav a:hover::before{opacity:1;transform:translate(-50%,0)}
+}
