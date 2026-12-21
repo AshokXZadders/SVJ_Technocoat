@@ -40,6 +40,7 @@
       s.dataset.rise = ((r1 - .5) * 30 * (k ? -1 : 1) + (k ? 6 : -5)).toFixed(1);   // px one end sits higher than the other
       s.dataset.k = k; s.style.setProperty('--jx', Math.round(r2 * 20) + 'px'); pk.append(s);
     }
+    pk.dataset.lift = Math.max(...[...pk.children].map(e => parseFloat(e.style.getPropertyValue('--lift'))));
     sec.before(pk); peeks.push([pk, sec]);
   });
   const tilt = () => peeks.forEach(([pk]) => [...pk.children].forEach(s => { const w = Math.max(pk.offsetWidth - 80, 200); s.style.transform = `rotate(${(Math.atan2(+s.dataset.rise * Math.min(1, w / 900), w) * 57.3).toFixed(3)}deg)`; }));
@@ -47,4 +48,32 @@
   const paint = () => peeks.forEach(([pk, sec]) => { const c = topColour(sec); [...pk.children].forEach(s => s.style.background = `rgb(${shade(c, s.dataset.k === '1' ? .26 : .13).join(',')})`); });
   paint(); addEventListener('load', paint);
   secs.forEach(sec => { const img = coverImg(sec); if (img && !img.complete) img.addEventListener('load', paint, { once: true }); });
+
+  // keep text clear of the sheets: the section above gets room at its bottom for the overlap + the loose sheets,
+  // whenever text (or a pinned, moving layer) would otherwise end up underneath them
+  const hasText = (el, top, bottom) => {
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.data.trim() ? 1 : 2 });
+    const rg = document.createRange();
+    for (let n; (n = w.nextNode());) {
+      const pe = n.parentElement; if (!pe || pe.closest('[aria-hidden="true"]') || getComputedStyle(pe).visibility === 'hidden') continue;
+      rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width && r.bottom > top && r.top < bottom) return true;
+    }
+    return false;
+  };
+  const hasSticky = el => [...el.querySelectorAll('*')].some(e => getComputedStyle(e).position === 'sticky');
+  function clear() {
+    const over = innerWidth <= 700 ? 22 : 30;
+    peeks.forEach(([pk]) => {
+      const prev = pk.previousElementSibling; if (!prev) return;
+      if (prev.dataset.padBase === undefined) prev.dataset.padBase = getComputedStyle(prev).paddingBottom;
+      prev.style.paddingBottom = ''; prev.style.setProperty('--sheet-clear', '0px');
+      const need = over + (+pk.dataset.lift || 0) + 16, r = prev.getBoundingClientRect();
+      if (hasSticky(prev) || hasText(prev, r.bottom - need - 6, r.bottom + 1))
+        { prev.style.paddingBottom = `calc(${prev.dataset.padBase} + ${Math.round(need)}px)`; prev.style.setProperty('--sheet-clear', Math.round(need) + 'px'); }   // --sheet-clear: for layers pinned to the bottom of a fixed-height section
+    });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(clear);
+  addEventListener('load', clear);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(clear, 200); });
 })();
+

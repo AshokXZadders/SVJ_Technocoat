@@ -425,3 +425,5 @@ footer:hover .f-word{color:#2d2a25}
 .cl-sky{width:min(47vw,820px);right:calc(var(--pad) * .6)}
 @media (max-width:1100px){.cl-sky{width:min(42vw,620px)}}
 @media (max-width:860px){.cl-sky{width:100%;right:auto}}
+.ring-ui{padding-bottom:calc(clamp(28px,5vh,52px) + var(--sheet-clear,0px))}
+.ring-hint{bottom:calc(22px + var(--sheet-clear,0px))}
