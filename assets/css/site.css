@@ -440,41 +440,25 @@ footer:hover .f-word{color:#2d2a25}
 .cl::after{transition:transform .5s}
 .cl:hover::after{transform:rotate(225deg)}
 
-/* ---------- Light, through metal: arch film tied to scroll ---------- */
-.lux{position:relative;height:330vh;background:#0d0b09;color:var(--paper);--in:0;--end:0}
-.lx-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(28px,4.5vw,76px);padding:92px var(--pad) 70px}
-.lx-stick::before{content:"";position:absolute;left:50%;top:52%;width:min(70vw,900px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(226,194,126,.22),rgba(226,194,126,.06) 55%,transparent);opacity:calc(.35 + .65 * var(--end));pointer-events:none}
-.lx-l{justify-self:end;text-align:right;position:relative}
-.lx-h{font-size:clamp(54px,7.2vw,128px);line-height:.9;letter-spacing:-.05em;font-weight:500;margin-top:18px}
-.lx-h .w{display:block;opacity:0;transform:translateY(46px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-.lx-h .w.on{opacity:1;transform:none}
-.lx-h .serif{font-weight:400;letter-spacing:-.02em}
-.lx-arch{position:relative;margin:0;height:min(78svh,880px);aspect-ratio:9/16;border-radius:50% 50% 10px 10px / 28.1% 28.1% 10px 10px;overflow:hidden;background:#1d1914;
-  transform:translateY(calc((1 - var(--in)) * 40px)) scale(calc(.9 + .1 * var(--in)));opacity:calc(.25 + .75 * var(--in));
-  box-shadow:0 50px 140px -40px rgba(226,194,126,calc(.12 + .4 * var(--end))),0 0 0 1px rgba(226,194,126,.18)}
-.lx-arch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.lx-rim{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,236,190,calc(.15 + .5 * var(--end))),inset 0 0 40px rgba(255,214,140,calc(.08 + .22 * var(--end)));pointer-events:none}
-.lx-r{max-width:30ch;position:relative;opacity:0;transform:translateY(30px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
-.lx-r.on{opacity:1;transform:none}
-.lx-p{font-size:clamp(15px,1.25vw,18px);line-height:1.5;color:rgba(239,233,223,.78)}
-.lx-dl{margin:22px 0 26px;border-top:1px solid rgba(239,233,223,.16)}
-.lx-dl div{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid rgba(239,233,223,.16);font-size:14px}
-.lx-dl dt{font-family:var(--mono);font-size:11.5px;color:rgba(239,233,223,.5)}
-.lx-tc{position:absolute;left:50%;bottom:clamp(20px,4vh,36px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;font:400 11px/1 var(--mono);color:rgba(239,233,223,.55);letter-spacing:.06em}
-.lx-tc b{display:block;width:120px;height:1px;background:rgba(239,233,223,.2);position:relative;overflow:hidden}
-.lx-tc i{position:absolute;inset:0;background:var(--gold-l);transform-origin:0 50%;transform:scaleX(0)}
-.lux.still{height:auto}.lux.still .lx-stick{position:relative}
-@media (max-width:860px){
-  .lux{height:260vh}
-  .lx-stick{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:14px;padding:84px 20px 54px;text-align:center}
-  .lx-l{justify-self:center;text-align:center}
-  .lx-l .br{display:none}
-  .lx-h{font-size:clamp(34px,10vw,52px);margin:0;display:flex;gap:.28em;justify-content:center;flex-wrap:wrap}
-  .lx-h .w{display:inline-block}
-  .lx-arch{height:min(50svh,540px)}
-  .lx-r{max-width:34ch;text-align:center}
-  .lx-p{font-size:14px}
-  .lx-dl{display:none}
-  .lx-cta{margin-top:12px}
-  .lx-tc{display:none}
-}
+/* ---------- the gold globe: still, large, built from the site's photographs ---------- */
+.gg{position:relative;height:100svh;min-height:640px;background:#0d0b09;color:var(--paper);overflow:hidden}
+.gg canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:zoom-in;touch-action:pan-y}
+.gg canvas.near{cursor:zoom-out}
+.gg-glow{position:absolute;left:62%;top:52%;width:min(80vw,980px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(226,194,126,.16),rgba(226,194,126,.04) 60%,transparent);pointer-events:none}
+.gg-ui{position:absolute;inset:0;pointer-events:none;padding:clamp(96px,14vh,130px) var(--pad) calc(clamp(26px,5vh,48px) + var(--sheet-clear,0px));display:flex;flex-direction:column;justify-content:space-between;z-index:1}
+.gg .br{color:rgba(239,233,223,.5)}
+.gg-h{font-size:clamp(44px,6.2vw,104px);line-height:.92;letter-spacing:-.05em;font-weight:500;margin-top:16px;max-width:8.5ch;transition:opacity .6s}
+.gg-h .serif{font-weight:400;letter-spacing:-.02em;color:var(--gold-l)}
+.gg-sub{margin-top:20px;max-width:32ch;color:rgba(239,233,223,.72);font-size:15px;line-height:1.5;transition:opacity .6s}
+.gg-legend{display:flex;gap:22px;font:400 11px/1 var(--mono);color:rgba(239,233,223,.55);align-items:center;flex-wrap:wrap;transition:opacity .5s}
+.gg-legend span{display:inline-flex;align-items:center;gap:8px}
+.gg-legend i{width:18px;height:1px;background:var(--paper);opacity:.7}
+.gg-legend i.g{height:6px;background:linear-gradient(90deg,#8a6a2a,#f3d58c,#a67e35);opacity:1}
+.gg-hint{color:var(--gold-l);letter-spacing:.04em}
+.gg.near-on .gg-h,.gg.near-on .gg-sub{opacity:.12}
+.gg.near-on .gg-legend{opacity:0}
+.gg-back{position:absolute;z-index:2;right:var(--pad);bottom:calc(clamp(24px,5vh,48px) + var(--sheet-clear,0px));font:500 12px/1 var(--mono);background:rgba(239,233,223,.1);color:var(--paper);border:1px solid rgba(239,233,223,.25);border-radius:999px;padding:11px 16px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .4s,transform .4s;backdrop-filter:blur(8px)}
+.gg.near-on .gg-back{opacity:1;pointer-events:auto;transform:none}
+.gg-cap{position:absolute;z-index:1;left:50%;bottom:calc(clamp(24px,5vh,48px) + var(--sheet-clear,0px));transform:translateX(-50%);font:400 11px/1 var(--mono);color:rgba(239,233,223,.55);opacity:0;transition:opacity .5s;pointer-events:none}
+.gg.near-on .gg-cap{opacity:1}
+@media (max-width:760px){.gg-glow{left:50%;top:60%}.gg-h{font-size:40px}.gg-sub{font-size:13.5px;max-width:30ch}.gg-cap{display:none}}
