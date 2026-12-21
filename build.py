@@ -1,3 +1,5 @@
+import re, time
+BUILD = time.strftime('%Y%m%d%H%M')
 #!/usr/bin/env python3
 """Builds the SVJ Technocoat multi-page site from shared parts. Run: python3 build.py"""
 import json, re, html
@@ -24,7 +26,8 @@ def head(title, desc, slug):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="assets/img/og-image.jpg">
+<meta property="og:image" content="https://www.svjtechnocoat.com/assets/img/og-image.jpg">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#121110">
 <link rel="icon" href="{W}2023/09/favicon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin-standard-normal.woff2" crossorigin>
@@ -39,7 +42,7 @@ def head(title, desc, slug):
 def header():
     links = ''.join(f'<a href="{p}.html" data-page="{p}">{n}</a>' for p, n in PAGES[1:6])
     menu = ''.join(f'<a href="{p}.html" data-page="{p}"><span>{i:02d}</span>{n}</a>' for i, (p, n) in enumerate(PAGES, 1))
-    return f'''<header class="top" id="top">
+    return f'''<header class="top glass" id="top">
   <a href="index.html" class="brand" aria-label="SVJ Technocoat home"><img class="logo-mark" src="assets/img/svj-mark.webp" alt="SVJ" width="72" height="45"><span class="logo-word">TECHNOCOAT</span></a>
   <nav class="nav" aria-label="Main">{links}</nav>
   <div class="top-r">
@@ -47,9 +50,9 @@ def header():
     <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">menu <i></i></button>
   </div>
 </header>
-<div class="menu" id="menu" aria-hidden="true">
+<div class="menu glass" id="menu" aria-hidden="true">
   <img src="assets/img/svj-logo-full.webp" alt="SVJ Technocoat — We provide PVD coating services" style="position:absolute;top:22px;left:var(--pad);height:74px;width:auto">
-  <button class="pill close" id="closeBtn" style="background:var(--paper);color:var(--ink)">close ✕</button>
+  <button class="pill close glass" id="closeBtn">close ✕</button>
   <nav>{menu}</nav>
   <div class="menu-foot mono"><span>+91 96381 03000</span><span>contact@svjtechnocoat.com</span><span>Surat, Gujarat · since 2018</span></div>
 </div>
@@ -66,7 +69,7 @@ LB = '''<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Pho
 
 def footer(scripts=()):
     pages = ''.join(f'<a href="{p}.html">{n}</a>' for p, n in PAGES)
-    extra = ''.join(f'<script src="assets/js/{s}"></script>' for s in scripts)
+    extra = ''.join(s if s.startswith('<') else f'<script src="assets/js/{s}"></script>' for s in scripts)
     return f'''</main>
 <footer data-theme="dark" class="sec dark" style="padding-top:12vh">
   <div class="f-grid">
@@ -84,6 +87,9 @@ def footer(scripts=()):
 <script src="assets/js/work.js"></script>
 <script src="assets/js/illus.js"></script>
 <script src="assets/js/site.js"></script>
+<script src="assets/js/glass.js"></script>
+<script src="assets/js/sheets.js"></script>
+<script src="assets/js/clients.js"></script>
 {extra}
 </body>
 </html>
@@ -142,6 +148,24 @@ def sectors(items, title, theme='dark'):
   <div class="sectors">{cards}</div></div></section>
 '''
 
+
+# ---------- clients: name wall (typeset names, no third-party logos) ----------
+CLIENTS_A = [('Taj Mumbai', 'Maharashtra'), ('Grand Hyatt', 'Jaipur'), ('Taj Delhi', 'New Delhi'), ('Fairmont', 'Jaipur'),
+             ('Taj Bengaluru', 'Karnataka'), ('Marriott', 'Mumbai'), ('Taj Lucknow', 'Uttar Pradesh'), ('Radisson', 'Dwarka, New Delhi')]
+CLIENTS_B = [('Delhi Airport', 'New Delhi'), ('Taj Mangaluru', 'Karnataka'), ('Navi Mumbai Airport', 'Navi Mumbai'), ('Taj Indore', 'Madhya Pradesh'),
+             ('Manyavar', ''), ('Holiday Inn Express', 'Dwarka, New Delhi'), ('Taj Kollam', 'Kerala'), ('Milton', '')]
+CLIENTS_A = [(n, c, 's' if i % 2 else '') for i, (n, c) in enumerate(CLIENTS_A)]
+CLIENTS_B = [(n, c, '' if i % 2 else 's') for i, (n, c) in enumerate(CLIENTS_B)]
+def clients(theme='paper2', title='Where our finish <span class="serif g">lives.</span>'):
+    item = lambda n, c, k: f'<li class="cl{" wide" if len(c) > 30 else ""}"><b class="{k}">{n}</b>' + (f'<em>{c}</em>' if c else '<em>&nbsp;</em>') + '</li>'
+    row = lambda L, d: f'<div class="cl-wrap"><div class="cl-row {d}"><ul class="cl-t">{"".join(item(*x) for x in L)}</ul><ul class="cl-t" aria-hidden="true">{"".join(item(*x) for x in L)}</ul></div></div>'
+    return f'''<section class="sec {theme} clients" data-theme="light" aria-label="Clients">
+  <div class="wrap head-row cl-head"><div class="cl-sky" data-illus="tools" data-vb="0 0 900 320" aria-label="Line drawing of fitting tools: set square, spirit level, measuring tape, compass and Allen key"></div><div><span class="br rv">clients</span><h2 class="h-l rv" style="margin-top:16px">{title}</h2></div><p class="muted rv" style="max-width:34ch">Hotels, airports and brands across India, plus private homes we can't name. A few of the places our work stands today.</p></div>
+  {row(CLIENTS_A, "l")}
+  {row(CLIENTS_B, "r")}
+  <p class="wrap cl-foot rv"><span class="br">+ many private residences and individual clients</span></p>
+</section>'''
+
 # ============================== HOME ==============================
 ring_pick = 'gal-139,gal-106,gal-157,gal-150,gal-61,gal-77,gal-110,gal-96,gal-66,gal-111,gal-104,gal-26,gal-145,gal-33'
 reel_pick = 'gal-127,gal-147,gal-153,gal-134,gal-70,gal-116,gal-149,gal-23,gal-117,gal-42'
@@ -164,30 +188,54 @@ doors = [
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
 home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · Surat', 'SVJ Technocoat, Surat: PVD coating in 15+ finishes, made-to-order steel furniture, laser cutting and SS fabrication. ISO 9001:2015, since 2018.', 'index') + header() + f'''
-<section class="ring-sec" id="ringSec" data-theme="dark" data-pick="{ring_pick}">
-  <h1 class="sr">SVJ Technocoat — PVD coating, steel furniture, laser cutting and fabrication in Surat</h1>
-  <div class="ring-stage"><div class="ring" id="ring"></div></div>
-  <div class="ring-ui">
-    <div class="topline"><ul class="ring-list" id="ringList"></ul><div class="ring-count" id="ringCount">01<i>/</i>14</div></div>
-    <div></div>
-    <div class="ring-bottom">
-      <h2 class="ring-title" id="ringTitle">Selected work<span class="serif">We give metal its colour.</span></h2>
-      <div class="ring-cap"><div id="ringCap"></div><a class="btn ring-cta" href="projects.html" style="color:var(--paper)">All projects <span class="arr">→</span></a></div>
+<section class="lead" id="lead" data-theme="dark" data-edge="13,11,9">
+  <div class="wrap lead-grid">
+    <div class="lead-copy">
+      <span class="br lead-in">svj technocoat · surat · est. 2018</span>
+      <h1 class="lead-h lead-in">PVD coating &amp; architectural metalwork for India\'s <span class="serif g">landmark interiors.</span></h1>
+      <p class="lead-p lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers in Surat.</p>
+      <div class="lead-cta lead-in"><a class="btn goldb" href="projects.html">View projects <span class="arr">→</span></a><a class="btn ghost" href="contact.html">Contractor enquiry</a></div>
+      <dl class="lead-stats lead-in">
+        <div><dt><b>500</b><sup>+</sup></dt><dd>projects delivered</dd></div>
+        <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
+        <div><dt><b>25</b></dt><dd>countries served</dd></div>
+        <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
+      </dl>
     </div>
+    <figure class="lead-frame" aria-roledescription="carousel" aria-label="Recent installed work">
+      <div class="lead-slides">
+        <img src="assets/work/2026-06-gal-106.webp" alt="Laser-cut gold jali partition in a lift lobby" data-cap="Jali partition · lift lobby">
+        <img src="assets/work/2026-06-gal-157.webp" alt="Gold PVD staircase railing" data-cap="Staircase railing">
+        <img src="assets/work/2026-06-gal-144.webp" alt="Hotel reception in PVD-finished metal" data-cap="Reception">
+        <img src="assets/work/2026-06-gal-77.webp" alt="Lift lobby with PVD-coated lift doors" data-cap="Lift lobby">
+        <img src="assets/work/2026-06-gal-40.webp" alt="Laser-cut metal partition" data-cap="Partition screen">
+        <img src="assets/work/2026-06-gal-132.webp" alt="Rose gold PVD lift doors" data-cap="Lift doors">
+      </div>
+      <figcaption class="lead-cap"><span class="lead-cap-t">Jali partition · lift lobby</span><span class="lead-cap-n">01 / 06</span><i class="lead-bar"><b></b></i></figcaption>
+    </figure>
   </div>
-  <p class="ring-hint">drag to explore</p>
+  <div class="wrap lead-at lead-in"><span class="br">installed at</span><span class="lead-names">Taj · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
 </section>
-<section class="room" id="room" data-theme="dark">
-  <div class="rk-stick">
-    <canvas aria-label="Illustration: a blueprint floor plan tilts into a 3D room that is furnished piece by piece: dining table, chairs, tableware, pendant light, jali screens and gold patti strips"></canvas>
-    <div class="rk-ui">
-      <span class="br">from plan to room · keep scrolling</span>
-      <div class="rk-word" aria-live="polite"></div>
-      <p class="rk-sub"></p>
-      <a class="btn goldb rk-cta" href="contact.html">Design your room with SVJ <span class="arr">→</span></a>
-      <div class="rk-foot"><ol class="rk-steps"><li>Plan</li><li>Raise</li><li>Table</li><li>Seat</li><li>Set</li><li>Light</li><li>Jali</li><li>Patti</li><li>Elegant</li></ol><span class="rk-count"></span></div>
+<section class="gg" id="gg" data-theme="dark" data-edge="13,11,9" aria-label="The gold globe">
+  <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
+  <canvas aria-label="An armillary globe built from thousands of small photographs of SVJ projects. From a distance it reads as gold; the left third is drawn as a pencil sketch. Tap a spot to look closer."></canvas>
+  <div class="gg-ui">
+    <div>
+      <span class="br">svj technocoat · surat</span>
+      <h2 class="gg-h">Drawn first. <span class="serif g">Finished in gold.</span></h2>
+      <p class="gg-sub">Every ring of this globe is built from our own work: thousands of photographs of pieces we have made. Look closer.</p>
     </div>
-    <div class="rk-bar"><i></i></div>
+    <div class="gg-legend"><span><i></i>sketch</span><span><i class="g"></i>gold, made of our projects</span><span class="gg-hint">tap the globe to look closer</span></div>
+  </div>
+  <p class="gg-cap">every tile is a real SVJ project</p>
+  <button class="gg-back" type="button">← step back</button>
+</section>
+<section class="gal" id="gallery" data-theme="dark" data-edge="13,11,9" aria-label="Installed work">
+  <div class="gal-stick">
+    <canvas aria-label="A dark gallery room drawn in gold lines. Photographs of SVJ installed work run across the ceiling, down the back wall and along the floor as you scroll."></canvas>
+    <div class="gal-vig" aria-hidden="true"></div>
+    <div class="gal-head"><span class="br">installed work</span><h2 class="h-l">The finish <span class="serif g">gallery.</span></h2></div>
+    <div class="gal-nav"><button class="gal-prev" type="button" aria-label="Previous photo">↑</button><button class="gal-next" type="button" aria-label="Next photo">↓</button></div>
   </div>
 </section>
 {old('hero').replace('<section class="hero" id="hero" data-theme="dark" data-name="">', '<section class="hero" id="hero" data-theme="dark">')}
@@ -202,7 +250,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
 <section class="sec dark" data-theme="dark">
   <div class="wrap">
     <span class="br rv">by the numbers</span>
-    <h2 class="h-l rv" style="margin:16px 0 8vh;max-width:15ch">Small studio feel. <span class="serif g">Industrial capacity.</span></h2>
+    <h2 class="h-l rv" style="margin:16px 0 8vh;max-width:15ch">Contractor-scale capacity. <span class="serif g">Finished by hand.</span></h2>
     <div class="nums rv">
       <div><b data-count="500">500<sup>+</sup></b><span>projects delivered</span></div>
       <div><b data-count="100">100<sup>+</sup></b><span>brands and organisations served</span></div>
@@ -212,6 +260,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
     </div>
   </div>
 </section>
+{clients()}
 <section class="sec paper" data-theme="light">
   <div class="wrap">
     <div class="head-row"><div><span class="br rv">disciplines</span><h2 class="h-l rv" style="margin-top:16px">Pick a <span class="serif">door.</span></h2></div><p class="muted rv" style="max-width:36ch">Every service has its own page, with the process, the finishes and real work.</p></div>
@@ -229,7 +278,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
 {old('colour').replace(' data-name="— the finishes"', '').replace('</section>', '<div class="wrap" style="margin-top:5vh"><a class="btn solid rv" href="pvd-coating.html">Explore every finish <span class="arr">→</span></a></div></section>', 1)}
 {films('brand,pvd,laser')}
 {cta()}
-''' + footer(('room.js',))
+''' + footer(('lead.js', '<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script><script type="module" src="assets/js/gallery.js"></script>',))
 
 # ============================== PVD ==============================
 fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frames, railings, fittings and hospitality interiors.'),
@@ -296,14 +345,13 @@ furn = head('Steel Furniture — made to order · SVJ Technocoat, Surat', 'Made-
       <div style="border-color:var(--rule)"><span class="label">04</span><h3>Pan-India &amp; export</h3><p class="muted">Packed for safe dispatch, near or far.</p></div>
     </div></div>
 </div></section>
-{old('making').replace(' data-name="— how it\'s made"', '')}
 {gallery('furniture,seating', 'furniture-work', 'Tables, consoles <span class="serif">&amp; chairs.</span>', 'A selection of steel furniture from the SVJ gallery. Tap any piece to see it larger, or ask for something similar.', 'paper', 16)}
 {sectors([('Hotels', 'Lounge seating, dining sets, consoles and bar furniture.', W + '2026/06/gal-134.jpeg', 'Hotel lounge with metal screens', 'projects.html#spaces'),
           ('Showrooms', 'Display tables, shelving and feature pieces that sell the room.', W + '2026/06/gal-88.jpeg', 'Showroom with metal display furniture', 'projects.html#retail'),
           ('Homes', 'Dining tables, consoles, coffee tables and chairs, built to last.', W + '2026/06/gal-61.jpeg', 'Dining room with gold steel table', 'projects.html#furniture')], 'Made for <span class="serif g">every room.</span>')}
 {films('furniture', 'Dining tables, <span class="serif g">on film.</span>')}
 {cta('Have a piece <span class="serif g">in mind?</span>', 'Share a sketch, a photo or a size. We\'ll price it in steel and your chosen finish.', 'ox')}
-''' + footer(('making.js',))
+''' + footer()
 
 # ============================== LASER & FABRICATION ==============================
 laser = head('Laser Cutting & SS Fabrication · SVJ Technocoat, Surat', 'Fiber laser cutting of stainless steel to 0.1 mm, jali screens and panels, and architectural SS fabrication for hotels, showrooms and airports.', 'laser-fabrication') + header() + \
@@ -315,7 +363,6 @@ laser = head('Laser Cutting & SS Fabrication · SVJ Technocoat, Surat', 'Fiber l
     <div><b data-count="15">15<sup>+</sup></b><span>PVD finishes to pair with the cut</span></div>
     <div><b data-count="500">500<sup>+</sup></b><span>projects done</span></div>
   </div></div></section>
-{old('laser').replace(' data-name="— laser cutting"', '')}
 <section class="sec paper" data-theme="light"><div class="wrap split">
   <div><span class="br rv">laser cutting</span><h2 class="h-l rv" style="margin-top:16px">Any pattern. <span class="serif">Clean edges.</span></h2>
     <p class="lede muted rv" style="margin-top:24px">Jali screens, room dividers, wall panels, signage, logos and furniture parts, cut at high speed from stainless steel sheet and finished in the PVD colour of your choice.</p>
@@ -334,7 +381,7 @@ laser = head('Laser Cutting & SS Fabrication · SVJ Technocoat, Surat', 'Fiber l
           ('Airport projects', 'Heavy-duty, scratch-resistant metalwork for high-traffic public spaces.', W + '2026/06/gal-77.jpeg', 'Lift lobby with metal cladding', 'projects.html#spaces')], 'Built for <span class="serif g">high-end spaces.</span>')}
 {films('laser,brand', 'From the <span class="serif g">workshop.</span>')}
 {cta('Send us <span class="serif g">the pattern.</span>', 'A DXF, a PDF drawing or a photo of a design you like. We\'ll quote the cut, the fabrication and the finish together.')}
-''' + footer(('laser.js',))
+''' + footer()
 
 # ============================== PROJECTS ==============================
 proj = head('Projects & Gallery · SVJ Technocoat, Surat', 'Gallery of SVJ Technocoat work: PVD-coated steel furniture, laser-cut screens, railings, interiors, retail displays, cutlery and hardware.', 'projects') + header() + f'''
@@ -343,6 +390,7 @@ proj = head('Projects & Gallery · SVJ Technocoat, Surat', 'Gallery of SVJ Techn
   <h1><span class="ln"><span>The</span></span><span class="ln"><span><span class="serif">work.</span></span></span></h1>
   <div class="row"><p>Furniture, screens, interiors, retail fixtures and tableware, all in steel and all finished with PVD. Filter by type, tap any photo to see it larger, and ask us for something similar in one tap.</p></div>
 </section>
+{clients('paper2', 'Trusted by <span class="serif g">the best rooms.</span>')}
 {gallery('all', 'all-work', 'Browse <span class="serif">everything.</span>', 'Photos from the SVJ Technocoat gallery.', 'paper', 24)}
 {films('all', 'Every <span class="serif g">film.</span>')}
 {cta()}
@@ -408,5 +456,10 @@ contact = head('Contact SVJ Technocoat · Get a quote', 'Get a quote for PVD coa
 ''' + footer()
 
 for name, page in [('index', home), ('pvd-coating', pvd), ('steel-furniture', furn), ('laser-fabrication', laser), ('projects', proj), ('about', about), ('contact', contact)]:
+    # photos live in assets/work/ as WebP; only the catalogue PDF still links to the old site
+    page = re.sub(r'((?:src|href)="(?:\./)?assets/(?:js|css)/[^"?]+\.(?:js|css))"', r'\1?v=' + BUILD + '"', page)   # cache-bust on every build
+    page = re.sub(r"https://www\.svjtechnocoat\.com/wp-content/uploads/(\d{4})/(\d\d)/([^\"'()\s]+?)\.(?:jpe?g|png)", r"assets/work/\1-\2-\3.webp", page)
+    url = 'https://www.svjtechnocoat.com/' + ('' if name == 'index' else f'{name}.html')
+    page = page.replace('</head>', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n</head>', 1)
     open(f'{name}.html', 'w').write(page)
     print(name, len(page))
