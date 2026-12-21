@@ -427,3 +427,15 @@ footer:hover .f-word{color:#2d2a25}
 @media (max-width:860px){.cl-sky{width:100%;right:auto}}
 .ring-ui{padding-bottom:calc(clamp(28px,5vh,52px) + var(--sheet-clear,0px))}
 .ring-hint{bottom:calc(22px + var(--sheet-clear,0px))}
+/* client slider, JS-driven */
+.cl-js .cl-t{animation:none}
+.clients .cl-wrap{position:relative;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);border-top:1px solid var(--rule)}
+.clients .cl-wrap + .cl-wrap{border-top:1px solid var(--rule)}
+.clients .cl-wrap:last-of-type{border-bottom:1px solid var(--rule)}
+.cl-js .cl-row{border:0!important;will-change:transform;cursor:grab;touch-action:pan-y}
+.cl-js .cl-row.grab{cursor:grabbing}
+.cl b{transition:color .35s,opacity .35s}
+.cl-row:hover .cl b{opacity:.32}
+.cl-row:hover .cl:hover b{opacity:1;color:#a77a2c}
+.cl::after{transition:transform .5s}
+.cl:hover::after{transform:rotate(225deg)}
