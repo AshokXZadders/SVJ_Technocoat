@@ -172,8 +172,7 @@ let ptr = { x: 0, y: 0 }, drag = null, yaw = -.5, pitch = -.2, yawG = -.5, pitch
 function size() {
   const w = sec.clientWidth, h = sec.clientHeight, X = cv.clientHeight - h;      // X: how far the canvas rises above the card
   renderer.setSize(w, h + X, false); camera.aspect = w / h;
-  const drop = h * (+(narrow() ? sec.dataset.dropM : sec.dataset.drop) || 0);   // hero: same globe, moved down so its arch shows
-  camera.clearViewOffset(); if (!narrow()) camera.setViewOffset(w, h, -w * .2, -X - drop, w, h + X); else camera.setViewOffset(w, h, -w * .2, -h * .24 - X - drop, w, h + X);
+  camera.clearViewOffset(); if (!narrow()) camera.setViewOffset(w, h, -w * .2, -X, w, h + X); else camera.setViewOffset(w, h, -w * .2, -h * .24 - X, w, h + X);
   camera.updateProjectionMatrix(); if (!near) goal.dist = cur.dist = FAR();
 }
 size(); new ResizeObserver(size).observe(sec);
@@ -206,16 +205,6 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && near) stepBack(); }
 let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) requestAnimationFrame(frame); }).observe(cv);
 
 const clock = new THREE.Clock();
-const RING = 1.35, _p = new THREE.Vector3(), _q = new THREE.Vector3();
-function arc(t) {                 // a point on the outer ring's outer edge, in canvas pixels, with its outward direction
-  _p.set(Math.cos(t) * RING, Math.sin(t) * RING, 0); _q.copy(_p).multiplyScalar(1.08);
-  _p.project(camera); _q.project(camera);
-  const W = cv.clientWidth, Hh = cv.clientHeight;
-  const x = (_p.x * .5 + .5) * W, y = (-_p.y * .5 + .5) * Hh, x2 = (_q.x * .5 + .5) * W, y2 = (-_q.y * .5 + .5) * Hh;
-  const L = Math.hypot(x2 - x, y2 - y) || 1;
-  return { x, y, nx: (x2 - x) / L, ny: (y2 - y) / L, front: _p.z < 1 };
-}
-window.SVJ_GLOBE_ARC = arc;
 function frame() {
   const dt = Math.min(.05, clock.getDelta()), k = 1 - Math.pow(.02, dt * 1.6);
   cur.target.lerp(goal.target, k); cur.dist += (goal.dist - cur.dist) * k;
@@ -229,7 +218,6 @@ function frame() {
   mat.uniforms.uNear.value = 1 - THREE.MathUtils.smoothstep(cur.dist, .3, 1.6);
   lmat.uniforms.uO.value = .9 * THREE.MathUtils.smoothstep(cur.dist, .2, 1.0);
   renderer.render(scene, camera);
-  if (window.SVJ_FAN) window.SVJ_FAN(arc, dt);
   if (visible) requestAnimationFrame(frame);
 }
 }
