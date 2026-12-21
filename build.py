@@ -227,6 +227,14 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
   <p class="gg-cap">every tile is a real SVJ project</p>
   <button class="gg-back" type="button">← step back</button>
 </section>
+<section class="reel" id="reel" data-theme="dark">
+  <div class="reel-stick">
+    <div class="reel-head"><div><span class="br">selected work</span><h2 class="h-l" style="margin-top:14px">Finished <span class="serif g">in Surat.</span></h2></div><a class="btn" href="projects.html" style="color:var(--paper)">See all work →</a></div>
+    <div class="reel-track" id="reelTrack" data-pick="{reel_pick}">
+      <div class="reel-end"><p class="lede">Over a hundred more pieces in the gallery: tables, screens, railings, lifts, cutlery and more.</p><a class="btn goldb" href="projects.html" style="align-self:start">Open the gallery →</a></div>
+    </div>
+  </div>
+</section>
 {old('hero').replace('<section class="hero" id="hero" data-theme="dark" data-name="">', '<section class="hero" id="hero" data-theme="dark">')}
 {old('statement').replace(' data-name="— what we do"', '')}
 <section class="sec paper2 stack-sec" id="stack" data-theme="light">
@@ -254,14 +262,6 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
   <div class="wrap">
     <div class="head-row"><div><span class="br rv">disciplines</span><h2 class="h-l rv" style="margin-top:16px">Pick a <span class="serif">door.</span></h2></div><p class="muted rv" style="max-width:36ch">Every service has its own page, with the process, the finishes and real work.</p></div>
     <div class="doors">{doors_html}</div>
-  </div>
-</section>
-<section class="reel" id="reel" data-theme="dark">
-  <div class="reel-stick">
-    <div class="reel-head"><div><span class="br">selected work</span><h2 class="h-l" style="margin-top:14px">Finished <span class="serif g">in Surat.</span></h2></div><a class="btn" href="projects.html" style="color:var(--paper)">See all work →</a></div>
-    <div class="reel-track" id="reelTrack" data-pick="{reel_pick}">
-      <div class="reel-end"><p class="lede">Over a hundred more pieces in the gallery: tables, screens, railings, lifts, cutlery and more.</p><a class="btn goldb" href="projects.html" style="align-self:start">Open the gallery →</a></div>
-    </div>
   </div>
 </section>
 {old('colour').replace(' data-name="— the finishes"', '').replace('</section>', '<div class="wrap" style="margin-top:5vh"><a class="btn solid rv" href="pvd-coating.html">Explore every finish <span class="arr">→</span></a></div></section>', 1)}
