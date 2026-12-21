@@ -157,10 +157,10 @@ def sectors(items, title, theme='dark'):
 
 
 # ---------- clients: name wall (typeset names, no third-party logos) ----------
-CLIENTS_A = [('Taj Mumbai', 'Maharashtra'), ('Grand Hyatt', 'Jaipur'), ('Taj Delhi', 'New Delhi'), ('Fairmont', 'Jaipur'),
-             ('Taj Bengaluru', 'Karnataka'), ('Marriott', 'Mumbai'), ('Taj Lucknow', 'Uttar Pradesh'), ('Radisson', 'Dwarka, New Delhi')]
-CLIENTS_B = [('Delhi Airport', 'New Delhi'), ('Taj Mangaluru', 'Karnataka'), ('Navi Mumbai Airport', 'Navi Mumbai'), ('Taj Indore', 'Madhya Pradesh'),
-             ('Manyavar', ''), ('Holiday Inn Express', 'Dwarka, New Delhi'), ('Taj Kollam', 'Kerala'), ('Milton', '')]
+CLIENTS_A = [('Taj Hotels', 'across India'), ('Grand Hyatt', 'Jaipur'), ('Fairmont', 'Jaipur'), ('Marriott', 'Mumbai'),
+             ('Radisson', 'Dwarka, New Delhi')]
+CLIENTS_B = [('Delhi Airport', 'New Delhi'), ('Navi Mumbai Airport', 'Navi Mumbai'), ('Manyavar', ''), ('Holiday Inn Express', 'Dwarka, New Delhi'),
+             ('Milton', '')]
 CLIENTS_A = [(n, c, 's' if i % 2 else '') for i, (n, c) in enumerate(CLIENTS_A)]
 CLIENTS_B = [(n, c, '' if i % 2 else 's') for i, (n, c) in enumerate(CLIENTS_B)]
 def clients(theme='paper2', title='Where our finish <span class="serif g">lives.</span>'):
@@ -211,7 +211,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
     </div>
     <div class="lead-room" role="img" aria-label="A dark gallery room drawn in gold lines. Photographs of SVJ installed work travel across the ceiling, rest on the back wall and slide out along the floor."><canvas></canvas></div>
   </div>
-  <div class="wrap lead-at lead-in"><span class="br">installed at</span><span class="lead-names">Taj · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
+  <div class="wrap lead-at lead-in"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
 </section>
 <section class="gg" id="gg" data-theme="light" data-edge="239,233,223" aria-label="The gold globe">
   <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
