@@ -13,14 +13,14 @@ const H = 3, D = 7.5, CH = 2.25, CW = CH * .75, STEP = CH + .6, zB = -D, WALL_MI
 
 const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x0d0b09, 1);
+renderer.setClearColor(0xefe9df, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(50, 1, .05, 60);
 
 function roomLines(W) {
-  const g = new THREE.Group(), m = new THREE.LineBasicMaterial({ color: 0xb8913f, transparent: true, opacity: .55 });
-  const mf = new THREE.LineBasicMaterial({ color: 0xb8913f, transparent: true, opacity: .14 });
+  const g = new THREE.Group(), m = new THREE.LineBasicMaterial({ color: 0x9a7530, transparent: true, opacity: .7 });
+  const mf = new THREE.LineBasicMaterial({ color: 0x9a7530, transparent: true, opacity: .2 });
   const zf = 6, hw = W / 2, hh = H / 2, P = (...a) => new THREE.Vector3(...a);
   const seg = (pts, mat) => g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
   seg([P(-hw, hh, zB), P(hw, hh, zB), P(hw, -hh, zB), P(-hw, -hh, zB), P(-hw, hh, zB)], m);
@@ -32,7 +32,7 @@ function roomLines(W) {
 }
 function jaliTex() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 512; const x = c.getContext('2d');
-  x.strokeStyle = '#d6b46a'; x.lineWidth = 3; x.strokeRect(6, 6, 244, 500); x.lineWidth = 2;
+  x.strokeStyle = '#9a7530'; x.lineWidth = 3; x.strokeRect(6, 6, 244, 500); x.lineWidth = 2;
   const s = 40;
   for (let j = 0; j < 12; j++) for (let i = 0; i < 6; i++) {
     const cx = 28 + i * s, cy = 36 + j * s; x.beginPath();
@@ -43,7 +43,7 @@ function jaliTex() {
 }
 const jt = jaliTex();
 function jaliPanels(W) {
-  const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ map: jt, transparent: true, opacity: .55, depthWrite: false });
+  const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ map: jt, transparent: true, opacity: .7, depthWrite: false });
   for (const sx of [-1, 1]) for (const z of [zB + 1.6]) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(.62, 1.24), mat);
     p.position.set(sx * W / 2, -.1, z); p.rotation.y = -sx * Math.PI / 2; g.add(p);
@@ -71,8 +71,8 @@ void main(){
   float l=dot(c,vec3(.299,.587,.114));
   c=mix(mix(vec3(.10,.07,.03),vec3(.95,.78,.45),l),c,uFocus);
   vec2 e=min(vUv,1.-vUv); float edge=1.-smoothstep(0.,.006,min(e.x,e.y*.75));
-  c=mix(c,vec3(.89,.76,.49),edge*.8);
-  gl_FragColor=vec4(c*mix(.55,1.,uFocus),smoothstep(4.5,1.5,vDepth));
+  c=mix(c,vec3(.6,.46,.19),edge*.8);
+  gl_FragColor=vec4(c*mix(.8,1.,uFocus),smoothstep(4.5,1.5,vDepth));
   #include <colorspace_fragment>
 }`;
 const loader = new THREE.TextureLoader(), geo = new THREE.PlaneGeometry(CW, CH, 8, 120), cards = [];

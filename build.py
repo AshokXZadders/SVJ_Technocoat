@@ -188,7 +188,7 @@ doors = [
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
 home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · Surat', 'SVJ Technocoat, Surat: PVD coating in 15+ finishes, made-to-order steel furniture, laser cutting and SS fabrication. ISO 9001:2015, since 2018.', 'index') + header() + f'''
-<section class="lead" id="lead" data-theme="dark" data-edge="13,11,9">
+<section class="lead" id="lead" data-theme="light" data-edge="239,233,223">
   <div class="wrap lead-grid">
     <div class="lead-copy">
       <span class="br lead-in">svj technocoat · surat · est. 2018</span>
@@ -206,7 +206,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
   </div>
   <div class="wrap lead-at lead-in"><span class="br">installed at</span><span class="lead-names">Taj · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
 </section>
-<section class="gg" id="gg" data-theme="dark" data-edge="13,11,9" aria-label="The gold globe">
+<section class="gg" id="gg" data-theme="light" data-edge="239,233,223" aria-label="The gold globe">
   <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
   <canvas aria-label="An armillary globe built from thousands of small photographs of SVJ projects. From a distance it reads as gold; the left third is drawn as a pencil sketch. Tap a spot to look closer."></canvas>
   <div class="gg-ui">

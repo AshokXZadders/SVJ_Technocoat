@@ -132,7 +132,7 @@ const mat = new THREE.ShaderMaterial({
       vec3 col = mix(ph, gold, uGold) * vB;
       col += vec3(1.,.86,.6) * pow(vFace, 18.) * .22 * uGold;                              // a glint where tiles face you
       float ln = texture2D(tS, vUv).r;
-      vec3 sk = vec3(.94,.91,.86) * ln * (.65 + .35 * vFace) * mix(0., 1., uNear);
+      vec3 sk = vec3(.20,.18,.15) * ln * (.65 + .35 * vFace) * mix(0., 1., uNear);
       if (vS > .5 && (ln < .22 || uNear < .02)) discard;                                                     // sketch side: only the drawn lines
       col = mix(col, sk, smoothstep(.0, 1., vS));
       gl_FragColor = vec4(col, 1.);
@@ -161,7 +161,7 @@ lgeo.setAttribute('position', new THREE.Float32BufferAttribute(LP, 3)); lgeo.set
 const lmat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
   uniforms: { uO: { value: .85 } },
   vertexShader: `attribute float aA; varying float vA; void main(){ vA = aA; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
-  fragmentShader: `uniform float uO; varying float vA; void main(){ gl_FragColor = vec4(.94,.91,.86, vA * uO); }` });
+  fragmentShader: `uniform float uO; varying float vA; void main(){ gl_FragColor = vec4(.24,.21,.17, vA * uO); }` });
 rig.add(new THREE.LineSegments(lgeo, lmat));
 
 /* ---------- camera: still from afar; tap to fly in close, tap again to step back ---------- */
