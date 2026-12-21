@@ -16,24 +16,51 @@ WA = 'https://wa.me/919638103000?text=Hi%20SVJ%20Technocoat%2C%20I%27d%20like%20
 PAGES = [('index', 'Home'), ('pvd-coating', 'PVD Coating'), ('steel-furniture', 'Steel Furniture'),
          ('laser-fabrication', 'Laser & Fabrication'), ('projects', 'Projects'), ('about', 'About'), ('contact', 'Contact')]
 
-def head(title, desc, slug):
+SITE = 'https://www.svjtechnocoat.com/'
+SOCIAL = ['https://instagram.com/svjtechnocoat', 'https://www.youtube.com/@SVJTechnocoat', 'https://www.linkedin.com/in/svj-technocoat-2b007b220/', 'https://www.facebook.com/SVJ-Technocoat-101502418848582']
+ORG = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id": SITE + "#business", "name": "SVJ Technocoat", "url": SITE,
+       "logo": SITE + "assets/img/svj-mark.webp", "image": SITE + "assets/img/og-image.jpg",
+       "description": "PVD coating, laser cutting, stainless steel fabrication and PVD-coated furniture for hotels, airports, retail and homes. Two large-volume PVD chambers in Surat, Gujarat.",
+       "telephone": "+91-96381-03000", "email": "contact@svjtechnocoat.com", "foundingDate": "2018",
+       "address": {"@type": "PostalAddress", "streetAddress": "Plot No. AA16/A, Road No. 10, Hojiwala Industrial Estate, Vanz, Choryasi, Sachin", "addressLocality": "Surat", "addressRegion": "Gujarat", "postalCode": "394230", "addressCountry": "IN"},
+       "areaServed": "IN", "sameAs": SOCIAL,
+       "knowsAbout": ["PVD coating", "SS PVD coating", "Stainless steel PVD coating", "PVD coating job work", "Laser cutting", "Stainless steel fabrication", "Jali partitions", "PVD coated furniture"]}
+def svc_ld(name, slug, desc):
+    return {"@context": "https://schema.org", "@type": "Service", "name": name, "serviceType": name, "description": desc,
+            "provider": {"@id": SITE + "#business"}, "areaServed": {"@type": "Country", "name": "India"}, "url": SITE + slug + '.html'}
+def crumb_ld(name, slug):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE},
+        {"@type": "ListItem", "position": 2, "name": name, "item": SITE + slug + '.html'}]}
+def faq_ld(items):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in items]}
+
+def head(title, desc, slug, schema=()):
+    url = SITE + ('' if slug == 'index' else slug + '.html')
+    ld = ''.join(f'<script type="application/ld+json">{json.dumps(b, ensure_ascii=False)}</script>' for b in (ORG, *schema))
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="SVJ Technocoat">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
 <meta property="og:image" content="https://www.svjtechnocoat.com/assets/img/og-image.jpg">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121110">
-<link rel="icon" href="{W}2023/09/favicon.png">
+<link rel="icon" href="assets/img/svj-mark.webp">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/archivo-latin-standard-normal.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/site.css">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"LocalBusiness","name":"SVJ Technocoat","description":"PVD coating, steel furniture, laser cutting and SS fabrication","foundingDate":"2018","telephone":"+91-96381-03000","email":"contact@svjtechnocoat.com","url":"https://www.svjtechnocoat.com/","address":{{"@type":"PostalAddress","streetAddress":"Plot No. AA16/A, Road No. 10, Hojiwala Industrial Estate, Vanz, Sachin","addressLocality":"Surat","addressRegion":"Gujarat","postalCode":"394230","addressCountry":"IN"}}}}</script>
+{ld}
 </head>
 <body data-slug="{slug}">
 <div class="paper-grain" aria-hidden="true"></div>
@@ -96,11 +123,11 @@ def footer(scripts=()):
 </html>
 '''
 
-def pbg(title, img, alt, pos='50% 40%'):
+def pbg(title, img, alt, pos='50% 40%', h1=None):
     """Inner-page opening: one photograph, full screen; the page title is for search engines and screen readers only."""
     return f'''<section class="pbg" data-theme="dark">
   <img class="pbg-img" src="{img}" alt="{alt}" style="object-position:{pos}">
-  <h1 class="sr">{title}</h1>
+  <h1 class="sr">{h1 or title}</h1>
   <div class="pbg-meta"><span>SVJ Technocoat / {title}</span><span>Surat, India</span></div>
 </section>'''
 
@@ -207,7 +234,7 @@ doors = [
 ]
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
-home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · Surat', 'SVJ Technocoat, Surat: PVD coating in 15+ finishes, made-to-order steel furniture, laser cutting and SS fabrication. ISO 9001:2015, since 2018.', 'index') + header() + f'''
+home = head('SVJ Technocoat — PVD Coating Services, SS Fabrication & PVD Furniture in Surat', 'PVD coating services in Surat: gold, rose gold and black PVD on stainless steel, laser-cut jali partitions, SS railings and PVD-coated furniture for hotels, airports and retail. ISO 9001:2015, since 2018.', 'index') + header() + f'''
 <section class="lead" id="lead" data-theme="light" data-edge="239,233,223">
   <div class="wrap lead-grid">
     <div class="lead-copy">
@@ -248,7 +275,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
     </div>
   </div>
 </section>
-{old('hero').replace('<section class="hero" id="hero" data-theme="dark" data-name="">', '<section class="hero" id="hero" data-theme="dark">')}
+{old('hero').replace('<h1 class="word"', '<p class="word"').replace('</span></span></h1>', '</span></span></p>').replace('<section class="hero" id="hero" data-theme="dark" data-name="">', '<section class="hero" id="hero" data-theme="dark">')}
 {old('statement').replace(' data-name="— what we do"', '')}
 <section class="sec paper2 stack-sec" id="stack" data-theme="light">
   <div class="wrap stack-wrap">
@@ -306,8 +333,8 @@ trio = [('Antique PVD', 'A rich, vintage, luxurious look that stays durable and 
         ('Rainbow PVD', 'An iridescent spectrum finish for cutlery, décor, art and statement furniture.', W + '2026/06/gal-150.jpeg')]
 trio_html = ''.join(f'<article class="rv"><div class="ph"><img loading="lazy" src="{s}" alt="{t} finish sample"></div><div class="tx"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, s in trio)
 
-pvd = head('PVD Coating — 15+ finishes · SVJ Technocoat, Surat', 'PVD coating in gold, rose gold, champagne, black, bronze, copper, gunmetal, rainbow, antique and anti-fingerprint. Two large-volume chambers in Surat.', 'pvd-coating') + header() + \
-    pbg('PVD coating', 'assets/img/pvd-hero.jpg', 'A curved wall of vertical metal fins in brushed bronze, raked by low sunlight') + f'''
+pvd = head('PVD Coating Services in Surat — SS PVD Coating in Gold, Rose Gold & Black | SVJ Technocoat', 'SS PVD coating and PVD coating job work in Surat: gold, rose gold, champagne, black, bronze, copper, rainbow and anti-fingerprint PVD on stainless steel sheets, pipes, partitions, railings, furniture and hardware.', 'pvd-coating', [svc_ld('PVD coating', 'pvd-coating', 'SS PVD coating and PVD coating job work on stainless steel and brass, in two large-volume vacuum chambers in Surat.'), crumb_ld('PVD coating', 'pvd-coating')]) + header() + \
+    pbg('PVD coating', 'assets/img/pvd-hero.jpg', 'A curved wall of vertical metal fins in brushed bronze, raked by low sunlight', h1='PVD coating services in Surat') + f'''
 <section class="sec paper" data-theme="light"><div class="wrap split">
   <div><span class="br rv">the idea</span><h2 class="h-l rv" style="margin-top:16px">Not paint. <span class="serif">Not plating.</span></h2>
     <p class="lede muted rv" style="margin-top:24px">PVD bonds to the metal itself, so it won't chip, flake or tarnish like paint or electroplating. It's also a dry process, with no toxic chromium baths and no chemical waste.</p>
@@ -334,7 +361,7 @@ pvd = head('PVD Coating — 15+ finishes · SVJ Technocoat, Surat', 'PVD coating
 ''' + footer()
 
 # ============================== STEEL FURNITURE ==============================
-furn = head('Steel Furniture — made to order · SVJ Technocoat, Surat', 'Made-to-order stainless steel furniture: consoles, dining tables, chairs, bar stools and beds, fabricated, laser-cut and PVD-coated in-house in Surat.', 'steel-furniture') + header() + \
+furn = head('PVD Coated Stainless Steel Furniture — Made to Order in Surat | SVJ Technocoat', 'PVD-coated stainless steel furniture made to order: dining tables, consoles, centre tables, chairs, bar stools and beds for hotels, restaurants, showrooms and homes. Fabricated and PVD coated in Surat.', 'steel-furniture', [svc_ld('PVD coated stainless steel furniture', 'steel-furniture', 'Made-to-order stainless steel furniture, fabricated and PVD coated in Surat.'), crumb_ld('Steel furniture', 'steel-furniture')]) + header() + \
     phero('Steel <span class="serif">furniture.</span>', 'Steel furniture', 'Consoles, dining tables, chairs, bar stools and beds in stainless steel, cut, bent, welded, polished and PVD-coated under one roof.', 'assets/img/steel-furniture.jpg', 'A gold PVD console with a laser-cut jali front, a black chrome chair and a rose gold stool', pos='50% 75%') + f'''
 <section class="sec paper" data-theme="light"><div class="wrap split">
   <div class="rv" data-illus="furniture" aria-label="Illustration: a cantilever chair, side table and arc lamp"></div>
@@ -356,7 +383,7 @@ furn = head('Steel Furniture — made to order · SVJ Technocoat, Surat', 'Made-
 ''' + footer()
 
 # ============================== LASER & FABRICATION ==============================
-laser = head('Laser Cutting & SS Fabrication · SVJ Technocoat, Surat', 'Fiber laser cutting of stainless steel to 0.1 mm, jali screens and panels, and architectural SS fabrication for hotels, showrooms and airports.', 'laser-fabrication') + header() + \
+laser = head('Laser Cutting & SS Fabrication in Surat — Jali Partitions, Screens & Railings | SVJ Technocoat', 'CNC fiber laser cutting and stainless steel fabrication in Surat: laser-cut jali partitions, PVD coated SS partitions, screens, railings and cladding for hotels, showrooms and airports.', 'laser-fabrication', [svc_ld('Laser cutting and stainless steel fabrication', 'laser-fabrication', 'Fiber laser cutting, jali partitions, SS railings and architectural stainless steel fabrication with PVD finish.'), crumb_ld('Laser & fabrication', 'laser-fabrication')]) + header() + \
     phero('Laser <span class="serif">&amp; fabrication.</span>', 'Laser cutting & fabrication', 'Ultra-precise fiber laser cutting for intricate patterns, screens and panels, plus heavy and architectural stainless steel fabrication built to your exact specifications.', W + '2026/06/gal-106.jpeg', 'A laser-cut gold jali partition', pos='50% 40%') + f'''
 <section class="sec dark" data-theme="dark"><div class="wrap">
   <div class="nums rv" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -386,7 +413,7 @@ laser = head('Laser Cutting & SS Fabrication · SVJ Technocoat, Surat', 'Fiber l
 ''' + footer()
 
 # ============================== PROJECTS ==============================
-proj = head('Projects & Gallery · SVJ Technocoat, Surat', 'Gallery of SVJ Technocoat work: PVD-coated steel furniture, laser-cut screens, railings, interiors, retail displays, cutlery and hardware.', 'projects') + header() + f'''
+proj = head('Projects — PVD Coated Partitions, Railings & Furniture in Hotels and Airports | SVJ Technocoat', 'SVJ Technocoat projects: PVD-coated stainless steel jali partitions, railings, cladding, furniture and retail displays, installed in hotels, airports and stores across India.', 'projects', [crumb_ld('Projects', 'projects')]) + header() + f'''
 <section class="phero" data-theme="dark" style="min-height:72svh">
   <p class="crumb">SVJ Technocoat / Projects</p>
   <h1><span class="ln"><span>The</span></span><span class="ln"><span><span class="serif">work.</span></span></span></h1>
@@ -409,7 +436,7 @@ faqs = [('What is PVD coating?', 'PVD (physical vapour deposition) is a vacuum p
         ('Do you deliver outside Gujarat?', 'Yes. We supply across India and have served clients in 25 countries.'),
         ('How do I get a quote?', 'Use the contact form or WhatsApp us a drawing, a photo or a description with quantities. We\'ll reply with the finish, a price and a timeline.')]
 faq_html = ''.join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in faqs)
-about = head('About SVJ Technocoat · PVD coating since 2018, Surat', 'SVJ Technocoat was founded in Surat in 2018: two large-volume PVD chambers, laser cutting and SS fabrication, ISO 9001:2015 certified.', 'about') + header() + \
+about = head('About SVJ Technocoat — PVD Coating Company in Surat since 2018', 'SVJ Technocoat is a PVD coating, laser cutting and stainless steel fabrication company in Surat, Gujarat, founded in 2018. Two large-volume PVD chambers, ISO 9001:2015 certified.', 'about', [crumb_ld('About', 'about'), faq_ld(faqs)]) + header() + \
     phero('Since <span class="serif">2018.</span>', 'About', 'Founded in Surat with a straightforward mission: the finest quality PVD coatings, with outstanding service and delivery.', 'assets/img/hero-set.jpg', 'A gold PVD chair and side table in a green room', pos='50% 75%') + f'''
 <section class="sec paper" data-theme="light"><div class="wrap">
   <span class="br rv">our story</span>
@@ -447,7 +474,8 @@ about = head('About SVJ Technocoat · PVD coating since 2018, Surat', 'SVJ Techn
 
 # ============================== CONTACT ==============================
 contact_old = old('contact').replace(' data-name="— contact"', '')
-contact = head('Contact SVJ Technocoat · Get a quote', 'Get a quote for PVD coating, steel furniture, laser cutting or SS fabrication. Call +91 96381 03000 or WhatsApp SVJ Technocoat, Surat.', 'contact') + header() + f'''
+contact = head('Contact SVJ Technocoat — PVD Coating in Surat | Get a Quote', 'Get a quote for PVD coating, laser cutting, SS fabrication or PVD-coated furniture. Call +91 96381 03000, WhatsApp, or visit us at Hojiwala Industrial Estate, Sachin, Surat.', 'contact', [crumb_ld('Contact', 'contact')]) + header() + f'''
+<h1 class="sr">Contact SVJ Technocoat, PVD coating in Surat</h1>
 {contact_old.replace('<section class="contact" id="contact" data-theme="dark">', '<section class="contact" id="contact" data-theme="dark" style="padding-top:22vh">')}
 <section class="sec paper" data-theme="light"><div class="wrap split" style="align-items:start">
   <div><span class="br rv">visit the workshop</span><h2 class="h-l rv" style="margin-top:16px">Hojiwala, <span class="serif">Surat.</span></h2>
@@ -465,3 +493,9 @@ for name, page in [('index', home), ('pvd-coating', pvd), ('steel-furniture', fu
     page = page.replace('</head>', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n</head>', 1)
     open(f'{name}.html', 'w').write(page)
     print(name, len(page))
+
+# ---------- sitemap + robots for search engines
+_pages = ['', 'pvd-coating.html', 'steel-furniture.html', 'laser-fabrication.html', 'projects.html', 'about.html', 'contact.html']
+open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod></url>\n' for p in _pages) + '</urlset>\n')
+open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
