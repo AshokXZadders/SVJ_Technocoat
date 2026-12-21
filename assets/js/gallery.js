@@ -1,13 +1,13 @@
-/* SVJ Technocoat — the finish gallery.
-   A dark room drawn in gold lines. One ribbon of installed-work photos runs across the ceiling,
-   down the back wall and out along the floor; scrolling the page moves the ribbon, and each photo
-   rests on the back wall for a moment in full colour (the rest are toned gold). */
+/* SVJ Technocoat — the opening's finish gallery (replaces the old photo slider).
+   A dark room drawn in gold lines. One ribbon of installed-work photos runs across the ceiling, down the
+   back wall and out along the floor; every few seconds the next photo comes to rest on the back wall in
+   full colour (the rest are toned gold). Drag or swipe to move it yourself; a click moves on one photo. */
 import * as THREE from 'three';
-const sec = document.getElementById('gallery');
-if (sec) start();
+const sec = document.getElementById('lead');
+const box = sec && sec.querySelector('.lead-room');
+if (box) start();
 async function start() {
-await new Promise(res => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); res(); } }, { rootMargin: '100% 0px' }); io.observe(sec); });
-const stick = sec.querySelector('.gal-stick'), cv = sec.querySelector('canvas');
+const cv = box.querySelector('canvas'), grid = sec.querySelector('.lead-grid'), copy = sec.querySelector('.lead-copy'), at = sec.querySelector('.lead-at');
 const N = 10;
 const H = 3, D = 7.5, CH = 2.25, CW = CH * .75, STEP = CH + .6, zB = -D, WALL_MID = D + H / 2, LOOP = N * STEP;
 
@@ -44,7 +44,7 @@ function jaliTex() {
 const jt = jaliTex();
 function jaliPanels(W) {
   const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ map: jt, transparent: true, opacity: .55, depthWrite: false });
-  for (const sx of [-1, 1]) for (const z of [zB + 1.6, zB + 4.4]) {
+  for (const sx of [-1, 1]) for (const z of [zB + 1.6]) {
     const p = new THREE.Mesh(new THREE.PlaneGeometry(.62, 1.24), mat);
     p.position.set(sx * W / 2, -.1, z); p.rotation.y = -sx * Math.PI / 2; g.add(p);
   }
@@ -84,33 +84,44 @@ for (let i = 0; i < N; i++) {
 }
 
 let room, jali;
+const narrow = () => innerWidth <= 760;
 function layout() {
-  const w = stick.clientWidth, h = stick.clientHeight, asp = w / h;
-  renderer.setSize(w, h, false); cam.aspect = asp;
-  const W = asp < .8 ? 2.7 : Math.min(6.2, Math.max(4.2, H * asp * .92));
-  const frac = asp < .8 ? .36 : .6;
+  if (!narrow()) box.style.height = Math.max(420, at.offsetTop - 10) + 'px'; else box.style.height = '';
+  const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+  renderer.setSize(w, h, false); cam.aspect = w / h;
+  let cx = w / 2, cy = h / 2, colW = w * .8;
+  if (!narrow()) {
+    const g = grid.getBoundingClientRect(), b = box.getBoundingClientRect(), c = copy.getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 60;
+    colW = (g.width - gap) * .75 / 2;
+    cx = g.right - colW / 2 - b.left;
+    cy = (c.top + c.bottom) / 2 - b.top;
+  }
+  const frac = narrow() ? .5 : .5;   // back wall height as a share of the canvas
   const dist = (H / frac) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2));
-  cam.position.set(0, 0, zB + dist); cam.lookAt(0, 0, zB); cam.updateProjectionMatrix();
+  const unit = H / (frac * h);                                          // world units per pixel at the back wall
+  const W = Math.max(CW + .7, Math.min(6.2, (narrow() ? w * .78 : colW * .88) * unit));
+  cam.position.set(0, 0, zB + dist); cam.lookAt(0, 0, zB);
+  cam.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h);
+  cam.updateProjectionMatrix();
   if (room) scene.remove(room); if (jali) scene.remove(jali);
   room = roomLines(W); jali = jaliPanels(W); scene.add(room, jali);
 }
-layout(); new ResizeObserver(layout).observe(stick);
+layout(); new ResizeObserver(layout).observe(sec); addEventListener('load', layout);
 
-/* page scroll → ribbon; each photo dwells on the wall (eased steps) */
-const span = () => Math.max(1, sec.offsetHeight - stick.offsetHeight);
-const progress = () => Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / span()));
-const dwell = r => { const k = Math.floor(r), f = Math.min(1, Math.max(0, (r - k - .25) / .5)); return k + f * f * (3 - 2 * f); };   // half of each step rests on the wall
-const goTo = i => { const top = sec.getBoundingClientRect().top + scrollY; scrollTo({ top: top + span() * Math.min(N - 1, Math.max(0, i)) / (N - 1), behavior: 'smooth' }); };
-sec.querySelector('.gal-next')?.addEventListener('click', () => goTo(Math.round(progress() * (N - 1)) + 1));
-sec.querySelector('.gal-prev')?.addEventListener('click', () => goTo(Math.round(progress() * (N - 1)) - 1));
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let pos = dwell(progress() * (N - 1)) * STEP, running = false, t0 = 0;
+/* auto-advance, drag / swipe, click for next */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, HOLD = 4200;
+let pos = 0, target = 0, dragging = false, moved = 0, lastX = 0, lastY = 0, lastMove = performance.now();
+box.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; box.classList.add('drag'); });
+addEventListener('pointermove', e => { if (!dragging) return; const d = (lastY - e.clientY) + (lastX - e.clientX) * .6; moved += Math.abs(d); target += d * .012; lastX = e.clientX; lastY = e.clientY; lastMove = performance.now(); });
+addEventListener('pointerup', () => { if (!dragging) return; dragging = false; box.classList.remove('drag'); target = (Math.round(target / STEP) + (moved < 6 ? 1 : 0)) * STEP; lastMove = performance.now(); });
+addEventListener('pointercancel', () => { dragging = false; box.classList.remove('drag'); target = Math.round(target / STEP) * STEP; });
+let running = false, t0 = 0;
 function frame(now) {
   if (!running) return;
   const dt = Math.min(.05, (now - t0) / 1000 || .016); t0 = now;
-  const target = dwell(progress() * (N - 1)) * STEP;
-  pos += (target - pos) * Math.min(1, dt * (reduce ? 30 : 7));
+  if (!reduce && !dragging && now - lastMove > HOLD && !document.hidden) { target = (Math.round(target / STEP) + 1) * STEP; lastMove = now; }
+  pos += (target - pos) * Math.min(1, dt * (dragging ? 14 : reduce ? 30 : 3.2));
   for (let i = 0; i < N; i++) {
     let s = WALL_MID + (i * STEP - pos);
     s = ((s - WALL_MID + LOOP / 2) % LOOP + LOOP) % LOOP - LOOP / 2 + WALL_MID;

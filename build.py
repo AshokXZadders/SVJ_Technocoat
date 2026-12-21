@@ -202,17 +202,7 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
         <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
       </dl>
     </div>
-    <figure class="lead-frame" aria-roledescription="carousel" aria-label="Recent installed work">
-      <div class="lead-slides">
-        <img src="assets/work/2026-06-gal-106.webp" alt="Laser-cut gold jali partition in a lift lobby" data-cap="Jali partition · lift lobby">
-        <img src="assets/work/2026-06-gal-157.webp" alt="Gold PVD staircase railing" data-cap="Staircase railing">
-        <img src="assets/work/2026-06-gal-144.webp" alt="Hotel reception in PVD-finished metal" data-cap="Reception">
-        <img src="assets/work/2026-06-gal-77.webp" alt="Lift lobby with PVD-coated lift doors" data-cap="Lift lobby">
-        <img src="assets/work/2026-06-gal-40.webp" alt="Laser-cut metal partition" data-cap="Partition screen">
-        <img src="assets/work/2026-06-gal-132.webp" alt="Rose gold PVD lift doors" data-cap="Lift doors">
-      </div>
-      <figcaption class="lead-cap"><span class="lead-cap-t">Jali partition · lift lobby</span><span class="lead-cap-n">01 / 06</span><i class="lead-bar"><b></b></i></figcaption>
-    </figure>
+    <div class="lead-room" role="img" aria-label="A dark gallery room drawn in gold lines. Photographs of SVJ installed work travel across the ceiling, rest on the back wall and slide out along the floor."><canvas></canvas></div>
   </div>
   <div class="wrap lead-at lead-in"><span class="br">installed at</span><span class="lead-names">Taj · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
 </section>
@@ -229,14 +219,6 @@ home = head('SVJ Technocoat — PVD Coating, Steel Furniture & Laser Cutting · 
   </div>
   <p class="gg-cap">every tile is a real SVJ project</p>
   <button class="gg-back" type="button">← step back</button>
-</section>
-<section class="gal" id="gallery" data-theme="dark" data-edge="13,11,9" aria-label="Installed work">
-  <div class="gal-stick">
-    <canvas aria-label="A dark gallery room drawn in gold lines. Photographs of SVJ installed work run across the ceiling, down the back wall and along the floor as you scroll."></canvas>
-    <div class="gal-vig" aria-hidden="true"></div>
-    <div class="gal-head"><span class="br">installed work</span><h2 class="h-l">The finish <span class="serif g">gallery.</span></h2></div>
-    <div class="gal-nav"><button class="gal-prev" type="button" aria-label="Previous photo">↑</button><button class="gal-next" type="button" aria-label="Next photo">↓</button></div>
-  </div>
 </section>
 {old('hero').replace('<section class="hero" id="hero" data-theme="dark" data-name="">', '<section class="hero" id="hero" data-theme="dark">')}
 {old('statement').replace(' data-name="— what we do"', '')}
