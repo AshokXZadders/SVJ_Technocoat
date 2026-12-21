@@ -102,6 +102,17 @@ def footer(scripts=()):
 </html>
 '''
 
+def pgrid(title_html, crumb, lead, pics, cta=('contact.html', 'Get a quote')):
+    """Inner-page opening: title and one line on cream, then a plain grid of real work."""
+    tiles = ''.join(f'<figure><img src="assets/work/2026-06-gal-{n}.webp" alt="{a}"{" loading=\"lazy\"" if i > 3 else ""}></figure>' for i, (n, a) in enumerate(pics))
+    return f'''<section class="pgrid" data-theme="light">
+  <div class="pg-top">
+    <div><p class="crumb">SVJ Technocoat / {crumb}</p><h1>{title_html}</h1></div>
+    <div><p class="pg-lead">{lead}</p><div class="pg-cta"><a class="btn goldb" href="{cta[0]}">{cta[1]} <span class="arr">→</span></a><a class="btn pg-ghost" href="#finList">See all finishes</a></div></div>
+  </div>
+  <div class="pg-grid">{tiles}</div>
+</section>'''
+
 def phero(title_html, crumb, lead, bg, alt, cta=('contact.html', 'Get a quote'), pos='50% 60%'):
     return f'''<section class="phero" data-theme="dark">
   <img class="bg" src="{bg}" alt="{alt}" data-parallax="0.12" style="object-position:{pos}">
@@ -294,7 +305,9 @@ trio = [('Antique PVD', 'A rich, vintage, luxurious look that stays durable and 
 trio_html = ''.join(f'<article class="rv"><div class="ph"><img loading="lazy" src="{s}" alt="{t} finish sample"></div><div class="tx"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, s in trio)
 
 pvd = head('PVD Coating — 15+ finishes · SVJ Technocoat, Surat', 'PVD coating in gold, rose gold, champagne, black, bronze, copper, gunmetal, rainbow, antique and anti-fingerprint. Two large-volume chambers in Surat.', 'pvd-coating') + header() + \
-    phero('PVD <span class="serif">coating.</span>', 'PVD coating', 'Physical vapour deposition: metal turned to vapour in a vacuum, and rebuilt on your product as a dense, colour-stable film a few microns thick.', 'assets/img/chamber.jpg', 'Inside a PVD vacuum chamber lit by violet plasma') + f'''
+    pgrid('PVD <span class="serif">coating.</span>', 'PVD coating', 'Physical vapour deposition: metal turned to vapour in a vacuum, and rebuilt on your product as a dense, colour-stable film a few microns thick.',
+          [('106', 'Gold jali arches in a hotel lift lobby'), ('23', 'Stainless sheets in several PVD colours'), ('110', 'Velvet bar stool on a gold PVD base'), ('77', 'Rose gold lift lobby'),
+           ('149', 'Rainbow PVD stainless sheet'), ('12', 'Dining table with a sculpted gold base'), ('42', 'Laser-cut leaf-pattern jali panel in gold'), ('145', 'Rose gold cutlery')]) + f'''
 <section class="sec paper" data-theme="light"><div class="wrap split">
   <div><span class="br rv">the idea</span><h2 class="h-l rv" style="margin-top:16px">Not paint. <span class="serif">Not plating.</span></h2>
     <p class="lede muted rv" style="margin-top:24px">PVD bonds to the metal itself, so it won't chip, flake or tarnish like paint or electroplating. It's also a dry process, with no toxic chromium baths and no chemical waste.</p>
