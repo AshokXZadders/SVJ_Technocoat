@@ -623,3 +623,10 @@ footer:hover .f-word{color:#2d2a25}
  .top.mini .nav a[aria-current=page] .ni{transform:scale(1.55)}
  .top.mini .nav a[aria-current=page]::after{display:none}
 }
+
+/* ---------- inner-page opening: one full-screen photograph ---------- */
+.pbg{position:relative;height:100svh;min-height:560px;overflow:hidden;color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(26px,5vh,48px);background:#1a1713}
+.pbg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,12,10,.25),transparent 25%,transparent 60%,rgba(14,12,10,.6));pointer-events:none}
+.pbg-meta{position:relative;z-index:2;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(239,233,223,.22);font:400 11px/1 var(--mono);letter-spacing:.04em;color:rgba(239,233,223,.62)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
