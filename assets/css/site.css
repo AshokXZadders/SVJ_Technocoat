@@ -630,3 +630,16 @@ footer:hover .f-word{color:#2d2a25}
 .pbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,12,10,.25),transparent 25%,transparent 60%,rgba(14,12,10,.6));pointer-events:none}
 .pbg-meta{position:relative;z-index:2;display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(239,233,223,.22);font:400 11px/1 var(--mono);letter-spacing:.04em;color:rgba(239,233,223,.62)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- plain text blocks (search-friendly content) ---------- */
+.kw{display:grid;gap:0 clamp(24px,3vw,48px);border-top:1px solid currentColor}
+.kw3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kw2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kw>div{padding:26px 0 30px;border-bottom:1px solid var(--rule)}
+.dark .kw>div{border-color:var(--line-d)}
+.kw h3{font-size:clamp(19px,1.5vw,23px);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.kw p{margin-top:10px;font-size:15.5px;line-height:1.6;opacity:.78;max-width:46ch}
+.kw a.ul{display:inline-block;margin-top:8px;border-bottom:1px solid currentColor;font-weight:500;opacity:1}
+.kw a.ul::after{content:" →"}
+@media (max-width:900px){.kw3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.kw3,.kw2{grid-template-columns:1fr}}

@@ -14,7 +14,7 @@ CAT = W + '2023/09/SVJTC-Catalog.pdf'
 WA = 'https://wa.me/919638103000?text=Hi%20SVJ%20Technocoat%2C%20I%27d%20like%20a%20quote.'
 
 PAGES = [('index', 'Home'), ('pvd-coating', 'PVD Coating'), ('steel-furniture', 'Steel Furniture'),
-         ('laser-fabrication', 'Laser & Fabrication'), ('projects', 'Projects'), ('about', 'About'), ('contact', 'Contact')]
+         ('laser-fabrication', 'Laser & Fabrication'), ('projects', 'Projects'), ('about', 'About'), ('contact', 'Contact'), ('hotel-projects', 'Hotel Projects')]
 
 SITE = 'https://www.svjtechnocoat.com/'
 SOCIAL = ['https://instagram.com/svjtechnocoat', 'https://www.youtube.com/@SVJTechnocoat', 'https://www.linkedin.com/in/svj-technocoat-2b007b220/', 'https://www.facebook.com/SVJ-Technocoat-101502418848582']
@@ -93,6 +93,25 @@ LB = '''<div class="lb" id="lb" aria-hidden="true" role="dialog" aria-label="Pho
   <div class="lb-bot"><span><b id="lbCap"></b> · <span id="lbCat"></span></span><a id="lbAsk" target="_blank" rel="noopener">Ask for something similar →</a></div>
 </div>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+'''
+
+def kw(eyebrow, title_html, intro, items, theme='paper', cols=3):
+    """Plain, readable text blocks (written around what buyers search for)."""
+    t = 'light' if theme.startswith('paper') else 'dark'
+    blocks = ''.join(f'<div class="rv"><h3>{h}</h3><p>{d}</p></div>' for h, d in items)
+    return f'''<section class="sec {theme} kw-sec" data-theme="{t}"><div class="wrap">
+  <div class="head-row"><div><span class="br rv">{eyebrow}</span><h2 class="h-l rv" style="margin-top:16px">{title_html}</h2></div><p class="muted rv" style="max-width:40ch">{intro}</p></div>
+  <div class="kw kw{cols}">{blocks}</div>
+</div></section>
+'''
+
+def faqsec(items, title_html='Good <span class="serif g">questions.</span>', theme='dark'):
+    t = 'light' if theme.startswith('paper') else 'dark'
+    rows = ''.join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in items)
+    return f'''<section class="sec {theme}" data-theme="{t}"><div class="wrap split" style="align-items:start">
+  <div><span class="br rv">faq</span><h2 class="h-l rv" style="margin-top:16px">{title_html}</h2></div>
+  <div class="faq">{rows}</div>
+</div></section>
 '''
 
 def footer(scripts=()):
@@ -234,7 +253,7 @@ doors = [
 ]
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
-home = head('SVJ Technocoat — PVD Coating Services, SS Fabrication & PVD Furniture in Surat', 'PVD coating services in Surat: gold, rose gold and black PVD on stainless steel, laser-cut jali partitions, SS railings and PVD-coated furniture for hotels, airports and retail. ISO 9001:2015, since 2018.', 'index') + header() + f'''
+home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication with PVD Coating, Surat', 'PVD coating service provider in Surat, Gujarat: PVD coating job work, SS fabrication with PVD coating, designer SS partitions and panels, PVD coated SS profiles and sheets, and customized stainless steel furniture for hotel projects. ISO 9001:2015.', 'index') + header() + f'''
 <section class="lead" id="lead" data-theme="light" data-edge="239,233,223">
   <div class="wrap lead-grid">
     <div class="lead-copy">
@@ -305,6 +324,14 @@ home = head('SVJ Technocoat — PVD Coating Services, SS Fabrication & PVD Furni
   </div>
 </section>
 {old('colour').replace(' data-name="— the finishes"', '').replace('</section>', '<div class="wrap" style="margin-top:5vh"><a class="btn solid rv" href="pvd-coating.html">Explore every finish <span class="arr">→</span></a></div></section>', 1)}
+{kw('svj technocoat', 'PVD coating service provider <span class="serif g">in India.</span>', 'SS fabrication and PVD coating manufacturers in Surat, Gujarat, working with contractors, architects and brands across India.', [
+  ('PVD coating and job work', 'Decorative PVD coating on stainless steel and brass in gold, rose gold, black, antique and anti-fingerprint finishes. <a class="ul" href="pvd-coating.html">PVD coating services</a>'),
+  ('SS fabrication with PVD coating', 'Designer SS partitions and panels, railings, cladding and elevator panels, laser-cut and fabricated in-house. <a class="ul" href="laser-fabrication.html">Laser cutting &amp; fabrication</a>'),
+  ('Customized stainless steel furniture', 'Tables, consoles, seating and vanity frames, made to order and PVD coated. <a class="ul" href="steel-furniture.html">Steel furniture</a>'),
+  ('Hotel and hospitality projects', 'SS PVD coating vendors for hotel projects: lobbies, lifts, rooms and restaurants. <a class="ul" href="hotel-projects.html">Hotel projects</a>'),
+  ('PVD coated SS sheets and profiles', 'Coated stainless steel sheets, pipes and profiles for fabricators and interior contractors.'),
+  ('ISO-certified, pan-India and export', 'ISO 9001:2015 quality, two large-volume PVD chambers in Surat, delivery across India and export.'),
+], 'dark')}
 {films('brand,pvd,laser')}
 {cta()}
 ''' + footer(('lead.js', '<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script><script type="module" src="assets/js/gallery.js"></script>',))
@@ -333,7 +360,17 @@ trio = [('Antique PVD', 'A rich, vintage, luxurious look that stays durable and 
         ('Rainbow PVD', 'An iridescent spectrum finish for cutlery, décor, art and statement furniture.', W + '2026/06/gal-150.jpeg')]
 trio_html = ''.join(f'<article class="rv"><div class="ph"><img loading="lazy" src="{s}" alt="{t} finish sample"></div><div class="tx"><h3>{t}</h3><p>{d}</p></div></article>' for t, d, s in trio)
 
-pvd = head('PVD Coating Services in Surat — SS PVD Coating in Gold, Rose Gold & Black | SVJ Technocoat', 'SS PVD coating and PVD coating job work in Surat: gold, rose gold, champagne, black, bronze, copper, rainbow and anti-fingerprint PVD on stainless steel sheets, pipes, partitions, railings, furniture and hardware.', 'pvd-coating', [svc_ld('PVD coating', 'pvd-coating', 'SS PVD coating and PVD coating job work on stainless steel and brass, in two large-volume vacuum chambers in Surat.'), crumb_ld('PVD coating', 'pvd-coating')]) + header() + \
+PVD_FAQ = [
+ ('How much does PVD coating cost?', 'It depends on the size and surface area of the parts, the finish, the quantity and how much polishing they need first. Job work is usually priced per square foot, per piece or per kg. Send a photo or drawing with sizes and quantity and we will reply with an exact price.'),
+ ('Do you take PVD coating job work in Surat?', 'Yes. Send your polished stainless steel or brass parts to our facility at Hojiwala Industrial Estate, Sachin, and we coat them in the finish you choose. We also collect and dispatch across India.'),
+ ('Do you work on hotel projects?', 'Yes. We are SS PVD coating vendors for hotel projects across India, supplying coated and fabricated metalwork through interior contractors and fit-out companies, with approval samples and phased deliveries.'),
+ ('What is antique PVD coating?', 'Antique PVD is a darkened, brushed finish in gold, brass or bronze tones that looks aged and rich. It is popular for hotel lobbies, lift portals and furniture.'),
+ ('What is anti-fingerprint PVD coating?', 'A clear protective top layer applied over the PVD colour, so handled surfaces like lift panels, door handles and counters show fewer fingerprints and are easier to clean.'),
+ ('Can you PVD coat elevator panels, facades and pillars?', 'Yes. We coat stainless steel lift panels and doors, column and pillar cladding and facade panels, in two large-volume chambers that take long sheets.'),
+ ('Which cities do you supply?', 'We are based in Surat and supply across India, including Ahmedabad, Vadodara, Mumbai, Pune, Delhi NCR, Jaipur, Bengaluru, Hyderabad and Chennai, and we export.'),
+]
+
+pvd = head('PVD Coating Services & Job Work in Surat — Gold, Rose Gold, Antique & Anti-fingerprint | SVJ Technocoat', 'PVD coating job work and SS PVD coating in Surat: gold, rose gold, antique and anti-fingerprint PVD on stainless steel sheets, profiles, elevator panels, pillars, partitions, furniture, hardware and bath fittings. Hotel projects across India.', 'pvd-coating', [svc_ld('PVD coating', 'pvd-coating', 'SS PVD coating and PVD coating job work on stainless steel and brass, in two large-volume vacuum chambers in Surat.'), crumb_ld('PVD coating', 'pvd-coating'), faq_ld(PVD_FAQ)]) + header() + \
     pbg('PVD coating', 'assets/img/pvd-hero.jpg', 'A curved wall of vertical metal fins in brushed bronze, raked by low sunlight', h1='PVD coating services in Surat') + f'''
 <section class="sec paper" data-theme="light"><div class="wrap split">
   <div><span class="br rv">the idea</span><h2 class="h-l rv" style="margin-top:16px">Not paint. <span class="serif">Not plating.</span></h2>
@@ -355,13 +392,32 @@ pvd = head('PVD Coating Services in Surat — SS PVD Coating in Gold, Rose Gold 
 <section class="sec paper2 services" data-theme="light"><div class="wrap">
   <div class="sec-top"><div><span class="br rv">applications</span><h2 class="rv" style="margin-top:16px">What we <span class="serif">coat.</span></h2></div><p class="rv">Send a drawing, a sample or a photo and we'll recommend the finish.</p></div>
   <div class="idx">{apps_html}</div></div></section>
+{kw('applications', 'PVD for <span class="serif">serious projects.</span>', 'A PVD coating service provider for hotels, commercial interiors, architects and manufacturers across India.', [
+  ('PVD coating for hotel projects', 'Lobby screens, lift portals, reception counters, railings, vanity frames and furniture for 5-star hotels and resorts, matched in one finish across the property.'),
+  ('Elevator panels, facades and pillars', 'Architectural PVD coating for stainless steel lift panels and doors, column and pillar cladding, and facade panels.'),
+  ('Antique and anti-fingerprint PVD', 'Antique gold, brass and bronze finishes, and anti-fingerprint PVD for lifts, handles and counters that are touched all day.'),
+  ('Gold and rose gold PVD coating', 'Our most requested colours, on mirror, satin or hairline stainless steel: sheets, furniture, hardware and fittings.'),
+  ('PVD coated SS sheets and profiles', 'PVD-coated stainless steel sheets, pipes and profiles for fabricators, cladding and interior trims.'),
+  ('Hardware, faucets and bath fittings', 'Door handles, cabinet pulls, hinges, taps, shower fittings and bath accessories in gold, black, rose gold and gunmetal.'),
+  ('PVD coating job work', 'Send polished parts and we coat them, from single samples to bulk and repeat orders.'),
+  ('SS fabrication with PVD coating', 'Or hand us the complete job: laser cutting, fabrication, polishing and PVD coating under one roof.'),
+  ('ISO-certified, export quality', 'An ISO 9001:2015 quality system with colour and finish checks on every batch, and packing for export.'),
+], 'paper')}
+{faqsec(PVD_FAQ, 'PVD coating, <span class="serif g">answered.</span>')}
 {gallery('objects,spaces,furniture', 'pvd-work', 'Coated <span class="serif">by SVJ.</span>', 'Cutlery, tableware, interiors and furniture from our gallery.', 'paper', 12)}
 {films('pvd')}
 {cta()}
 ''' + footer()
 
 # ============================== STEEL FURNITURE ==============================
-furn = head('PVD Coated Stainless Steel Furniture — Made to Order in Surat | SVJ Technocoat', 'PVD-coated stainless steel furniture made to order: dining tables, consoles, centre tables, chairs, bar stools and beds for hotels, restaurants, showrooms and homes. Fabricated and PVD coated in Surat.', 'steel-furniture', [svc_ld('PVD coated stainless steel furniture', 'steel-furniture', 'Made-to-order stainless steel furniture, fabricated and PVD coated in Surat.'), crumb_ld('Steel furniture', 'steel-furniture')]) + header() + \
+FURN_FAQ = [
+ ('Do you make customized stainless steel furniture?', 'Yes. Most of our furniture is made to the drawings of architects, interior designers, furniture brands and hotels, in stainless steel with a PVD finish.'),
+ ('Do you supply furniture for hotels and restaurants?', 'Yes. We make tables, consoles, chairs, bar stools, vanity frames and display units for hotels, resorts, restaurants and showrooms, and repeat orders that match.'),
+ ('Can you PVD coat furniture we have already made?', 'Yes. We take stainless steel furniture PVD job work for furniture makers: send the polished frames and we coat them in the finish you choose.'),
+ ('Which finishes can furniture have?', 'Gold, rose gold, champagne, black, antique bronze, copper, gunmetal and rainbow PVD, on mirror, satin or hairline stainless steel, with an anti-fingerprint option.'),
+]
+
+furn = head('Customized Stainless Steel Furniture with PVD Coating — Hotels & Restaurants | SVJ Technocoat', 'Customized stainless steel furniture with PVD coating: tables, consoles, chairs, bar stools and hotel vanity frames, plus furniture PVD job work. Luxury hospitality metal furniture made in Surat.', 'steel-furniture', [svc_ld('PVD coated stainless steel furniture', 'steel-furniture', 'Made-to-order stainless steel furniture, fabricated and PVD coated in Surat.'), crumb_ld('Steel furniture', 'steel-furniture'), faq_ld(FURN_FAQ)]) + header() + \
     phero('Steel <span class="serif">furniture.</span>', 'Steel furniture', 'Consoles, dining tables, chairs, bar stools and beds in stainless steel, cut, bent, welded, polished and PVD-coated under one roof.', 'assets/img/steel-furniture.jpg', 'A gold PVD console with a laser-cut jali front, a black chrome chair and a rose gold stool', pos='50% 75%') + f'''
 <section class="sec paper" data-theme="light"><div class="wrap split">
   <div class="rv" data-illus="furniture" aria-label="Illustration: a cantilever chair, side table and arc lamp"></div>
@@ -378,12 +434,28 @@ furn = head('PVD Coated Stainless Steel Furniture — Made to Order in Surat | S
 {sectors([('Hotels', 'Lounge seating, dining sets, consoles and bar furniture.', W + '2026/06/gal-134.jpeg', 'Hotel lounge with metal screens', 'projects.html#spaces'),
           ('Showrooms', 'Display tables, shelving and feature pieces that sell the room.', W + '2026/06/gal-88.jpeg', 'Showroom with metal display furniture', 'projects.html#retail'),
           ('Homes', 'Dining tables, consoles, coffee tables and chairs, built to last.', W + '2026/06/gal-61.jpeg', 'Dining room with gold steel table', 'projects.html#furniture')], 'Made for <span class="serif g">every room.</span>')}
+{kw('for hotels &amp; brands', 'Luxury furniture, <span class="serif">built in steel.</span>', 'Customized stainless steel furniture with PVD coating, for hospitality, retail and homes.', [
+  ('Customized stainless steel furniture', 'Made to your drawing or reference: dining and coffee tables, consoles, beds, chairs and bar stools.'),
+  ('Hotel and restaurant furniture', 'Luxury hospitality metal furniture with PVD coating, made in repeat batches that match piece for piece.'),
+  ('Vanity frames and fixtures', 'Stainless steel vanity frames, mirror frames and bathroom fixtures for hotel rooms, in gold, rose gold or black PVD.'),
+  ('Display and retail units', 'Shelving, racks, bar trolleys and display counters for showrooms and stores.'),
+  ('Furniture PVD job work', 'PVD coating for furniture frames you have already fabricated, for furniture makers and brands.'),
+  ('Designer finishes', 'Gold, rose gold, antique and anti-fingerprint PVD, on mirror, satin or hairline steel.'),
+], 'paper')}
+{faqsec(FURN_FAQ, 'Furniture, <span class="serif g">answered.</span>')}
 {films('furniture', 'Dining tables, <span class="serif g">on film.</span>')}
 {cta('Have a piece <span class="serif g">in mind?</span>', 'Share a sketch, a photo or a size. We\'ll price it in steel and your chosen finish.', 'ox')}
 ''' + footer()
 
 # ============================== LASER & FABRICATION ==============================
-laser = head('Laser Cutting & SS Fabrication in Surat — Jali Partitions, Screens & Railings | SVJ Technocoat', 'CNC fiber laser cutting and stainless steel fabrication in Surat: laser-cut jali partitions, PVD coated SS partitions, screens, railings and cladding for hotels, showrooms and airports.', 'laser-fabrication', [svc_ld('Laser cutting and stainless steel fabrication', 'laser-fabrication', 'Fiber laser cutting, jali partitions, SS railings and architectural stainless steel fabrication with PVD finish.'), crumb_ld('Laser & fabrication', 'laser-fabrication')]) + header() + \
+LASER_FAQ = [
+ ('Do you offer custom laser cutting with PVD coating?', 'Yes. We cut stainless steel sheet on our fiber laser, then fabricate, polish and PVD coat it, so you get finished panels from one supplier.'),
+ ('Can you make designer SS partitions and panels to our pattern?', 'Yes. Send the pattern as a DXF, a PDF or an image. We prepare the cutting file, share it for approval and cut it.'),
+ ('Do you work as a metalwork contractor for hotel interiors?', 'Yes. We fabricate and finish partitions, jali screens, railings, cladding and lift portals for hotel and commercial projects, supplied through interior contractors.'),
+ ('Do you also cut mild steel?', 'Our focus is stainless steel for interiors. Ask us about other metals and thicknesses when you enquire.'),
+]
+
+laser = head('Custom Laser Cutting & PVD Coating — Designer SS Partitions, Panels & Railings | SVJ Technocoat', 'Custom laser cutting and PVD coating with SS fabrication in Surat: designer SS partitions and panels, jali screens, railings, elevator panels and pillar cladding for hotels and commercial interiors.', 'laser-fabrication', [svc_ld('Laser cutting and stainless steel fabrication', 'laser-fabrication', 'Fiber laser cutting, jali partitions, SS railings and architectural stainless steel fabrication with PVD finish.'), crumb_ld('Laser & fabrication', 'laser-fabrication'), faq_ld(LASER_FAQ)]) + header() + \
     phero('Laser <span class="serif">&amp; fabrication.</span>', 'Laser cutting & fabrication', 'Ultra-precise fiber laser cutting for intricate patterns, screens and panels, plus heavy and architectural stainless steel fabrication built to your exact specifications.', W + '2026/06/gal-106.jpeg', 'A laser-cut gold jali partition', pos='50% 40%') + f'''
 <section class="sec dark" data-theme="dark"><div class="wrap">
   <div class="nums rv" style="grid-template-columns:repeat(4,minmax(0,1fr))">
@@ -408,6 +480,15 @@ laser = head('Laser Cutting & SS Fabrication in Surat — Jali Partitions, Scree
 {sectors([('Hotel projects', 'Luxury lobbies, decorative pillars, custom railings and premium vanity frames.', W + '2026/06/gal-133.jpeg', 'Hotel lobby with metal screens', 'projects.html#spaces'),
           ('Showrooms', 'High-gloss display racks, wall panels and branding elements that attract customers.', W + '2026/06/gal-138.jpeg', 'Boutique with gold display fixtures', 'projects.html#retail'),
           ('Airport projects', 'Heavy-duty, scratch-resistant metalwork for high-traffic public spaces.', W + '2026/06/gal-77.jpeg', 'Lift lobby with metal cladding', 'projects.html#spaces')], 'Built for <span class="serif g">high-end spaces.</span>')}
+{kw('cut · build · coat', 'Partitions, panels <span class="serif">and railings.</span>', 'Custom laser cutting and PVD coating, with stainless steel fabrication in between, all in one facility.', [
+  ('Designer SS partitions and panels', 'Laser-cut jali partitions, room dividers and decorative panels in any pattern, framed and PVD coated.'),
+  ('Custom laser cutting and PVD coating', 'Fiber laser cutting of stainless steel sheet and pipe, finished in gold, rose gold, black or antique PVD.'),
+  ('SS fabrication with PVD coating', 'Bending, TIG welding, grinding and polishing, then PVD, for railings, frames, counters and fixtures.'),
+  ('Elevator panels and pillars', 'Lift panels and portals, column and pillar cladding, and facade panels, cut, fabricated and coated.'),
+  ('Hospitality metalwork contractor', 'Custom metalwork for hotel lobbies, restaurants and resorts, supplied through interior contractors.'),
+  ('PVD coated SS sheets and profiles', 'Coated sheets, pipes and profiles ready for your own fabrication.'),
+], 'paper')}
+{faqsec(LASER_FAQ, 'Cutting and fabrication, <span class="serif g">answered.</span>')}
 {films('laser,brand', 'From the <span class="serif g">workshop.</span>')}
 {cta('Send us <span class="serif g">the pattern.</span>', 'A DXF, a PDF drawing or a photo of a design you like. We\'ll quote the cut, the fabrication and the finish together.')}
 ''' + footer()
@@ -485,17 +566,57 @@ contact = head('Contact SVJ Technocoat — PVD Coating in Surat | Get a Quote', 
 </div></section>
 ''' + footer()
 
-for name, page in [('index', home), ('pvd-coating', pvd), ('steel-furniture', furn), ('laser-fabrication', laser), ('projects', proj), ('about', about), ('contact', contact)]:
+# ============================== HOTEL PROJECTS ==============================
+HOTEL_FAQ = [
+ ('Do you work directly with hotels or through contractors?', 'Both. Most of our hotel work reaches site through interior contractors and fit-out companies; we also work with hotel project teams, architects and interior designers.'),
+ ('Can you match one finish across lifts, railings, screens and furniture?', 'Yes. Cutting, fabrication and PVD coating happen in one facility, so the same finish runs across every element of a property.'),
+ ('Do you provide approval samples?', 'Yes. We coat finish samples and, for larger packages, a sample piece or panel for approval before production.'),
+ ('Can you deliver in phases to match the site programme?', 'Yes. We plan production and dispatch in phases, and deliver across India.'),
+ ('Which hotels have your work?', 'Our work is installed at Taj Hotels across India, Marriott Mumbai, Grand Hyatt and Fairmont in Jaipur, Radisson and Holiday Inn Express in Dwarka, New Delhi, among others, supplied through their contractors.'),
+]
+hotel = head('PVD Coating & Stainless Steel Metalwork for Hotel Projects in India | SVJ Technocoat',
+             'SS PVD coating vendors and hospitality metalwork contractor for hotel projects: elevator panels, lobby screens, railings, vanity frames and furniture in gold, rose gold, antique and anti-fingerprint PVD. Surat, India.',
+             'hotel-projects', [svc_ld('PVD coating and metalwork for hotel projects', 'hotel-projects', 'PVD coating and stainless steel fabrication for hotels, resorts and hospitality interiors across India.'),
+                                crumb_ld('Hotel projects', 'hotel-projects'), faq_ld(HOTEL_FAQ)]) + header() + \
+    pbg('Hotel projects', 'assets/work/2026-06-gal-106.webp', 'Gold PVD laser-cut jali arches framing a hotel lift lobby', '50% 45%', h1='PVD coating and metalwork for hotel projects') + f'''
+<section class="sec paper" data-theme="light"><div class="wrap split" style="align-items:end">
+  <div><span class="br rv">hospitality</span><h2 class="h-l rv" style="margin-top:16px">Metalwork for <span class="serif">5-star properties.</span></h2></div>
+  <p class="lede muted rv">SS PVD coating vendors and a custom hospitality metalwork contractor for hotels and resorts across India. From the lobby to the guest room, we cut, fabricate and coat stainless steel in one finish, and deliver it ready for site.</p>
+</div></section>
+{kw('what we supply', 'From lobby <span class="serif">to guest room.</span>', 'Hotel interior stainless steel job work and fabrication, in gold, rose gold, champagne, antique and anti-fingerprint PVD.', [
+  ('Elevator panels and lift portals', 'Architectural PVD coating for lift panels, lift doors and portals, often with an anti-fingerprint finish.'),
+  ('Lobby screens and partitions', 'Laser-cut jali screens, partitions and feature walls for lobbies, lounges and corridors.'),
+  ('Pillars, cladding and facades', 'PVD-coated stainless steel column and pillar cladding, wall panels and facade elements.'),
+  ('Reception and bar counters', 'Fabricated counters, trims and frames for reception, bars and restaurants.'),
+  ('Railings and balustrades', 'Staircase and balcony railings and handrails, finished to match the interior.'),
+  ('Vanity frames and bathroom fixtures', 'Stainless steel vanity frames, mirror frames and bath fittings for guest rooms.'),
+  ('Restaurant and lounge furniture', 'Luxury hospitality metal furniture: tables, chairs, bar stools and consoles.'),
+  ('Hardware and fittings', 'Door handles, pulls and architectural hardware in matching PVD colours.'),
+  ('Renovation packages', 'Replacement and new metalwork for hotel renovations, matched to the existing finish where possible.'),
+], 'paper2')}
+{kw('for contractors', 'One supplier, <span class="serif g">one finish.</span>', 'What interior contractors and project teams get when they work with us.', [
+  ('Approval samples', 'Finish samples and sample pieces before production.'),
+  ('Matched finish', 'The same PVD colour across every element and every batch.'),
+  ('Phased deliveries', 'Production and dispatch planned to the site programme, anywhere in India.'),
+  ('ISO-certified quality', 'An ISO 9001:2015 quality system, with colour and finish checks on every batch.'),
+  ('Heavy-duty PVD', 'Hard-wearing coating for surfaces touched and cleaned every day in commercial use.'),
+  ('One point of contact', 'Cutting, fabrication and coating under one roof, with one team responsible.'),
+], 'dark')}
+{clients('paper', 'Hotels where <span class="serif">our work stands.</span>')}
+{gallery('spaces,screens', 'hotel-work', 'Hospitality <span class="serif">work.</span>', 'Screens, lift lobbies, railings and interiors from our gallery.', 'paper2', 12, False)}
+{faqsec(HOTEL_FAQ, 'Hotel projects, <span class="serif g">answered.</span>')}
+{cta('Working on a <span class="serif g">hotel project?</span>', 'Send the drawings or a list of items with quantities. We reply with finishes, a price, a sample plan and a schedule.')}
+''' + footer()
+
+for name, page in [('index', home), ('pvd-coating', pvd), ('steel-furniture', furn), ('laser-fabrication', laser), ('projects', proj), ('about', about), ('contact', contact), ('hotel-projects', hotel)]:
     # photos live in assets/work/ as WebP; only the catalogue PDF still links to the old site
     page = re.sub(r'((?:src|href)="(?:\./)?assets/(?:js|css)/[^"?]+\.(?:js|css))"', r'\1?v=' + BUILD + '"', page)   # cache-bust on every build
     page = re.sub(r"https://www\.svjtechnocoat\.com/wp-content/uploads/(\d{4})/(\d\d)/([^\"'()\s]+?)\.(?:jpe?g|png)", r"assets/work/\1-\2-\3.webp", page)
-    url = 'https://www.svjtechnocoat.com/' + ('' if name == 'index' else f'{name}.html')
-    page = page.replace('</head>', f'<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">\n</head>', 1)
     open(f'{name}.html', 'w').write(page)
     print(name, len(page))
 
 # ---------- sitemap + robots for search engines
-_pages = ['', 'pvd-coating.html', 'steel-furniture.html', 'laser-fabrication.html', 'projects.html', 'about.html', 'contact.html']
+_pages = ['', 'hotel-projects.html', 'pvd-coating.html', 'steel-furniture.html', 'laser-fabrication.html', 'projects.html', 'about.html', 'contact.html']
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod></url>\n' for p in _pages) + '</urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
