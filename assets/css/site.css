@@ -545,7 +545,7 @@ footer:hover .f-word{color:#2d2a25}
 
 /* ---------- compact menu bar: after a few seconds it shrinks to the logo + page icons; hover or focus opens it again ---------- */
 @media (min-width:1101px){
- .top.glass{transition:width .7s var(--ease),padding .5s var(--ease),background .3s,color .3s}
+ .top.glass{left:max(12px,calc((100% - 1240px) / 2));transform:none;transition:width .7s var(--ease),padding .5s var(--ease),background .3s,color .3s}
  .top .logo-word{display:inline-block;max-width:200px;overflow:hidden;white-space:nowrap;vertical-align:middle;transition:max-width .6s var(--ease),opacity .35s}
  .top .top-r{max-width:220px;overflow:hidden;transition:max-width .6s var(--ease),opacity .35s}
  .top .nav a{display:inline-flex;align-items:center}
