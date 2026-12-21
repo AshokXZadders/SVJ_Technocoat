@@ -564,3 +564,36 @@ footer:hover .f-word{color:#2d2a25}
  .top .nav a::before{content:attr(data-label);position:absolute;top:calc(100% + 14px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;font:500 11px/1 var(--mono);letter-spacing:.02em;padding:7px 10px;border-radius:999px;background:var(--ink);color:var(--paper);text-shadow:none;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
  .top.mini .nav a:hover::before{opacity:1;transform:translate(-50%,0)}
 }
+/* compact bar: slower, dramatic easing with staggered labels and icons */
+@media (min-width:1101px){
+ .top{--xe:cubic-bezier(.83,0,.17,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+ .top.glass{transition:width 1.15s var(--xe),padding .8s var(--xe),background .3s,color .3s,box-shadow .6s}
+ .top.mini{box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+ .top .logo-word{transition:max-width 1s var(--xe),opacity .5s,letter-spacing 1s var(--xe),filter .6s}
+ .top.mini .logo-word{letter-spacing:-.4em;filter:blur(6px)}
+ .top .top-r{transition:max-width 1s var(--xe),opacity .45s,transform .9s var(--xe)}
+ .top.mini .top-r{transform:translateX(40px)}
+ .top .nav .nt{transition:max-width 1s var(--xe),opacity .4s,transform .7s var(--xe),filter .5s;transform:none}
+ .top.mini .nav .nt{transform:translateY(-10px);filter:blur(5px)}
+ .top .nav .ni{transform:scale(.3) rotate(-35deg);transition:width 1s var(--xe),opacity .4s,transform .8s var(--pop)}
+ .top.mini .nav .ni{transform:none}
+ /* stagger: going compact, labels leave right-to-left and icons arrive left-to-right; reversed when opening */
+ .top.mini .nav a:nth-child(1) .ni{transition-delay:.35s,.35s,.35s}
+ .top.mini .nav a:nth-child(2) .ni{transition-delay:.42s,.42s,.42s}
+ .top.mini .nav a:nth-child(3) .ni{transition-delay:.49s,.49s,.49s}
+ .top.mini .nav a:nth-child(4) .ni{transition-delay:.56s,.56s,.56s}
+ .top.mini .nav a:nth-child(5) .ni{transition-delay:.63s,.63s,.63s}
+ .top.mini .nav a:nth-child(5) .nt{transition-delay:0s}
+ .top.mini .nav a:nth-child(4) .nt{transition-delay:.05s}
+ .top.mini .nav a:nth-child(3) .nt{transition-delay:.1s}
+ .top.mini .nav a:nth-child(2) .nt{transition-delay:.15s}
+ .top.mini .nav a:nth-child(1) .nt{transition-delay:.2s}
+ .top:not(.mini) .nav a:nth-child(1) .nt{transition-delay:.3s}
+ .top:not(.mini) .nav a:nth-child(2) .nt{transition-delay:.36s}
+ .top:not(.mini) .nav a:nth-child(3) .nt{transition-delay:.42s}
+ .top:not(.mini) .nav a:nth-child(4) .nt{transition-delay:.48s}
+ .top:not(.mini) .nav a:nth-child(5) .nt{transition-delay:.54s}
+ .top:not(.mini) .top-r{transition-delay:.4s}
+ .top:not(.mini) .logo-word{transition-delay:.15s}
+}
+@media (prefers-reduced-motion:reduce){.top.glass,.top .logo-word,.top .top-r,.top .nav .nt,.top .nav .ni{transition-duration:.01s!important;transition-delay:0s!important}}
