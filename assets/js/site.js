@@ -256,17 +256,27 @@ if (qb) {
   const pre = new URLSearchParams(location.search).get('need');
   if (pre) { const o = [...$('#qType').options].find(o => o.value === pre || o.text.toLowerCase().startsWith(pre.toLowerCase())); if (o) o.selected = true; }
   $('#chips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) c.setAttribute('aria-pressed', c.getAttribute('aria-pressed') !== 'true'); });
+  const v = id => $('#' + id).value.trim(), err = $('#qErr');
+  /* name and phone are all we need; anything left blank stays out of the message */
+  const enquiry = () => {
+    const miss = ['qName', 'qPhone'].find(id => !v(id));
+    err.hidden = !miss;
+    if (miss) { err.textContent = miss === 'qName' ? 'Please add your name.' : 'Please add your phone number so we can reply.'; $('#' + miss).focus(); return ''; }
+    const fins = $$('#chips .chip[aria-pressed=true]').map(c => c.textContent).join(', ');
+    return [`Hi SVJ Technocoat, I'd like a quote.`, ``, `Name: ${v('qName')}`, v('qCo') && `Company: ${v('qCo')}`, `Phone: ${v('qPhone')}`,
+      v('qCity') && `City: ${v('qCity')}`, v('qType') && `Need: ${v('qType')}`, fins && `Finish: ${fins}`, v('qSurf') && `Surface: ${v('qSurf')}`, v('qQty') && `Quantity: ${v('qQty')}`, v('qMsg') && `Details: ${v('qMsg')}`]
+      .filter((x, i) => x || i === 1).join('\n');
+  };
   qb.addEventListener('submit', e => {
     e.preventDefault();
-    const v = id => $('#' + id).value.trim();
-    if (!v('qName')) return $('#qName').focus();
-    if (!v('qPhone')) return $('#qPhone').focus();
-    const fins = $$('#chips .chip[aria-pressed=true]').map(c => c.textContent).join(', ') || 'Not specified';
-    const msg = [`Hi SVJ Technocoat, I'd like a quote.`, ``, `Name: ${v('qName')}`, v('qCo') && `Company: ${v('qCo')}`, `Phone: ${v('qPhone')}`,
-      v('qCity') && `City: ${v('qCity')}`, `Need: ${v('qType')}`, `Finish: ${fins}`, `Surface: ${v('qSurf')}`, `Quantity: ${v('qQty')}`, v('qMsg') && `Details: ${v('qMsg')}`].filter(Boolean).join('\n');
+    const msg = enquiry(); if (!msg) return;
     const url = 'https://wa.me/919638103000?text=' + encodeURIComponent(msg);
     const w = window.open(url, '_blank', 'noopener');
     const l = $('#waGo'); l.href = url; l.hidden = false; if (!w) l.focus();
+  });
+  $('#qMail').addEventListener('click', () => {
+    const msg = enquiry(); if (!msg) return;
+    location.href = 'mailto:contact@svjtechnocoat.com?subject=' + encodeURIComponent('Quote request from ' + v('qName')) + '&body=' + encodeURIComponent(msg.replace(/\n/g, '\r\n'));
   });
 }
 
@@ -328,15 +338,19 @@ if (!('onpagereveal' in window) && !reduce) {
 onScroll();
 })();
 
-/* compact menu bar: shrinks to logo + page icons after a few seconds; opens again on hover / keyboard focus */
+/* compact menu bar: page names stay visible at the top of a page; scrolling down shrinks the bar to logo + dots,
+   scrolling up, hover or keyboard focus opens it again */
 (() => {
   const top = document.getElementById('top'); if (!top) return;
-  const wide = matchMedia('(min-width:1101px)'); let t;
-  const arm = ms => { clearTimeout(t); t = setTimeout(() => { if (wide.matches && !top.matches(':hover,:focus-within')) top.classList.add('mini'); }, ms); };
-  const open = () => { clearTimeout(t); top.classList.remove('mini'); };
-  let hov; const nav = top.querySelector('.nav');
-  top.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; hov = setTimeout(open, 450); });   // a quick pass over the icons keeps it compact
+  const wide = matchMedia('(min-width:1101px)'); let t, hov, last = scrollY;
+  const atTop = () => scrollY < innerHeight * .5;
+  const arm = ms => { clearTimeout(t); t = setTimeout(() => { if (wide.matches && !atTop() && !top.matches(':hover,:focus-within')) top.classList.add('mini'); }, ms); };
+  const open = () => { clearTimeout(t); t = 0; top.classList.remove('mini'); };
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - last; if (Math.abs(d) < 8) return; last = y;
+    if (atTop() || d < 0) open(); else if (!top.classList.contains('mini')) arm(120);
+  }, { passive: true });
+  top.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; hov = setTimeout(open, 450); });   // a quick pass over the dots keeps it compact
   top.addEventListener('pointerleave', () => { clearTimeout(hov); arm(1400); });
   top.addEventListener('focusin', open); top.addEventListener('focusout', () => arm(1400));
-  arm(3000);
 })();

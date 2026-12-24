@@ -268,7 +268,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
         <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
       </dl>
     </div>
-    <div class="lead-room" role="img" aria-label="A dark gallery room drawn in gold lines. Photographs of SVJ installed work travel across the ceiling, rest on the back wall and slide out along the floor."><canvas></canvas></div>
+    <div class="lead-room" role="img" aria-label="A dark gallery room drawn in gold lines. Photographs of SVJ installed work travel across the ceiling, rest on the back wall and slide out along the floor."><img class="lead-still" src="assets/gallery/00.webp" alt="" width="720" height="960" fetchpriority="high"><canvas></canvas></div>
   </div>
   <div class="wrap lead-at lead-in"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
 </section>

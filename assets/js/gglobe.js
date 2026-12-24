@@ -8,7 +8,14 @@ if (sec) start();
 async function start() {
 await new Promise(res => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); res(); } }, { rootMargin: '120% 0px' }); io.observe(sec); });
 const cv = sec.querySelector('canvas');
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' });
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+catch (e) {   // no 3D on this device: a still picture of the globe instead
+  sec.classList.add('nogl');
+  const im = new Image(); im.className = 'gg-still'; im.alt = '';
+  im.src = innerWidth <= 760 ? 'assets/globe/still-m.webp' : 'assets/globe/still.webp';
+  cv.replaceWith(im); return;
+}
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 1, .01, 50);

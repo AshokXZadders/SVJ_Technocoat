@@ -15,5 +15,6 @@ Live at https://ashokxzadders.github.io/SVJ_Technocoat/
 
 ## Good to know
 - Gallery photos (112, WebP, max 1400 px) live in `assets/work/`, named from the old upload path (`2026/06/gal-139.jpeg` → `2026-06-gal-139.webp`). Only the catalogue PDF still links to svjtechnocoat.com.
-- The quote form opens WhatsApp (+91 96381 03000) with the enquiry pre-filled — no server needed.
+- The quote form needs only a name and phone. It opens WhatsApp (+91 96381 03000) or the visitor's email app with the enquiry pre-filled — no server needed.
+- Where 3D isn't available, the home page shows stills instead: `assets/gallery/00.webp` (opening) and `assets/globe/still.webp` / `still-m.webp` (globe).
 - Figures (500+ projects, 100+ brands, 15+ finishes, 25 countries, 0.1 mm) are taken from the current svjtechnocoat.com.

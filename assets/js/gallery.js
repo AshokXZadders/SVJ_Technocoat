@@ -11,7 +11,12 @@ const cv = box.querySelector('canvas'), grid = sec.querySelector('.lead-grid'), 
 const N = 10;
 const H = 3, D = 7.5, CH = 2.25, CW = CH * .75, STEP = CH + .6, zB = -D, WALL_MID = D + H / 2, LOOP = N * STEP;
 
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+/* no 3D on this device: keep the still photo from the page, larger */
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { sec.classList.add('nogl'); return; }
+cv.addEventListener('webglcontextlost', () => { sec.classList.remove('gl'); sec.classList.add('nogl'); });
+const still = box.querySelector('.lead-still'); let photoReady = false, shown = false;
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0xefe9df, 1);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -77,7 +82,7 @@ void main(){
 }`;
 const loader = new THREE.TextureLoader(), geo = new THREE.PlaneGeometry(CW, CH, 8, 120), cards = [];
 for (let i = 0; i < N; i++) {
-  const tex = loader.load(`assets/gallery/${String(i).padStart(2, '0')}.webp`); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const tex = loader.load(`assets/gallery/${String(i).padStart(2, '0')}.webp`, () => { if (!i) photoReady = true; }); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const mat = new THREE.ShaderMaterial({ vertexShader: vs, fragmentShader: fs, transparent: true, side: THREE.DoubleSide,
     uniforms: { uMap: { value: tex }, uS: { value: 0 }, uH: { value: H }, uD: { value: D }, uZB: { value: zB }, uR: { value: .18 }, uFocus: { value: 0 } } });
   const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); cards.push(m);
@@ -97,6 +102,7 @@ function layout() {
     cx = g.right - colW / 2 - b.left;
     cy = (c.top + c.bottom) / 2 - b.top;
   }
+  if (still) { still.style.left = cx + 'px'; still.style.top = cy + 'px'; }   // the still sits exactly where the first photo hangs
   const frac = narrow() ? .5 : .5;   // back wall height as a share of the canvas
   const dist = (H / frac) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2));
   const unit = H / (frac * h);                                          // world units per pixel at the back wall
@@ -130,6 +136,7 @@ function frame(now) {
   }
   if (!reduce) { cam.position.x = Math.sin(now / 4200) * .06; cam.lookAt(0, 0, zB); }
   renderer.render(scene, cam);
+  if (photoReady && !shown) { shown = true; requestAnimationFrame(() => sec.classList.add('gl')); }
   requestAnimationFrame(frame);
 }
 new IntersectionObserver(es => { const on = es.some(e => e.isIntersecting); if (on && !running) { running = true; requestAnimationFrame(t => { t0 = t; frame(t); }); } else if (!on) running = false; }).observe(sec);
