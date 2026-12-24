@@ -262,7 +262,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
       <p class="lead-p lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers in Surat.</p>
       <div class="lead-cta lead-in"><a class="btn goldb" href="projects.html">View projects <span class="arr">→</span></a><a class="btn ghost" href="contact.html">Contractor enquiry</a></div>
       <dl class="lead-stats lead-in">
-        <div><dt><b>500</b><sup>+</sup></dt><dd>projects delivered</dd></div>
+        <div><dt><b>5,895</b><sup>+</sup></dt><dd>projects delivered</dd></div>
         <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
         <div><dt><b>25</b></dt><dd>countries served</dd></div>
         <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
@@ -307,9 +307,12 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
   <div class="wrap">
     <span class="br rv">by the numbers</span>
     <h2 class="h-l rv" style="margin:16px 0 8vh;max-width:15ch">Contractor-scale capacity. <span class="serif g">Finished by hand.</span></h2>
-    <div class="nums rv">
-      <div><b data-count="500">500<sup>+</sup></b><span>projects delivered</span></div>
+    <div class="nums nums-8 rv">
+      <div><b data-count="5895">5,895<sup>+</sup></b><span>projects delivered</span></div>
+      <div><b data-count="125">125<sup>+</sup></b><span>professional team</span></div>
       <div><b data-count="100">100<sup>+</sup></b><span>brands and organisations served</span></div>
+      <div><b data-count="100">100<sup>%</sup></b><span>client satisfaction</span></div>
+      <div><b data-count="2">2</b><span>large-volume coating chambers</span></div>
       <div><b data-count="15">15<sup>+</sup></b><span>PVD finishes</span></div>
       <div><b data-count="25">25</b><span>countries served</span></div>
       <div><b data-count="0.1">0.1<sup>mm</sup></b><span>laser-cutting tolerance</span></div>
@@ -458,11 +461,11 @@ LASER_FAQ = [
 laser = head('Custom Laser Cutting & PVD Coating — Designer SS Partitions, Panels & Railings | SVJ Technocoat', 'Custom laser cutting and PVD coating with SS fabrication in Surat: designer SS partitions and panels, jali screens, railings, elevator panels and pillar cladding for hotels and commercial interiors.', 'laser-fabrication', [svc_ld('Laser cutting and stainless steel fabrication', 'laser-fabrication', 'Fiber laser cutting, jali partitions, SS railings and architectural stainless steel fabrication with PVD finish.'), crumb_ld('Laser & fabrication', 'laser-fabrication'), faq_ld(LASER_FAQ)]) + header() + \
     phero('Laser <span class="serif">&amp; fabrication.</span>', 'Laser cutting & fabrication', 'Ultra-precise fiber laser cutting for intricate patterns, screens and panels, plus heavy and architectural stainless steel fabrication built to your exact specifications.', W + '2026/06/gal-106.jpeg', 'A laser-cut gold jali partition', pos='50% 40%') + f'''
 <section class="sec dark" data-theme="dark"><div class="wrap">
-  <div class="nums rv" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+  <div class="nums nums-4 rv">
     <div><b data-count="0.1">0.1<sup>mm</sup></b><span>cutting tolerance</span></div>
     <div><b data-count="100">100<sup>%</sup></b><span>in-house process</span></div>
     <div><b data-count="15">15<sup>+</sup></b><span>PVD finishes to pair with the cut</span></div>
-    <div><b data-count="500">500<sup>+</sup></b><span>projects done</span></div>
+    <div><b data-count="5895">5,895<sup>+</sup></b><span>projects done</span></div>
   </div></div></section>
 <section class="sec paper" data-theme="light"><div class="wrap split">
   <div><span class="br rv">laser cutting</span><h2 class="h-l rv" style="margin-top:16px">Any pattern. <span class="serif">Clean edges.</span></h2>
@@ -526,7 +529,8 @@ about = head('About SVJ Technocoat — PVD Coating Company in Surat since 2018',
       <p class="rv muted" style="margin-top:6vh;max-width:52ch">SVJ Technocoat brings eco-friendly, high-quality thin-film coating to decorative and functional work. From Hojiwala Industrial Estate in Surat we run two large-volume coating systems, fiber laser cutting and a stainless steel fabrication shop, serving manufacturers, fabricators, architects, interior designers and furniture brands.</p></div>
     <div class="facts rv">
       <div><b>2018</b><span>Founded in Surat</span></div><div><b>2</b><span>Large-volume coating systems</span></div>
-      <div><b>ISO 9001</b><span>2015-certified quality system</span></div><div><b>100+</b><span>Brands and organisations</span></div><div><b>500+</b><span>Projects delivered</span></div>
+      <div><b>ISO 9001</b><span>2015-certified quality system</span></div><div><b>100+</b><span>Brands and organisations</span></div><div><b>5,895+</b><span>Projects delivered</span></div>
+      <div><b>125+</b><span>Professional team</span></div><div><b>100%</b><span>Client satisfaction</span></div>
     </div>
   </div></div></section>
 <section class="sec dark" data-theme="dark"><div class="wrap split" style="align-items:center">

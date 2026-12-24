@@ -668,3 +668,7 @@ footer:hover .f-word{color:#2d2a25}
 .send.alt{background:transparent;color:var(--paper);border:1px solid rgba(239,233,223,.5)}
 #waGo{margin:12px 0 0!important}#waGo[hidden]{display:none}
 .q-err{color:#f0b49a;font-size:15px;margin:0 0 12px}
+
+/* eight figures: two rows of four */
+@media (min-width:901px){.nums-8{grid-template-columns:repeat(4,minmax(0,1fr))}.nums-8 div{padding:26px 18px 30px 0}.nums-8 div:nth-child(4n){border-right:0}.nums-8 div:nth-child(-n+4){border-bottom:1px solid var(--line-d)}.nums-8 b{font-size:clamp(44px,5.2vw,88px)}}
+@media (min-width:901px){.nums-3{grid-template-columns:repeat(3,minmax(0,1fr))}.nums-4{grid-template-columns:repeat(4,minmax(0,1fr))}}

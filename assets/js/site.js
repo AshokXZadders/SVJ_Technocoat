@@ -36,7 +36,7 @@ const co = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; co.unobserve(e.target);
   const el = e.target, to = parseFloat(el.dataset.count), dec = (el.dataset.count.split('.')[1] || '').length, suf = el.innerHTML.match(/<sup>.*<\/sup>/)?.[0] || '';
   const t0 = performance.now(), dur = reduce ? 1 : 1600;
-  const step = t => { const k = clamp((t - t0) / dur), v = to * (1 - Math.pow(1 - k, 3)); el.innerHTML = v.toFixed(dec) + suf; if (k < 1) requestAnimationFrame(step); };
+  const step = t => { const k = clamp((t - t0) / dur), v = to * (1 - Math.pow(1 - k, 3)); el.innerHTML = v.toFixed(dec).replace(/\B(?=(\d{3})+$)/g, ',') + suf; if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }), { threshold: .5 });
 $$('[data-count]').forEach(el => co.observe(el));
