@@ -254,23 +254,25 @@ doors = [
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
 home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication with PVD Coating, Surat', 'PVD coating service provider in Surat, Gujarat: PVD coating job work, SS fabrication with PVD coating, designer SS partitions and panels, PVD coated SS profiles and sheets, and customized stainless steel furniture for hotel projects. ISO 9001:2015.', 'index') + header() + f'''
-<section class="lead" id="lead" data-theme="light" data-edge="239,233,223">
-  <div class="wrap lead-grid">
+<section class="lead wall" id="lead" data-theme="light" data-edge="239,233,223">
+  <div class="wall-track"><div class="wall-pin">
+    <div class="wall-view" role="img" aria-label="Photographs of SVJ metalwork on a gridded wall that curves towards you, gliding up and down along the bend."><picture><source media="(max-width:760px)" srcset="assets/wall/still-m.webp"><img class="wall-still" src="assets/wall/still.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
     <div class="lead-copy">
       <span class="br lead-in">svj technocoat · surat · est. 2018</span>
       <h1 class="lead-h lead-in">PVD coating &amp; architectural metalwork for India\'s <span class="serif g">landmark interiors.</span></h1>
       <p class="lead-p lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers in Surat.</p>
       <div class="lead-cta lead-in"><a class="btn goldb" href="projects.html">View projects <span class="arr">→</span></a><a class="btn ghost" href="contact.html">Contractor enquiry</a></div>
-      <dl class="lead-stats lead-in">
-        <div><dt><b>5,895</b><sup>+</sup></dt><dd>projects delivered</dd></div>
-        <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
-        <div><dt><b>25</b></dt><dd>countries served</dd></div>
-        <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
-      </dl>
     </div>
-    <div class="lead-room" role="img" aria-label="A dark gallery room drawn in gold lines. Photographs of SVJ installed work travel across the ceiling, rest on the back wall and slide out along the floor."><img class="lead-still" src="assets/gallery/00.webp" alt="" width="720" height="960" fetchpriority="high"><canvas></canvas></div>
+  </div></div>
+  <div class="wrap lead-foot">
+    <dl class="lead-stats">
+      <div><dt><b>5,895</b><sup>+</sup></dt><dd>projects delivered</dd></div>
+      <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
+      <div><dt><b>25</b></dt><dd>countries served</dd></div>
+      <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
+    </dl>
+    <div class="lead-at"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
   </div>
-  <div class="wrap lead-at lead-in"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
 </section>
 <section class="gg" id="gg" data-theme="light" data-edge="239,233,223" aria-label="The gold globe">
   <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
@@ -337,7 +339,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
 ], 'dark')}
 {films('brand,pvd,laser')}
 {cta()}
-''' + footer(('lead.js', '<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script><script type="module" src="assets/js/gallery.js"></script>',))
+''' + footer(('lead.js', '<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script><script type="module" src="assets/js/wall.js"></script>',))
 
 # ============================== PVD ==============================
 fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frames, railings, fittings and hospitality interiors.'),
