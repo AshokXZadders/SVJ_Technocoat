@@ -16,5 +16,5 @@ Live at https://ashokxzadders.github.io/SVJ_Technocoat/
 ## Good to know
 - Gallery photos (112, WebP, max 1400 px) live in `assets/work/`, named from the old upload path (`2026/06/gal-139.jpeg` → `2026-06-gal-139.webp`). Only the catalogue PDF still links to svjtechnocoat.com.
 - The quote form needs only a name and phone. It opens WhatsApp (+91 96381 03000) or the visitor's email app with the enquiry pre-filled — no server needed.
-- Where 3D isn't available, the home page shows stills instead: `assets/wall/still.webp` / `still-m.webp` (opening photo wall) and `assets/globe/still.webp` / `still-m.webp` (globe).
+- Where 3D isn't available, the home page shows stills instead: `assets/wall/opening.webp` / `opening-m.webp` (opening photo wall) and `assets/globe/still.webp` / `still-m.webp` (globe).
 - Figures: 5,895+ projects, 125+ team, 100+ brands, 100% client satisfaction, 2 chambers and 2018 match the old svjtechnocoat.com (checked Dec 2026). 16+ hotels and airports, 25 countries, 15+ finishes and 0.1 mm were not found on its main pages: confirm with the owner.
