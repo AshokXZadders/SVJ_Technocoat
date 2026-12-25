@@ -254,25 +254,28 @@ doors = [
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
 home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication with PVD Coating, Surat', 'PVD coating service provider in Surat, Gujarat: PVD coating job work, SS fabrication with PVD coating, designer SS partitions and panels, PVD coated SS profiles and sheets, and customized stainless steel furniture for hotel projects. ISO 9001:2015.', 'index') + header() + f'''
-<section class="lead wall" id="lead" data-theme="light" data-edge="239,233,223">
-  <div class="wall-track"><div class="wall-pin">
-    <div class="wall-view" role="img" aria-label="Photographs of SVJ metalwork on a curved wall, gliding slowly up and down along the bend."><picture><source media="(max-width:760px)" srcset="assets/wall/opening-m.webp"><img class="wall-still" src="assets/wall/opening.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
+<section class="lead lobby" id="lead" data-theme="dark" data-edge="239,233,223">
+  <div class="lobby-track"><div class="lobby-pin">
+    <div class="lobby-view" role="img" aria-label="3D visualisation of a round hotel lobby with gold PVD columns, jali screens, lifts and a curved gold staircase. Drag to look around."><picture><source media="(max-width:760px)" srcset="assets/lobby/start-m.webp"><img class="lobby-still" src="assets/lobby/start.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
     <div class="lead-copy">
       <span class="br lead-in">svj technocoat · surat · est. 2018</span>
       <h1 class="lead-h lead-in">PVD coating &amp; architectural metalwork for India\'s <span class="serif g">landmark interiors.</span></h1>
       <p class="lead-p lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers in Surat.</p>
       <div class="lead-cta lead-in"><a class="btn goldb" href="projects.html">View projects <span class="arr">→</span></a><a class="btn ghost" href="contact.html">Contractor enquiry</a></div>
+      <a class="lobby-fin lead-in" href="pvd-coating.html#finList"><span>finishes</span><i style="--c:#c9a457"></i>Gold<i style="--c:#dccaa4"></i>Champagne<i style="--c:#c98f78"></i>Rose gold<i style="--c:#7b5a3c"></i>Bronze<i style="--c:#37363a"></i>Black</a>
     </div>
+    <div class="lobby-card lead-in">
+      <dl class="lead-stats">
+        <div><dt><b>5,895</b><sup>+</sup></dt><dd>projects delivered</dd></div>
+        <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
+        <div><dt><b>25</b></dt><dd>countries served</dd></div>
+        <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
+      </dl>
+      <p class="lobby-at"><span>installed at</span> Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</p>
+    </div>
+    <p class="lobby-note">3D visualisation<span> · drag to look around</span></p>
   </div></div>
-  <div class="wrap lead-foot">
-    <dl class="lead-stats">
-      <div><dt><b>5,895</b><sup>+</sup></dt><dd>projects delivered</dd></div>
-      <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
-      <div><dt><b>25</b></dt><dd>countries served</dd></div>
-      <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
-    </dl>
-    <div class="lead-at"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
-  </div>
+  <div class="lobby-out" aria-hidden="true"></div>
 </section>
 <section class="gg" id="gg" data-theme="light" data-edge="239,233,223" aria-label="The gold globe">
   <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
@@ -339,7 +342,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
 ], 'dark')}
 {films('brand,pvd,laser')}
 {cta()}
-''' + footer(('lead.js', '<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script><script type="module" src="assets/js/wall.js"></script>',))
+''' + footer(('lead.js', '<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script><script type="module" src="assets/js/lobby.js"></script>',))
 
 # ============================== PVD ==============================
 fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frames, railings, fittings and hospitality interiors.'),

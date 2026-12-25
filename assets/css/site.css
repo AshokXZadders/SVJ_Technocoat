@@ -698,26 +698,54 @@ footer:hover .f-word{color:#2d2a25}
   .pv:not(.on) .pv-t{bottom:24px}.pv:not(.on) .pv-t>span{display:none}
 }
 
-/* ---------- opening: the bent photo wall ---------- */
-.wall.lead{display:block;overflow:clip;padding:0 0 calc(clamp(34px,6vh,60px) + 22svh);min-height:0}
-.wall.lead::before{display:none}
-.wall-track{height:210svh}
-.wall-pin{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
-.wall-view{position:absolute;inset:0;cursor:grab}
-.wall-view.drag{cursor:grabbing}
-.wall-view canvas,.wall-still{position:absolute;inset:0;width:100%;height:100%;display:block}
-.wall-still{object-fit:cover}
-.wall-view canvas{opacity:0;transition:opacity .6s}
-.wall.gl .wall-view canvas{opacity:1}
-.wall .lead-copy{position:absolute;z-index:2;left:50%;top:46%;transform:translate(-50%,-50%);width:min(760px,calc(100% - 2 * var(--pad)));text-align:center;pointer-events:none}
-.wall .lead-copy a{pointer-events:auto}
-.wall .lead-h{max-width:none;margin-top:16px;font-size:clamp(38px,min(4.7vw,8.6vh),78px);text-wrap:balance}
-.wall .lead-p{margin:20px auto 0;color:rgba(25,24,20,.82)}
-.wall .lead-cta{justify-content:center;margin-top:26px}
-.lead-foot{position:relative;z-index:2}
-.wall .lead-stats{margin-top:clamp(24px,5vh,56px)}
-.wall .lead-at{margin-top:clamp(28px,5vh,48px)}
-.wall.nogl .wall-track{height:100svh}
-@media (prefers-reduced-motion:reduce){.wall-track{height:100svh}}
-@media (max-width:760px){.wall.lead{padding-bottom:calc(34px + 14svh)}.wall-track{height:190svh}.wall .lead-h{font-size:clamp(33px,9.6vw,44px)}.wall .lead-p{font-size:15px}}
-.on-wall .top.glass.on-light,.on-wall .top.glass.scrolled.on-light{background:rgba(246,240,229,.88);transition:background .4s}
+/* ---------- opening: the 3D lobby ---------- */
+.lobby.lead{display:block;overflow:clip;padding:0;min-height:0;--veil:1}
+.lobby.lead::before{display:none}
+.lobby-track{height:165svh}
+.lobby-pin{position:sticky;top:0;height:100svh;min-height:620px;overflow:hidden;background:#17120d;color:var(--paper)}
+.lobby-view{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+.lobby-view.drag{cursor:grabbing}
+.lobby-view canvas,.lobby-still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lobby-still{object-fit:cover}
+.lobby-view canvas{opacity:0;transition:opacity .7s}
+.lobby.gl .lobby-view canvas{opacity:1}
+.lobby-view::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 36% 50% at 50% 45%,rgba(20,15,10,.9) 0,rgba(20,15,10,.82) 50%,rgba(20,15,10,0) 100%);opacity:var(--veil)}
+.lobby-pin::before{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(rgba(20,15,10,.42),transparent 20%,transparent 72%,rgba(20,15,10,.5))}
+.lobby .lead-copy{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);width:min(740px,calc(100% - 2 * var(--pad)));text-align:center;pointer-events:none}
+.lobby .lead-copy a{pointer-events:auto}
+.lobby .lead-copy .br{color:rgba(239,233,223,.8)}
+.lobby .lead-h{max-width:none;margin-top:14px;font-size:clamp(36px,min(4.4vw,7.6vh),74px);text-wrap:balance;color:#fbf6ec}
+.lobby .lead-h .serif{color:var(--gold-l)}
+.lobby .lead-p{margin:18px auto 0;color:rgba(251,246,236,.9)}
+.lobby .lead-cta{justify-content:center;margin-top:24px}
+.lobby .btn.ghost{border-color:rgba(251,246,236,.5);color:#fbf6ec;background:rgba(20,15,10,.35)}
+.lobby .btn.ghost:hover{background:#fbf6ec;color:var(--ink)}
+.lobby-fin{display:inline-flex;align-items:center;margin-top:22px;padding:9px 18px;border:1px solid rgba(226,194,126,.38);border-radius:999px;background:rgba(20,15,10,.45);font-size:13px;color:rgba(251,246,236,.92)}
+.lobby-fin span{font:400 12px/1 var(--mono);color:var(--gold-l);margin-right:4px}
+.lobby-fin i{width:11px;height:11px;border-radius:50%;margin:0 7px 0 14px;background:radial-gradient(circle at 35% 30%,#fff8,transparent 60%),var(--c);box-shadow:0 0 0 1px rgba(251,246,236,.3)}
+.lobby-card{position:absolute;z-index:2;left:50%;bottom:clamp(14px,2.6vh,28px);translate:-50% 0;width:min(900px,calc(100% - 2 * var(--pad)));border:1px solid rgba(226,194,126,.32);border-radius:16px;background:rgba(30,23,16,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow:hidden}
+.lobby .lead-stats{margin:0;border:0;padding:16px 0 14px}
+.lobby .lead-stats div{margin:0;padding:0 24px;border-color:rgba(226,194,126,.24)}
+.lobby .lead-stats dt{font-size:clamp(26px,2.5vw,38px);color:#fbf6ec}
+.lobby .lead-stats dt sup{color:var(--gold-l)}
+.lobby .lead-stats dd{margin-top:6px;color:rgba(251,246,236,.75)}
+.lobby-at{border-top:1px solid rgba(226,194,126,.2);background:rgba(16,12,8,.45);padding:11px 24px;font-size:13px;line-height:1.5;text-align:center;color:rgba(251,246,236,.85)}
+.lobby-at span{font:400 12px/1 var(--mono);color:var(--gold-l);margin-right:8px}
+.lobby-note{position:absolute;z-index:2;left:var(--pad);top:92px;padding:8px 13px;border-radius:999px;background:rgba(20,15,10,.72);font:400 12px/1 var(--mono);color:#fbf6ec;pointer-events:none}
+.lobby-out{height:24svh;background:var(--paper)}
+.lobby.nogl .lobby-track{height:100svh}
+.on-lobby .top.glass:not(.on-light),.on-lobby .top.glass.scrolled:not(.on-light){background:rgba(30,23,16,.66)}
+@media (max-height:760px){.lobby-fin{display:none}}
+@media (prefers-reduced-motion:reduce){.lobby-track{height:100svh}}
+@media (max-width:760px){
+  .lobby-track{height:145svh}
+  .lobby .lead-copy{top:42%}
+  .lobby .lead-h{font-size:clamp(32px,9.4vw,42px)}.lobby .lead-p{font-size:15px}
+  .lobby-view::after{background:linear-gradient(rgba(20,15,10,.15),rgba(20,15,10,.7) 20%,rgba(20,15,10,.7) 56%,rgba(20,15,10,0) 76%)}
+  .lobby-fin,.lobby-at,.lobby-note span{display:none}
+  .lobby-note{top:78px;left:50%;translate:-50% 0;font-size:11px;padding:7px 11px;white-space:nowrap}
+  .lobby .lead-stats{padding:12px 0 10px;row-gap:10px}.lobby .lead-stats div{padding:0 18px;border:0}
+  .lobby .lead-stats dt{font-size:25px}.lobby .lead-stats dd{margin-top:3px;font-size:11px}
+  .lobby-card{left:var(--pad);translate:none;width:calc(100% - 2 * var(--pad) - 62px)}
+  .lobby-out{height:16svh}
+}
