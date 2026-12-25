@@ -256,7 +256,7 @@ doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div 
 home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication with PVD Coating, Surat', 'PVD coating service provider in Surat, Gujarat: PVD coating job work, SS fabrication with PVD coating, designer SS partitions and panels, PVD coated SS profiles and sheets, and customized stainless steel furniture for hotel projects. ISO 9001:2015.', 'index') + header() + f'''
 <section class="lead wall" id="lead" data-theme="light" data-edge="239,233,223">
   <div class="wall-track"><div class="wall-pin">
-    <div class="wall-view" role="img" aria-label="Photographs of SVJ metalwork on a gridded wall that curves towards you, gliding up and down along the bend."><picture><source media="(max-width:760px)" srcset="assets/wall/still-m.webp"><img class="wall-still" src="assets/wall/still.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
+    <div class="wall-view" role="img" aria-label="Photographs of SVJ metalwork on a curved wall, gliding slowly up and down along the bend."><picture><source media="(max-width:760px)" srcset="assets/wall/still-m.webp"><img class="wall-still" src="assets/wall/still.webp" alt="" fetchpriority="high"></picture><canvas></canvas></div>
     <div class="lead-copy">
       <span class="br lead-in">svj technocoat · surat · est. 2018</span>
       <h1 class="lead-h lead-in">PVD coating &amp; architectural metalwork for India\'s <span class="serif g">landmark interiors.</span></h1>
