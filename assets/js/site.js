@@ -213,18 +213,28 @@ $$('[data-films]').forEach(box => {
   set(0, false);
 });
 
-/* ---------- finish library ---------- */
-const fl = $('#finList');
-if (fl) {
-  const sw = $('#finSwatch'), nm = $('#finName'), tx = $('#finText');
-  const pick = b => { $$('button', fl).forEach(x => x.setAttribute('aria-pressed', x === b)); sw.style.setProperty('--c', b.dataset.c); sw.classList.toggle('rb', b.dataset.c === 'rainbow'); nm.textContent = b.querySelector('b').textContent; tx.textContent = b.dataset.t; };
-  $$('button', fl).forEach(b => { b.addEventListener('click', () => pick(b)); if (fine) b.addEventListener('mouseenter', () => pick(b)); });
-  pick($('button', fl));
+/* ---------- sample board: pick plates, ask for them on WhatsApp ---------- */
+const board = $('#board');
+if (board) {
+  const msg = $('#boardMsg'), go = $('#boardGo');
+  const sync = () => {
+    const p = $$('.plate[aria-pressed=true]', board).map(b => b.dataset.n);
+    go.hidden = !p.length;
+    msg.textContent = p.length ? `${p.length} selected: ${p.join(', ')}` : 'Tap a plate to add it.';
+    go.href = 'https://wa.me/919638103000?text=' + encodeURIComponent(`Hi SVJ Technocoat, I'd like these PVD finish samples:\n${p.map(n => '- ' + n).join('\n')}`);
+  };
+  board.addEventListener('click', e => { const b = e.target.closest('.plate'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); sync(); });
+  /* light slides across the metal with the cursor */
+  if (fine) board.addEventListener('pointermove', e => { $$('.pl', board).forEach(p => { const q = p.getBoundingClientRect(); p.style.setProperty('--l', ((e.clientX - q.left) / q.width * 100).toFixed(1) + '%'); }); board.classList.add('lit'); });
+  board.addEventListener('pointerleave', () => board.classList.remove('lit'));
 }
 
-/* ---------- before / after ---------- */
-const cmp = $('#compare'), rng = $('#cmpRange');
-if (cmp && rng) rng.addEventListener('input', () => cmp.style.setProperty('--x', rng.value + '%'));
+/* ---------- colour in place: panels that open ---------- */
+const places = $('#places');
+if (places) {
+  const open = b => $$('.pv', places).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  $$('.pv', places).forEach(b => { b.addEventListener('click', () => open(b)); if (fine) b.addEventListener('mouseenter', () => open(b)); });
+}
 
 /* ---------- index rows: image peeks beside the cursor ---------- */
 const peek = $('#peek');

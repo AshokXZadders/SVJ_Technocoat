@@ -349,7 +349,13 @@ fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frame
         ('#5d6066', 'Gunmetal', 'Graphite grey for partitions, signage and office furniture.'),
         ('rainbow', 'Rainbow', 'An oil-slick spectrum for statement pieces, cutlery and art.'),
         ('#c4c6ca', 'Anti-fingerprint', 'A clear top coat that repels smudges, oil and water on high-traffic surfaces.')]
-fin_html = ''.join(f'<li><button type="button" data-c="{c}" data-t="{html.escape(t)}" aria-pressed="false"><i style="--c:{c if c != "rainbow" else "#9b5cff"};{"background:conic-gradient(#6d8cff,#c86dff,#ff7fb0,#ffc36d,#7dffb3,#6d8cff)" if c == "rainbow" else ""}"></i><b>{n}</b><small>{i+1:02d}</small></button></li>' for i, (c, n, t) in enumerate(fins))
+# real plates cut from the photos of SVJ's own sample boards (gal-5, gal-23): file, colour, surface, code
+PLATES = [('gold-hairline', 'Gold', 'hairline', '101'), ('champagne-hairline', 'Champagne gold', 'hairline', '102'), ('rose-hairline', 'Rose gold', 'hairline', '103'), ('black-hairline', 'Black', 'hairline', '201'), ('bronze-hairline', 'Bronze', 'hairline', ''),
+          ('gold-antique', 'Gold', 'antique', ''), ('champagne-antique', 'Champagne gold', 'antique', ''), ('rose-antique', 'Rose gold', 'antique', ''), ('antifinger', 'Black', 'anti-fingerprint', ''), ('bronze-antique', 'Bronze', 'antique', '')]
+plates_html = ''.join(f'<button type="button" class="plate" aria-pressed="false" data-n="{c} {f}{f" ({k})" if k else ""}"><span class="pl"><img src="assets/finishes/{s}.webp" alt="{c} PVD, {f} finish sample" width="600" height="400" loading="lazy"></span><b>{c}</b><small>{f}{f" · {k}" if k else ""}</small></button>' for s, c, f, k in PLATES)
+# colour in place: photo, colour, piece, line
+PLACES = [('7', 'Gold', 'Hotel chafing dishes', 'Mirror gold for buffets, tableware and fittings.', '50% 60%'), ('77', 'Rose gold', 'Lift lobby', 'Doors, frames and panels matched in one finish.', '50% 45%'), ('139', 'Champagne gold', 'Nesting tables', 'A pale, quiet gold for lounges and premium furniture.', '50% 60%'), ('147', 'Bronze', 'Jali screen and counter', 'Laser-cut screens and counters for lobbies and receptions.', '50% 70%'), ('145', 'Copper', 'Cutlery', 'Warm copper for tableware, trims and fittings.', '50% 50%')]
+places_html = ''.join(f'<button type="button" class="pv{" on" if i == 1 else ""}" aria-pressed="{"true" if i == 1 else "false"}"><img src="assets/work/2026-06-gal-{g}.webp" alt="{p} in {c.lower()} PVD" loading="lazy" style="object-position:{o}"><span class="pv-t"><b>{c}</b><span><em>{p}</em>{d}</span></span></button>' for i, (g, c, p, d, o) in enumerate(PLACES))
 apps = [('Railings', 'Staircase and balcony railings, glass-railing fittings and balusters.', W + '2023/09/RAILING-COATING-1.jpg', 'spaces'),
         ('Kitchen', 'Taps, racks, handles and trims that stand up to heat and steam.', W + '2023/09/KITCHEN-ACCESSORIES-1.jpg', 'objects'),
         ('Bath', 'Faucets, shower sets, towel rails and vanity accessories.', W + '2023/09/h1A.jpg', 'objects'),
@@ -381,12 +387,16 @@ pvd = head('PVD Coating Services & Job Work in Surat — Gold, Rose Gold, Antiqu
     <div class="chip-row rv" style="margin-top:28px"><span>Stainless steel</span><span>Brass</span><span>Other vacuum-compatible metals</span><span>Mirror · satin · hairline</span></div></div>
   <div class="rv" data-illus="chamber" aria-label="Illustration: an operator loading parts into a PVD vacuum chamber"></div>
 </div></section>
-<section class="sec paper2" data-theme="light"><div class="wrap">
-  <div class="head-row"><div><span class="br rv">finish library</span><h2 class="h-l rv" style="margin-top:16px">15+ finishes. <span class="serif">Here are the favourites.</span></h2></div><p class="muted rv" style="max-width:36ch">Hover or tap a finish. Custom shades are matched on request, batch after batch.</p></div>
-  <div class="fin-lib"><ul class="fin-list rv" id="finList">{fin_html}</ul>
-    <div class="fin-view rv"><div class="fin-swatch" id="finSwatch"><span class="nm" id="finName"></span></div><p id="finText"></p><p class="note-small">Swatches are illustrations. Ask for a physical sample before you order.</p></div></div>
+<section class="sec paper2" data-theme="light" id="finList"><div class="wrap">
+  <div class="head-row"><div><span class="br rv">sample board</span><h2 class="h-l rv" style="margin-top:16px">Real steel. <span class="serif">Pick your samples.</span></h2></div><p class="muted rv" style="max-width:40ch">These plates are photographed from our own sample board. Tap the ones you like and ask for them on WhatsApp.</p></div>
+  <div class="board rv" id="board">{plates_html}</div>
+  <div class="board-bar rv"><p id="boardMsg" aria-live="polite">Tap a plate to add it.</p><a class="btn goldb" id="boardGo" href="https://wa.me/919638103000" target="_blank" rel="noopener" hidden>Ask for these samples <span class="arr">→</span></a></div>
+  <p class="note-small rv">Mirror and satin surfaces, copper, gunmetal, rainbow and custom shades are also available. Screens change colours slightly, so approve a physical sample before you order.</p>
 </div></section>
-{old('cmp-sec').replace(' data-name="— before / after"', '').replace('class="cmp-sec"', 'class="cmp-sec sec paper" style="padding-bottom:12vh"')}
+<section class="sec paper" data-theme="light"><div class="wrap">
+  <div class="head-row"><div><span class="br rv">colour in place</span><h2 class="h-l rv" style="margin-top:16px">See it <span class="serif">on the piece.</span></h2></div><p class="muted rv" style="max-width:36ch">The same colour changes with size, light and use. Open a panel to look.</p></div>
+  <div class="places rv" id="places">{places_html}</div>
+</div></section>
 <section class="sec dark" data-theme="dark"><div class="wrap">
   <div class="head-row"><div><span class="br rv">specialities</span><h2 class="h-l rv" style="margin-top:16px">Beyond <span class="serif g">plain gold.</span></h2></div></div>
   <div class="trio">{trio_html}</div></div></section>
