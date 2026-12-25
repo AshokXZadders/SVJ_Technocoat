@@ -253,36 +253,24 @@ doors = [
 ]
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
-# the opening's stills: file, name, description (rendered in Blender; *-m are the tall versions for phones)
-SHOTS = [('banners', 'Lobby', 'Hotel lobby with three hanging banners reading S, V and J, a gold spiral staircase and a marble star floor'), ('stairs', 'Staircase', 'Spiral staircase clad in brushed gold metal'), ('lounge', 'Lounge', 'Lounge with fluted gold columns and backlit jali screens'), ('jali', 'Jali', 'Backlit gold jali screen with a console table and dark marble')]
-TALL = '(max-width:760px),(max-aspect-ratio:1/1)'
-shots_html = ''.join(f'<picture class="shot{"" if i else " on"}"><source media="{TALL}" {"data-" if i else ""}srcset="assets/lobby/{f}-m.webp"><img {"data-" if i else ""}srcset="assets/lobby/{f}-s.webp 1920w, assets/lobby/{f}.webp 3200w" sizes="max(100vw,160vh)" {"data-" if i else ""}src="assets/lobby/{f}-s.webp" alt="3D visualisation: {d}"{"" if i else ' fetchpriority="high"'}></picture>' for i, (f, n, d) in enumerate(SHOTS))
-tabs_html = ''.join(f'<button class="shot-tab" type="button" aria-pressed="{"false" if i else "true"}">{n}</button>' for i, (f, n, d) in enumerate(SHOTS))
-
 home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication with PVD Coating, Surat', 'PVD coating service provider in Surat, Gujarat: PVD coating job work, SS fabrication with PVD coating, designer SS partitions and panels, PVD coated SS profiles and sheets, and customized stainless steel furniture for hotel projects. ISO 9001:2015.', 'index') + header() + f'''
-<section class="lead lobby" id="lead" data-theme="dark" data-edge="239,233,223">
-  <div class="lobby-pin">
-    <div class="shots">{shots_html}</div>
-    <div class="lobby-main">
-      <div class="lead-copy">
-        <span class="br lead-in">svj technocoat · surat · est. 2018</span>
-        <h1 class="lead-h lead-in">PVD coating &amp; architectural metalwork for India\'s <span class="serif g">landmark interiors.</span></h1>
-        <p class="lead-p lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers in Surat.</p>
-        <div class="lead-cta lead-in"><a class="btn goldb" href="projects.html">View projects <span class="arr">→</span></a><a class="btn ghost" href="contact.html">Contractor enquiry</a></div>
-      </div>
-      <div class="shot-bar lead-in"><span class="shot-note">3D visualisation</span>{tabs_html}<button class="shot-pause" type="button" aria-label="Pause pictures"><i></i></button></div>
-    </div>
+<section class="lead floor" id="lead" data-theme="light" data-edge="239,233,223">
+  <h1 class="sr">PVD coating &amp; architectural metalwork for India\'s landmark interiors</h1>
+  <picture class="floor-pic"><source media="(max-width:700px)" srcset="assets/lobby/floor-m.webp"><img srcset="assets/lobby/floor-s.webp 1920w, assets/lobby/floor.webp 3200w" sizes="100vw" src="assets/lobby/floor-s.webp" width="1920" height="1080" fetchpriority="high" alt="View from the balcony of a hotel lobby with gold columns and a spiral staircase. S, V and J hang on three banners, and the marble floor is inlaid with the words: PVD coating and architectural metalwork for India\'s landmark interiors."></picture>
+  <div class="wrap floor-intro">
+    <p class="lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers in Surat.</p>
+    <div class="lead-cta lead-in"><a class="btn goldb" href="projects.html">View projects <span class="arr">→</span></a><a class="btn ghost" href="contact.html">Contractor enquiry</a></div>
   </div>
-  <div class="lobby-card">
+  <div class="wrap floor-foot">
     <dl class="lead-stats">
       <div><dt><b>5,895</b><sup>+</sup></dt><dd>projects delivered</dd></div>
       <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
       <div><dt><b>25</b></dt><dd>countries served</dd></div>
       <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
     </dl>
-    <p class="lobby-at"><span>installed at</span> Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</p>
+    <div class="lead-at"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
+    <p class="floor-note">The lobby in the picture is our own 3D visualisation.</p>
   </div>
-  <div class="lobby-out" aria-hidden="true"></div>
 </section>
 <section class="gg" id="gg" data-theme="light" data-edge="239,233,223" aria-label="The gold globe">
   <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
