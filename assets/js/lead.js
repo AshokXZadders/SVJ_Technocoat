@@ -24,7 +24,8 @@
     if (!cur) { stage.style.transform = ''; return; }
     const [x0, x1, y0, y1] = box(cur), W = bg.clientWidth, H = bg.clientHeight, w = stage.offsetWidth, h = stage.offsetHeight;
     const s = Math.max(W / ((x1 - x0) * w), H / ((y1 - y0) * h));
-    stage.style.transform = `translate(${W / 2 - stage.offsetLeft - s * w * (x0 + x1) / 2}px,${H / 2 - stage.offsetTop - s * h * (y0 + y1) / 2}px) scale(${s})`;
+    const lift = Math.min(Math.max(H - innerHeight, 0), 88) / 2;   // part of the picture sits below the fold on wide screens: centre on what is visible
+    stage.style.transform = `translate(${W / 2 - stage.offsetLeft - s * w * (x0 + x1) / 2}px,${H / 2 - lift - stage.offsetTop - s * h * (y0 + y1) / 2}px) scale(${s})`;
   }
   function show(k, focus) {
     const d = pic(k); cur = k;
