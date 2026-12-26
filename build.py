@@ -234,6 +234,18 @@ def clients(theme='paper2', title='Where our finish <span class="serif g">lives.
 
 # ============================== HOME ==============================
 ring_pick = 'gal-139,gal-106,gal-157,gal-150,gal-61,gal-77,gal-110,gal-96,gal-66,gal-111,gal-104,gal-26,gal-145,gal-33'
+# opening: each craft is a spot in the lobby picture. Tap it and the picture zooms in to a close-up (assets/lobby/zoom-*.webp).
+# (key, craft, what it is, finish, swatch, text, close-up box in the wide picture x0,x1,y0,y1 in %, same in the phone picture)
+CRAFTS = [
+ ('laser', 'Laser cutting', 'Jali screen', 'Black PVD', '#1d1c1e', 'Stainless sheet cut on our own fiber laser, so the pattern runs clean from one panel to the next.', (67.9, 82.9, 23.5, 38.5), (62.5, 90.5, 22.7, 49.3)),
+ ('fab', 'SS fabrication', 'Spiral staircase', 'Rose gold PVD', '#c08a76', 'Cut, bent, welded and polished under one roof, then coated in one matching finish from top to bottom.', (26.96, 62.96, 44, 80), (7, 59, 47.3, 96.7)),
+ ('weld', 'Welding &amp; polishing', 'Balcony railing', 'Gold PVD', '#c9a457', 'TIG welded, then ground and polished, so the joints are smooth before any colour goes on.', (51.2, 63.7, 36.25, 48.75), (15.5, 35.5, 43, 62)),
+ ('tube', 'Tube bending', 'Luggage trolley', 'Gold PVD', '#c9a457', 'Stainless tube bent to the drawing, so every arch matches the next, piece after piece.', (28.68, 44.18, 70.75, 86.25), (0, 25, 68.12, 91.88)),
+ ('pvd', 'PVD coating', 'Column cladding', 'Champagne gold PVD', '#d3b98f', 'Hairline steel, coloured inside our vacuum chambers. The colour won’t chip, fade or peel.', (55.9, 70.9, 52.5, 67.5), (48, 70, 54.55, 75.45)),
+]
+lead_crafts = ''.join(f'<button type="button" data-zoom="{k}">{t}</button>' for k, t, *_ in CRAFTS)
+lead_tags = ''.join(f'<button type="button" class="tag t-{k}" data-zoom="{k}" data-w="{",".join(map(str, w))}" data-m="{",".join(map(str, m))}"><i></i><span><b>{t}</b><em>{o}</em></span></button>' for k, t, o, f, c, x, w, m in CRAFTS)
+lead_panel = '<div class="atr-panel" id="atrPanel" role="dialog" aria-label="Close-up" aria-hidden="true" inert>' + ''.join(f'<div class="ap" data-k="{k}"><p class="ap-n">{i} / {len(CRAFTS)}</p><h2 tabindex="-1">{t}</h2><p class="ap-f"><i style="background:{c}"></i>{o}, {f[0].lower() + f[1:] if not f.startswith("PVD") else f}</p><p class="ap-t">{x}</p></div>' for i, (k, t, o, f, c, x, w, m) in enumerate(CRAFTS, 1)) + '<div class="ap-nav"><button type="button" data-step="-1" aria-label="Previous craft">←</button><button type="button" data-step="1" aria-label="Next craft">→</button><button type="button" class="ap-x" data-close>Back to the lobby</button></div></div>'
 reel_pick = 'gal-127,gal-147,gal-153,gal-134,gal-70,gal-116,gal-149,gal-23,gal-117,gal-42'
 stack = [
     ('COAT', 'PVD coating', 'chamber', 'Metal is vaporised in our two large-volume vacuum chambers and settles on your product as a colour that won\'t chip, fade or peel. Gold, rose gold, black, bronze, rainbow and 15+ more.', 'pvd-coating.html'),
@@ -258,15 +270,14 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
   <div class="atr-bg">
     <div class="atr-stage">
       <picture><source media="(max-width:900px)" srcset="assets/lobby/atrium-m.webp" width="1080" height="1305"><img srcset="assets/lobby/atrium-s.webp 1920w, assets/lobby/atrium.webp 3200w" sizes="max(100vw,178vh)" src="assets/lobby/atrium-s.webp" width="1920" height="1080" fetchpriority="high" alt="A tall hotel lobby under a glass roof, with a rose gold spiral staircase, a full-height black jali screen, champagne gold columns and a gold balcony."></picture>
-      <a class="tag t1" href="pvd-coating.html#finList"><i></i><span><b>Rose gold PVD</b>Feature staircase</span></a>
-      <a class="tag t2" href="pvd-coating.html#finList"><i></i><span><b>Black PVD</b>Jali screen</span></a>
-      <a class="tag t3" href="pvd-coating.html#finList"><i></i><span><b>Champagne gold PVD</b>Column cladding</span></a>
+      {lead_tags}
     </div>
   </div>
+  {lead_panel}
   <div class="wrap atr-copy">
-    <p class="atr-eye lead-in">Architectural PVD, coated in Surat</p>
+    <div class="atr-crafts lead-in" role="group" aria-label="See each craft up close">{lead_crafts}</div>
     <h1 class="atr-h lead-in">PVD coating &amp; architectural metalwork for India’s landmark interiors.</h1>
-    <p class="atr-p lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers.</p>
+    <p class="atr-p lead-in">We laser cut, bend, weld, polish and PVD coat stainless steel under one roof in Surat, for contractors building hotels, airports and retail.</p>
     <div class="atr-cta lead-in"><a class="btn goldb" href="pvd-coating.html#finList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM6 9V5h12v4M9 13h6"/></svg>Request samples</a><a class="btn ghost" href="projects.html">View landmark projects <span class="arr">→</span></a></div>
     <ul class="atr-facts lead-in"><li>5,895+ projects delivered</li><li>16+ landmark hotels &amp; airports</li><li>25 countries served</li><li>ISO 9001:2015</li></ul>
   </div>
