@@ -34,7 +34,7 @@
     Object.values(pics).forEach(e => e !== d && e.classList.remove('on'));
     d.ready.then(() => { if (cur === k) d.classList.add('on'); });
     if (still.matches) stage.classList.remove('moving');
-    const r = bg.getBoundingClientRect(); if (phone.matches && (r.top < -40 || r.bottom > innerHeight + 40)) scrollTo({ top: 0, behavior: still.matches ? 'instant' : 'smooth' });
+    const r = bg.getBoundingClientRect(); if (r.top < -40 || (phone.matches && r.bottom > innerHeight + 40)) scrollTo({ top: 0, behavior: still.matches ? 'instant' : 'smooth' });
     if (focus) panel.querySelector('.ap.on h2').focus({ preventScroll: true });
     const n = keys[(keys.indexOf(k) + 1) % keys.length]; setTimeout(() => cur && pic(n), 1300);
   }
