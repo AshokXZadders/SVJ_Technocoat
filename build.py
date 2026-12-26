@@ -254,20 +254,25 @@ doors = [
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
 home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication with PVD Coating, Surat', 'PVD coating service provider in Surat, Gujarat: PVD coating job work, SS fabrication with PVD coating, designer SS partitions and panels, PVD coated SS profiles and sheets, and customized stainless steel furniture for hotel projects. ISO 9001:2015.', 'index') + header() + f'''
-<section class="lead floor" id="lead" data-theme="light" data-edge="239,233,223">
-  <h1 class="sr">PVD coating &amp; architectural metalwork for India\'s landmark interiors</h1>
-  <picture class="floor-pic"><source media="(max-width:700px)" srcset="assets/lobby/floor-m.webp"><img srcset="assets/lobby/floor-s.webp 1920w, assets/lobby/floor.webp 3200w" sizes="100vw" src="assets/lobby/floor-s.webp" width="1920" height="1080" fetchpriority="high" alt="View from the balcony of a hotel lobby with gold columns and a spiral staircase. S, V and J hang on three banners, and the marble floor is inlaid with the words: PVD coating and architectural metalwork for India\'s landmark interiors."></picture>
-  <div class="wrap floor-intro">
-    <p class="lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers in Surat.</p>
-    <div class="lead-cta lead-in"><a class="btn goldb" href="projects.html">View projects <span class="arr">→</span></a><a class="btn ghost" href="contact.html">Contractor enquiry</a></div>
+<section class="atr" id="lead" data-theme="dark" data-edge="28,24,19">
+  <div class="atr-bg">
+    <div class="atr-stage">
+      <picture><source media="(max-width:900px)" srcset="assets/lobby/atrium-m.webp" width="1080" height="1305"><img srcset="assets/lobby/atrium-s.webp 1920w, assets/lobby/atrium.webp 3200w" sizes="max(100vw,178vh)" src="assets/lobby/atrium-s.webp" width="1920" height="1080" fetchpriority="high" alt="A tall hotel lobby under a glass roof, with a rose gold spiral staircase, a full-height black jali screen, champagne gold columns and a gold balcony."></picture>
+      <a class="tag t1" href="pvd-coating.html#finList"><i></i><span><b>Rose gold PVD</b>Feature staircase</span></a>
+      <a class="tag t2" href="pvd-coating.html#finList"><i></i><span><b>Black PVD</b>Jali screen</span></a>
+      <a class="tag t3" href="pvd-coating.html#finList"><i></i><span><b>Champagne gold PVD</b>Column cladding</span></a>
+    </div>
   </div>
-  <div class="wrap floor-foot">
-    <dl class="lead-stats">
-      <div><dt><b>5,895</b><sup>+</sup></dt><dd>projects delivered</dd></div>
-      <div><dt><b>16</b><sup>+</sup></dt><dd>landmark hotels &amp; airports</dd></div>
-      <div><dt><b>25</b></dt><dd>countries served</dd></div>
-      <div><dt><b>ISO</b></dt><dd>9001:2015 certified</dd></div>
-    </dl>
+  <div class="wrap atr-copy">
+    <p class="atr-eye lead-in">Architectural PVD, coated in Surat</p>
+    <h1 class="atr-h lead-in">PVD coating &amp; architectural metalwork for India’s landmark interiors.</h1>
+    <p class="atr-p lead-in">Finishing partner to interior contractors for hotels, airports and retail. From a single panel to a whole lobby, coated in our own vacuum chambers.</p>
+    <div class="atr-cta lead-in"><a class="btn goldb" href="pvd-coating.html#finList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM6 9V5h12v4M9 13h6"/></svg>Request samples</a><a class="btn ghost" href="projects.html">View landmark projects <span class="arr">→</span></a></div>
+    <ul class="atr-facts lead-in"><li>5,895+ projects delivered</li><li>16+ landmark hotels &amp; airports</li><li>25 countries served</li><li>ISO 9001:2015</li></ul>
+  </div>
+</section>
+<section class="lead floor" data-theme="light" data-edge="239,233,223" aria-label="Where our work is installed">
+  <div class="wrap">
     <div class="lead-at"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
     <p class="floor-note">The lobby in the picture is our own 3D visualisation.</p>
   </div>
