@@ -725,7 +725,7 @@ footer:hover .f-word{color:#2d2a25}
 .atr.zoomed .atr-panel{opacity:1;visibility:visible;transform:none;transition:opacity .5s .55s,transform .7s var(--ease) .55s,visibility 0s}
 .ap{display:none}.ap.on{display:block}
 .ap-n{font-size:14px;color:var(--gold-l)}
-.ap h2{margin-top:6px;font-family:var(--serif);font-weight:400;font-size:clamp(32px,2.7vw,42px);line-height:1.05;letter-spacing:-.01em;color:#fbf6ea;outline:0}
+.ap h2{margin-top:6px;font-weight:500;font-size:clamp(28px,2.4vw,37px);line-height:1.05;letter-spacing:-.035em;color:#fbf6ea;outline:0}
 .ap-f{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:15px;font-weight:600}
 .ap-f i{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
 .ap-t{margin-top:10px;font-size:16px;line-height:1.5;color:rgba(239,233,223,.86)}
@@ -741,7 +741,8 @@ footer:hover .f-word{color:#2d2a25}
 @media (prefers-reduced-motion:reduce){.atr-stage,.atr-zoom,.atr-panel,.atr.zoomed .atr-panel,.atr-copy{transition:none}}
 .atr-copy{position:relative;z-index:3;width:100%;padding-top:104px;padding-bottom:calc(88px + 32px);pointer-events:none}
 .atr-copy a{pointer-events:auto}
-.atr-h{margin-top:clamp(20px,3.4vh,34px);max-width:11.2em;font-family:var(--serif);font-weight:400;font-size:clamp(44px,min(4.5vw,8.6vh),88px);line-height:1.02;letter-spacing:-.015em;color:#fbf6ea;text-wrap:balance}
+.atr-h{margin-top:clamp(20px,3.4vh,34px);max-width:10.6em;font-weight:500;font-size:clamp(38px,min(3.95vw,7.6vh),80px);line-height:1;letter-spacing:-.04em;color:#fbf6ea}
+.atr-h .serif{display:block;font-size:1.1em;line-height:1;letter-spacing:-.015em;color:var(--gold-l)}
 .atr-p{margin-top:clamp(16px,2.6vh,26px);max-width:47ch;font-size:clamp(16px,1.15vw,19px);line-height:1.5;color:rgba(239,233,223,.84)}
 .atr-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(22px,3.8vh,38px)}
 .atr .btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -763,12 +764,12 @@ footer:hover .f-word{color:#2d2a25}
   .atr-stage{--w:100cqw;left:0;right:auto;top:auto;bottom:0;aspect-ratio:1080/1305}
   .atr-copy{padding-top:6px;padding-bottom:40px}
   .atr-facts{font-size:14px}
-  .atr-h{font-size:clamp(40px,10.6vw,72px)}
+  .atr-h{font-size:clamp(34px,9.6vw,68px)}
   .atr .tag{font-size:12px;gap:7px}.atr .tag i{width:22px;height:22px}.atr .tag span{padding:6px 10px 7px}
   .atr .tag em{display:none}
   .t-laser{left:66%;top:36%}.t-weld{left:9%;top:52.5%}.t-fab{left:24%;top:64.5%}.t-pvd{left:59%;top:73%}.t-tube{left:12%;top:81%}
   .atr-panel{left:14px;bottom:auto;top:calc(min(114.8vw,78svh) - 14px);translate:0 -100%;padding:18px 20px 16px}
-  .ap h2{font-size:29px;margin-top:2px}.ap-f{margin-top:7px}.ap-t{margin-top:6px;font-size:15px;line-height:1.42}.ap-nav{margin-top:12px}
+  .ap h2{font-size:27px;margin-top:2px}.ap-f{margin-top:7px}.ap-t{margin-top:6px;font-size:15px;line-height:1.42}.ap-nav{margin-top:12px}
   .floor.lead{padding-bottom:calc(34px + 14svh)}
 }
 @media (max-width:560px){

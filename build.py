@@ -276,7 +276,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
   {lead_panel}
   <div class="wrap atr-copy">
     <div class="atr-crafts lead-in" role="group" aria-label="See each craft up close">{lead_crafts}</div>
-    <h1 class="atr-h lead-in">PVD coating &amp; architectural metalwork for India’s landmark interiors.</h1>
+    <h1 class="atr-h lead-in">PVD coating &amp; architectural metalwork for India’s <span class="serif">landmark interiors.</span></h1>
     <p class="atr-p lead-in">We laser cut, bend, weld, polish and PVD coat stainless steel under one roof in Surat, for contractors building hotels, airports and retail.</p>
     <div class="atr-cta lead-in"><a class="btn goldb" href="pvd-coating.html#finList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM6 9V5h12v4M9 13h6"/></svg>Request samples</a><a class="btn ghost" href="projects.html">View landmark projects <span class="arr">→</span></a></div>
     <ul class="atr-facts lead-in"><li>5,895+ projects delivered</li><li>16+ landmark hotels &amp; airports</li><li>25 countries served</li><li>ISO 9001:2015</li></ul>
