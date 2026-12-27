@@ -305,7 +305,7 @@ if (!reduce) {
           c.textContent.split(/(\s+)/).forEach(tok => {
             if (!tok) return; if (/^\s+$/.test(tok)) { frag.append(tok); return; }
             const w = document.createElement('span'); w.className = 'kw'; w.setAttribute('aria-hidden', 'true');
-            [...tok].forEach(ch => { const s = document.createElement('span'); s.className = 'kl'; s.style.setProperty('--k', k++); s.textContent = ch; w.append(s); });
+            (c.parentElement?.closest('.serif') || n.closest?.('.serif') ? [tok] : [...tok]).forEach(ch => { const s = document.createElement('span'); s.className = 'kl'; s.style.setProperty('--k', k++); s.textContent = ch; w.append(s); });
             frag.append(w);
           });
           c.replaceWith(frag);
@@ -315,7 +315,7 @@ if (!reduce) {
     el.classList.add('kin'); kio.observe(el);
     if (fine && (el.matches('.h-xl, .phero h1'))) {
       const ls = $$('.kl', el);
-      el.addEventListener('pointermove', e => { if (!el.classList.contains('live')) return; ls.forEach(l => { if (l.closest('.serif')) return; const r = l.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)) + Math.abs(e.clientY - (r.top + r.height / 2)) * .5, t = Math.max(0, 1 - d / 220); l.style.fontStretch = (100 + 25 * t) + '%'; l.style.fontWeight = Math.round(500 + 350 * t); }); });
+      el.addEventListener('pointermove', e => { if (!el.classList.contains('live')) return; ls.forEach(l => { if (l.closest('.serif')) return; const r = l.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)) + Math.abs(e.clientY - (r.top + r.height / 2)) * .5, t = Math.max(0, 1 - d / 220); l.style.fontStretch = (100 + 25 * t) + '%'; l.style.fontWeight = Math.round(800 - 420 * t); }); });
       el.addEventListener('pointerleave', () => ls.forEach(l => { l.style.fontStretch = ''; l.style.fontWeight = ''; }));
     }
   });
