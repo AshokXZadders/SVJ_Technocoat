@@ -4,6 +4,13 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const T = window.T || (s => (window.SVJ_T || {})[s] || s), LANG = document.documentElement.lang.slice(0, 2);
+/* words for scripts without spaces (Japanese), punctuation kept with the word before it */
+const chunks = t => {
+  if (LANG !== 'ja' || !window.Intl || !Intl.Segmenter) return t.split(/(\s+)/);
+  const o = []; for (const { segment: g } of new Intl.Segmenter('ja', { granularity: 'word' }).segment(t)) (o.length && /^[\p{P}ー]+$/u.test(g) && !/^[「(]/.test(g)) ? o[o.length - 1] += g : (o.length && /^[ぁ-ん]{1,2}$/.test(g) && /\S$/.test(o[o.length - 1])) ? o[o.length - 1] += g : o.push(g);
+  return o;
+};
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
 requestAnimationFrame(() => document.body.classList.add('ready'));
@@ -17,6 +24,17 @@ if (menu && mb) {
   mb.onclick = () => setMenu(true); $('#closeBtn').onclick = () => setMenu(false);
   $$('#menu nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+}
+/* ---------- language list ---------- */
+const lbtn = $('#langBtn'), langs = $('#langs');
+if (lbtn && langs) {
+  const show = o => { if (o) { const r = lbtn.getBoundingClientRect(); langs.style.top = r.bottom + 14 + 'px'; langs.style.right = Math.max(12, document.documentElement.clientWidth - r.right - 60) + 'px'; } langs.hidden = !o; lbtn.setAttribute('aria-expanded', o); };
+  lbtn.addEventListener('click', e => { e.stopPropagation(); show(langs.hidden); if (!langs.hidden) (langs.querySelector('[aria-current]') || langs.firstElementChild).focus({ preventScroll: true }); });
+  document.addEventListener('click', e => { if (!langs.contains(e.target)) show(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !langs.hidden) { show(false); lbtn.focus(); } });
+  addEventListener('scroll', () => { if (!langs.hidden) show(false); }, { passive: true });
+  langs.addEventListener('keydown', e => { const a = $$('a', langs), i = a.indexOf(document.activeElement); if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); a[(i + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length].focus(); } });
+  $$('.langs a, .menu-langs a').forEach(a => a.addEventListener('click', () => { if (location.hash) a.hash = location.hash; }));
 }
 const top = $('#top'), themed = $$('[data-theme]');
 function headerState() {
@@ -49,7 +67,7 @@ if (big) {
     [...node.childNodes].forEach(n => {
       if (n.nodeType === 3) {
         const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) frag.append(t); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s); } });
+        chunks(n.textContent).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) frag.append(t); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s); } });
         n.replaceWith(frag);
       } else if (n.nodeType === 1) n.classList.add('w');
     });
@@ -105,7 +123,7 @@ if (ringSec && window.SVJ_WORK) {
     ring.style.setProperty('--cw', cw + 'px'); ring.style.setProperty('--ch', ch + 'px');
     $$('.card', ring).forEach((c, i) => c.style.transform = `rotateY(${i * 360 / N}deg) translateZ(${-R}px)`);
   }
-  ring.innerHTML = items.map((w, i) => `<a class="card" href="projects.html#${encodeURIComponent(w[1])}" data-cursor="View" aria-label="${esc(w[2])}"><img src="${svjImg(w[0])}" alt="${esc(w[2])}" ${i > 5 ? 'loading="lazy"' : ''} draggable="false"></a>`).join('');
+  ring.innerHTML = items.map((w, i) => `<a class="card" href="projects.html#${encodeURIComponent(w[1])}" data-cursor="${T('View')}" aria-label="${esc(w[2])}"><img src="${svjImg(w[0])}" alt="${esc(w[2])}" ${i > 5 ? 'loading="lazy"' : ''} draggable="false"></a>`).join('');
   list.innerHTML = items.map(w => `<li>${esc(w[2])}</li>`).join('');
   geo(); addEventListener('resize', geo);
   let ang = 0, vel = reduce ? 0 : -0.06, drag = false, lx = 0, moved = 0, cur = -1;
@@ -145,7 +163,7 @@ function showLB() {
   img.style.opacity = 0; const n = new Image(); n.onload = () => { img.src = n.src; img.alt = w[2]; img.style.opacity = 1; }; n.src = svjImg(w[0]);
   $('#lbCap').textContent = w[2]; $('#lbCat').textContent = SVJ_CATS[w[1]];
   $('#lbNum').textContent = `${String(lbI + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
-  const msg = `Hi SVJ Technocoat, I saw "${w[2]}" (${SVJ_CATS[w[1]]}) on your website and would like a quote for something similar.`;
+  const msg = `Hi SVJ Technocoat, I saw "${w[5] || w[2]}" (${(window.SVJ_CATS_EN || SVJ_CATS)[w[1]]}) on your website and would like a quote for something similar.`;
   $('#lbAsk').href = 'https://wa.me/919638103000?text=' + encodeURIComponent(msg);
 }
 function closeLB() { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
@@ -168,7 +186,7 @@ $$('[data-gallery]').forEach(g => {
   const visible = () => pool.filter(w => active === 'all' || w[1] === active);
   function render() {
     const v = visible(), list = v.slice(0, shown);
-    g.innerHTML = list.map((w, i) => `<button class="tile" type="button" data-i="${i}" data-cursor="View" style="aspect-ratio:${w[3]}/${w[4]}"><img loading="lazy" src="${svjImg(w[0])}" alt="${esc(w[2])}" width="${w[3]}" height="${w[4]}"><span class="tcap">${esc(w[2])}<span>${esc(SVJ_CATS[w[1]])}</span></span></button>`).join('');
+    g.innerHTML = list.map((w, i) => `<button class="tile" type="button" data-i="${i}" data-cursor="${T('View')}" style="aspect-ratio:${w[3]}/${w[4]}"><img loading="lazy" src="${svjImg(w[0])}" alt="${esc(w[2])}" width="${w[3]}" height="${w[4]}"><span class="tcap">${esc(w[2])}<span>${esc(SVJ_CATS[w[1]])}</span></span></button>`).join('');
     $$('img', g).forEach(im => { if (im.complete) im.classList.add('ok'); else im.onload = () => im.classList.add('ok'); im.onerror = () => im.closest('.tile').remove(); });
     $$('.tile', g).forEach(t => t.onclick = () => openLB(list, +t.dataset.i));
     const more = $(g.dataset.more || '#none');
@@ -177,7 +195,7 @@ $$('[data-gallery]').forEach(g => {
   if (fbar) {
     const counts = c => pool.filter(w => c === 'all' || w[1] === c).length;
     const keys = ['all', ...cats];
-    fbar.innerHTML = keys.map(c => `<button type="button" data-c="${c}" aria-pressed="${c === 'all'}">${c === 'all' ? 'All work' : esc(SVJ_CATS[c])}<i>${counts(c)}</i></button>`).join('');
+    fbar.innerHTML = keys.map(c => `<button type="button" data-c="${c}" aria-pressed="${c === 'all'}">${c === 'all' ? T('All work') : esc(SVJ_CATS[c])}<i>${counts(c)}</i></button>`).join('');
     fbar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; active = b.dataset.c; shown = per; $$('button', fbar).forEach(x => x.setAttribute('aria-pressed', x === b)); render(); });
     const h = decodeURIComponent(location.hash.slice(1)); if (cats.includes(h)) { active = h; $$('button', fbar).forEach(x => x.setAttribute('aria-pressed', x.dataset.c === h)); }
   }
@@ -188,7 +206,7 @@ $$('[data-gallery]').forEach(g => {
 if (track && window.SVJ_WORK) {
   const ids = (track.dataset.pick || '').split(',').map(s => s.trim()).filter(Boolean);
   const items = ids.map(f => SVJ_WORK.find(w => w[0].includes(f))).filter(Boolean);
-  track.insertAdjacentHTML('afterbegin', items.map((w, i) => `<a class="reel-item" href="projects.html#${w[1]}" data-cursor="View"><div class="ph"><img loading="lazy" src="${svjImg(w[0])}" alt="${esc(w[2])}"></div><div class="cap">${esc(w[2])}<span>${String(i + 1).padStart(2, '0')}</span></div></a>`).join(''));
+  track.insertAdjacentHTML('afterbegin', items.map((w, i) => `<a class="reel-item" href="projects.html#${w[1]}" data-cursor="${T('View')}"><div class="ph"><img loading="lazy" src="${svjImg(w[0])}" alt="${esc(w[2])}"></div><div class="cap">${esc(w[2])}<span>${String(i + 1).padStart(2, '0')}</span></div></a>`).join(''));
   sizeReel();
 }
 
@@ -198,7 +216,7 @@ $$('[data-films]').forEach(box => {
   const tag = box.dataset.films, vids = SVJ_VIDEOS.filter(v => tag === 'all' || v[2] === tag || (tag.includes(',') && tag.split(',').includes(v[2])));
   if (!vids.length) return;
   const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  box.innerHTML = `<div class="film-main" data-cursor="Play"><img alt="" src="${thumb(vids[0][0])}"><button class="play" type="button" aria-label="Play film">Play</button><div class="ft"></div></div>
+  box.innerHTML = `<div class="film-main" data-cursor="${T('Play')}"><img alt="" src="${thumb(vids[0][0])}"><button class="play" type="button" aria-label="${T('Play film')}">${T('Play')}</button><div class="ft"></div></div>
     <ul class="film-list">${vids.map((v, i) => `<li><button type="button" data-i="${i}" aria-current="${i === 0}"><img loading="lazy" alt="" src="${thumb(v[0])}"><span>${esc(v[1])}</span></button></li>`).join('')}</ul>`;
   const main = $('.film-main', box); let cur = 0;
   const set = (i, play) => {
@@ -206,7 +224,7 @@ $$('[data-films]').forEach(box => {
     $$('.film-list button', box).forEach((b, k) => b.setAttribute('aria-current', k === i));
     main.innerHTML = play
       ? `<iframe src="https://www.youtube-nocookie.com/embed/${v[0]}?autoplay=1&rel=0" title="${esc(v[1])}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
-      : `<img alt="" src="${thumb(v[0])}"><button class="play" type="button" aria-label="Play film: ${esc(v[1])}">Play</button><div class="ft">${esc(v[1])}</div>`;
+      : `<img alt="" src="${thumb(v[0])}"><button class="play" type="button" aria-label="${T('Play film')}: ${esc(v[1])}">${T('Play')}</button><div class="ft">${esc(v[1])}</div>`;
     const p = $('.play', main); if (p) p.onclick = () => set(cur, true);
   };
   $$('.film-list button', box).forEach(b => b.onclick = () => set(+b.dataset.i, true));
@@ -220,7 +238,8 @@ if (board) {
   const sync = () => {
     const p = $$('.plate[aria-pressed=true]', board).map(b => b.dataset.n);
     go.hidden = !p.length;
-    msg.textContent = p.length ? `${p.length} selected: ${p.join(', ')}` : 'Tap a plate to add it.';
+    const shown = $$('.plate[aria-pressed=true]', board).map(b => `${$('b', b).textContent} (${$('small', b).textContent})`);
+    msg.textContent = p.length ? `${p.length} ${T('selected')}: ${shown.join(', ')}` : T('Tap a plate to add it.');
     go.href = 'https://wa.me/919638103000?text=' + encodeURIComponent(`Hi SVJ Technocoat, I'd like these PVD finish samples:\n${p.map(n => '- ' + n).join('\n')}`);
   };
   board.addEventListener('click', e => { const b = e.target.closest('.plate'); if (!b) return; b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); sync(); });
@@ -271,10 +290,10 @@ if (qb) {
   const enquiry = () => {
     const miss = ['qName', 'qPhone'].find(id => !v(id));
     err.hidden = !miss;
-    if (miss) { err.textContent = miss === 'qName' ? 'Please add your name.' : 'Please add your phone number so we can reply.'; $('#' + miss).focus(); return ''; }
-    const fins = $$('#chips .chip[aria-pressed=true]').map(c => c.textContent).join(', ');
+    if (miss) { err.textContent = miss === 'qName' ? T('Please add your name.') : T('Please add your phone number so we can reply.'); $('#' + miss).focus(); return ''; }
+    const fins = $$('#chips .chip[aria-pressed=true]').map(c => c.dataset.n || c.textContent).join(', ');
     return [`Hi SVJ Technocoat, I'd like a quote.`, ``, `Name: ${v('qName')}`, v('qCo') && `Company: ${v('qCo')}`, `Phone: ${v('qPhone')}`,
-      v('qCity') && `City: ${v('qCity')}`, v('qType') && `Need: ${v('qType')}`, fins && `Finish: ${fins}`, v('qSurf') && `Surface: ${v('qSurf')}`, v('qQty') && `Quantity: ${v('qQty')}`, v('qMsg') && `Details: ${v('qMsg')}`]
+      v('qCity') && `City: ${v('qCity')}`, v('qType') && `Need: ${v('qType')}`, fins && `Finish: ${fins}`, v('qSurf') && `Surface: ${v('qSurf')}`, v('qQty') && `Quantity: ${v('qQty')}`, v('qMsg') && `Details: ${v('qMsg')}`, LANG !== 'en' && `Website language: ${{ hi: 'Hindi', es: 'Spanish', fr: 'French', ja: 'Japanese' }[LANG]}`]
       .filter((x, i) => x || i === 1).join('\n');
   };
   qb.addEventListener('submit', e => {
@@ -302,10 +321,10 @@ if (!reduce) {
       [...n.childNodes].forEach(c => {
         if (c.nodeType === 3) {
           const frag = document.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach(tok => {
+          chunks(c.textContent).forEach(tok => {
             if (!tok) return; if (/^\s+$/.test(tok)) { frag.append(tok); return; }
             const w = document.createElement('span'); w.className = 'kw'; w.setAttribute('aria-hidden', 'true');
-            (c.parentElement?.closest('.serif') || n.closest?.('.serif') ? [tok] : [...tok]).forEach(ch => { const s = document.createElement('span'); s.className = 'kl'; s.style.setProperty('--k', k++); s.textContent = ch; w.append(s); });
+            (LANG === 'hi' || LANG === 'ja' || c.parentElement?.closest('.serif') || n.closest?.('.serif') ? [tok] : [...tok]).forEach(ch => { const s = document.createElement('span'); s.className = 'kl'; s.style.setProperty('--k', k++); s.textContent = ch; w.append(s); });
             frag.append(w);
           });
           c.replaceWith(frag);

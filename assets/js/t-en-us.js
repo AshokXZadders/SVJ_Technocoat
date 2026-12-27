@@ -1,0 +1,1 @@
+window.SVJ_T={"Sculptural centre table": "Sculptural center table", "Lift lobby": "Elevator lobby", "Lift doors": "Elevator doors", "Wall panelling": "Wall paneling", "Jewellery display": "Jewelry display"};

@@ -1,6 +1,7 @@
 /* SVJ Technocoat — gallery data. Photos are served from svjtechnocoat.com's own media library.
    c = category · t = caption · w/h = pixel size (used to reserve space so the grid doesn't jump). */
-window.SVJ_BASE = 'assets/work/';   // photos are hosted with the site (the old site's bot check blocks hotlinking)
+window.SVJ_ROOT = document.documentElement.dataset.root || '';
+window.SVJ_BASE = SVJ_ROOT + 'assets/work/';   // photos are hosted with the site (the old site's bot check blocks hotlinking)
 window.SVJ_CATS = {
   furniture: 'Tables & consoles',
   seating: 'Chairs & stools',
@@ -136,3 +137,12 @@ window.SVJ_VIDEOS = [
   ['Wc7QsJbgNo8', 'PVD-coated dining tables: modern luxury', 'furniture']
 ];
 window.svjImg = f => window.SVJ_BASE + f.replace(/\//g, '-').replace(/\.(jpe?g|png)$/i, '.webp');
+
+/* language pages: swap captions for the page's language, keep the English one for the message SVJ receives */
+window.T = s => (window.SVJ_T || {})[s] || s;
+window.SVJ_CATS_EN = { ...SVJ_CATS };
+if (window.SVJ_T) {
+  for (const k in SVJ_CATS) SVJ_CATS[k] = T(SVJ_CATS[k]);
+  SVJ_WORK.forEach(w => { w[5] = w[2]; w[2] = T(w[2]); });
+  SVJ_VIDEOS.forEach(v => { v[1] = T(v[1]); });
+}

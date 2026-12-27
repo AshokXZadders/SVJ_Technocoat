@@ -13,7 +13,7 @@ try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: t
 catch (e) {   // no 3D on this device: a still picture of the globe instead
   sec.classList.add('nogl');
   const im = new Image(); im.className = 'gg-still'; im.alt = '';
-  im.src = innerWidth <= 760 ? 'assets/globe/still-m.webp' : 'assets/globe/still.webp';
+  im.src = innerWidth <= 760 ? (document.documentElement.dataset.root || '') + 'assets/globe/still-m.webp' : (document.documentElement.dataset.root || '') + 'assets/globe/still.webp';
   cv.replaceWith(im); return;
 }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -25,7 +25,7 @@ const narrow = () => sec.clientWidth < 760;
 const COLS = 16, ROWS = 7, NIMG = 111;
 const loader = new THREE.TextureLoader();
 const load = u => new Promise(r => loader.load(u, t => { t.anisotropy = renderer.capabilities.getMaxAnisotropy(); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; r(t); }));
-const [texP, texS] = await Promise.all([load('assets/globe/photos.jpg'), load('assets/globe/sketch.jpg')]);
+const [texP, texS] = await Promise.all([load((document.documentElement.dataset.root || '') + 'assets/globe/photos.jpg'), load((document.documentElement.dataset.root || '') + 'assets/globe/sketch.jpg')]);
 texP.colorSpace = THREE.SRGBColorSpace;
 
 /* ---------- geometry: the same armillary sphere as the site, built from square photo tiles ---------- */

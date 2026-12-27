@@ -17,7 +17,7 @@
     const id = (phone.matches ? 'm-' : '') + k; if (pics[id]) return pics[id];
     const [x0, x1, y0, y1] = box(k), d = document.createElement('div'), im = new Image();
     d.className = 'atr-zoom'; d.style.cssText = `left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%`;
-    im.alt = ''; im.src = `assets/lobby/zoom-${id}.webp`; d.append(im); stage.append(d);
+    im.alt = ''; im.src = `${root.dataset.root || ''}assets/lobby/zoom-${id}.webp`; d.append(im); stage.append(d);
     d.ready = im.decode().catch(() => {}); return pics[id] = d;
   }
   function place() {

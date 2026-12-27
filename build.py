@@ -2,7 +2,8 @@ import re, time
 BUILD = time.strftime('%Y%m%d%H%M')
 #!/usr/bin/env python3
 """Builds the SVJ Technocoat multi-page site from shared parts. Run: python3 build.py"""
-import json, re, html
+import json, re, html, os, sys
+sys.path.insert(0, 'build'); import i18n
 OLD = json.load(open('build/sections.json'))
 def old(k):
     s = OLD[k]
@@ -48,7 +49,7 @@ def head(title, desc, slug, schema=()):
 <meta name="description" content="{desc}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta property="og:site_name" content="SVJ Technocoat">
+{i18n.alternates(slug)}<meta property="og:site_name" content="SVJ Technocoat">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
@@ -77,14 +78,17 @@ def header():
   <a href="index.html" class="brand" aria-label="SVJ Technocoat home"><img class="logo-mark" src="assets/img/svj-mark.webp" alt="SVJ" width="72" height="45"><span class="logo-word">TECHNOCOAT</span></a>
   <nav class="nav" aria-label="Main">{links}</nav>
   <div class="top-r">
+    <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langs" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>@@CODE@@</span></button>
     <a class="pill q" href="contact.html">Get a quote</a>
     <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">menu <i></i></button>
   </div>
 </header>
+<nav class="langs" id="langs" aria-label="Language" hidden>@@LANGS@@</nav>
 <div class="menu glass" id="menu" aria-hidden="true">
   <img src="assets/img/svj-logo-full.webp" alt="SVJ Technocoat — We provide PVD coating services" style="position:absolute;top:22px;left:var(--pad);height:74px;width:auto">
   <button class="pill close glass" id="closeBtn">close ✕</button>
   <nav>{menu}</nav>
+  <div class="menu-langs">@@LANGS@@</div>
   <div class="menu-foot mono"><span>+91 96381 03000</span><span>contact@svjtechnocoat.com</span><span>Surat, Gujarat · since 2018</span></div>
 </div>
 <main>
@@ -646,11 +650,22 @@ for name, page in [('index', home), ('pvd-coating', pvd), ('steel-furniture', fu
     # photos live in assets/work/ as WebP; only the catalogue PDF still links to the old site
     page = re.sub(r'((?:src|href)="(?:\./)?assets/(?:js|css)/[^"?]+\.(?:js|css))"', r'\1?v=' + BUILD + '"', page)   # cache-bust on every build
     page = re.sub(r"https://www\.svjtechnocoat\.com/wp-content/uploads/(\d{4})/(\d\d)/([^\"'()\s]+?)\.(?:jpe?g|png)", r"assets/work/\1-\2-\3.webp", page)
-    open(f'{name}.html', 'w').write(page)
+    page = re.sub(r'<option>([^<]+)</option>', r'<option value="\1">\1</option>', page)                      # the message to SVJ stays in English whatever the page language
+    page = re.sub(r'(<button type="button" class="chip") (aria-pressed="false">)([^<]+)<', r'\1 data-n="\3" \2\3<', page)
+    for L, folder, _, _, code in i18n.LANGS:
+        out = page if L == 'en' else i18n.localise(page, L, name)
+        if L != 'en': out = out.replace('<script src="../assets/js/', f'<script src="../assets/js/t-{folder}.js?v={BUILD}"></script>\n<script src="../assets/js/', 1)
+        out = out.replace('@@LANGS@@', i18n.switcher(L, name)).replace('@@CODE@@', code)
+        if folder: os.makedirs(folder, exist_ok=True)
+        open(f'{folder}/{name}.html' if folder else f'{name}.html', 'w', encoding='utf8').write(out)
     print(name, len(page))
+
+for L, folder, *_ in i18n.LANGS[1:]:
+    open(f'assets/js/t-{folder}.js', 'w', encoding='utf8').write('window.SVJ_T=' + json.dumps(i18n.js_dict(L, ''), ensure_ascii=False) + ';\n')
+for L, m in i18n.MISSING.items(): print('NOT TRANSLATED', L, len(m), sorted(m)[:12])
 
 # ---------- sitemap + robots for search engines
 _pages = ['', 'hotel-projects.html', 'pvd-coating.html', 'steel-furniture.html', 'laser-fabrication.html', 'projects.html', 'about.html', 'contact.html']
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    ''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod></url>\n' for p in _pages) + '</urlset>\n')
+    ''.join(f'  <url><loc>{SITE}{d}{p}</loc><lastmod>{time.strftime("%Y-%m-%d")}</lastmod></url>\n' for d in [''] + [x[1] + '/' for x in i18n.LANGS[1:]] for p in _pages) + '</urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')

@@ -1,0 +1,257 @@
+0¦PVD कोटिंग¦Recubrimiento PVD¦Revêtement PVD¦PVDコーティング
+1¦स्टील फ़र्नीचर¦Muebles de acero¦Mobilier en acier¦スチール家具
+2¦लेज़र और फैब्रिकेशन¦Láser y fabricación¦Laser et fabrication¦レーザー・製作
+3¦प्रोजेक्ट¦Proyectos¦Projets¦施工事例
+4¦हमारे बारे में¦Nosotros¦À propos¦会社案内
+5¦कोटेशन लें¦Pedir precio¦Devis¦見積もり
+6¦मेन्यू¦menú¦menu¦メニュー
+7¦बंद करें¦cerrar¦fermer¦閉じる
+8¦होम¦Inicio¦Accueil¦ホーム
+9¦संपर्क¦Contacto¦Contact¦お問い合わせ
+10¦होटल प्रोजेक्ट¦Proyectos hoteleros¦Projets hôteliers¦ホテル案件
+11¦सूरत, गुजरात · 2018 से¦Surat, Gujarat · desde 2018¦Surat, Gujarat · depuis 2018¦スーラト(グジャラート州)· 2018年創業
+12¦लेज़र कटिंग¦Corte láser¦Découpe laser¦レーザー加工
+13¦जाली स्क्रीन¦Celosía jali¦Claustra jali¦透かしスクリーン
+14¦SS फैब्रिकेशन¦Fabricación en inox¦Fabrication inox¦ステンレス製作
+15¦घुमावदार सीढ़ी¦Escalera de caracol¦Escalier hélicoïdal¦らせん階段
+16¦वेल्डिंग और पॉलिशिंग¦Soldadura y pulido¦Soudure et polissage¦溶接・研磨
+17¦बालकनी रेलिंग¦Barandilla de balcón¦Garde-corps de balcon¦バルコニー手すり
+18¦ट्यूब बेंडिंग¦Curvado de tubo¦Cintrage de tubes¦パイプ曲げ
+19¦लगेज ट्रॉली¦Carro portaequipajes¦Chariot à bagages¦ラゲッジカート
+20¦कॉलम क्लैडिंग¦Revestimiento de columna¦Habillage de colonne¦柱の化粧パネル
+21¦जाली स्क्रीन, ब्लैक PVD¦Celosía jali, PVD negro¦Claustra jali, PVD noir¦透かしスクリーン、ブラックPVD
+22¦स्टेनलेस शीट हमारे अपने फ़ाइबर लेज़र पर कटती है, इसलिए डिज़ाइन एक पैनल से दूसरे तक साफ़ जुड़ता है।¦Chapa de acero inoxidable cortada en nuestro propio láser de fibra, para que el dibujo continúe limpio de un panel al siguiente.¦Tôle inox découpée sur notre propre laser à fibre : le motif se poursuit net d'un panneau à l'autre.¦自社のファイバーレーザーでステンレス板を切断。隣のパネルまで模様がきれいにつながります。
+23¦घुमावदार सीढ़ी, रोज़ गोल्ड PVD¦Escalera de caracol, PVD oro rosa¦Escalier hélicoïdal, PVD or rose¦らせん階段、ローズゴールドPVD
+24¦एक ही छत के नीचे कटिंग, बेंडिंग, वेल्डिंग और पॉलिशिंग, फिर ऊपर से नीचे तक एक जैसी कोटिंग।¦Cortada, curvada, soldada y pulida bajo un mismo techo, y recubierta con un acabado uniforme de arriba abajo.¦Découpé, cintré, soudé et poli sous un même toit, puis revêtu d'une finition uniforme de haut en bas.¦切断、曲げ、溶接、研磨まで一つの工場で行い、上から下まで同じ仕上げでコーティングします。
+25¦बालकनी रेलिंग, गोल्ड PVD¦Barandilla de balcón, PVD oro¦Garde-corps de balcon, PVD or¦バルコニー手すり、ゴールドPVD
+26¦TIG वेल्डिंग के बाद ग्राइंडिंग और पॉलिशिंग, ताकि रंग चढ़ने से पहले हर जोड़ चिकना हो।¦Soldadura TIG, luego desbaste y pulido, para que las uniones queden lisas antes de aplicar el color.¦Soudure TIG, puis meulage et polissage, pour des joints lisses avant la mise en couleur.¦TIG溶接のあとに研削と研磨を行い、着色前に継ぎ目をなめらかにします。
+27¦लगेज ट्रॉली, गोल्ड PVD¦Carro portaequipajes, PVD oro¦Chariot à bagages, PVD or¦ラゲッジカート、ゴールドPVD
+28¦स्टेनलेस ट्यूब ड्रॉइंग के मुताबिक़ मोड़ी जाती है, इसलिए हर पीस में हर आर्च एक जैसा आता है।¦Tubo de acero inoxidable curvado según plano, para que cada arco coincida con el siguiente, pieza tras pieza.¦Tube inox cintré selon le plan : chaque arche est identique à la suivante, pièce après pièce.¦図面どおりにステンレスパイプを曲げるので、何本作っても同じアーチになります。
+29¦कॉलम क्लैडिंग, शैंपेन गोल्ड PVD¦Revestimiento de columna, PVD oro champán¦Habillage de colonne, PVD or champagne¦柱の化粧パネル、シャンパンゴールドPVD
+30¦हेयरलाइन स्टील, जिसे हमारे वैक्यूम चैंबर में रंग दिया गया। यह रंग न उखड़ता है, न फीका पड़ता है, न छिलता है।¦Acero con acabado hairline, coloreado en nuestras cámaras de vacío. El color no se descascara, no se decolora ni se pela.¦Acier brossé hairline, coloré dans nos chambres à vide. La couleur ne s'écaille pas, ne pâlit pas et ne pèle pas.¦ヘアライン仕上げのステンレスを自社の真空チャンバーで着色。欠けたり、色あせたり、はがれたりしません。
+31¦लॉबी पर वापस¦Volver al vestíbulo¦Retour au hall¦ロビーに戻る
+32¦PVD कोटिंग और आर्किटेक्चरल {मेटलवर्क।}¦Recubrimiento PVD y metalistería {arquitectónica.}¦Revêtement PVD et métallerie {d'architecture.}¦PVDコーティングと{建築金物。}
+33¦होटल, एयरपोर्ट और रिटेल बनाने वाले कॉन्ट्रैक्टर्स के लिए हम सूरत में एक ही छत के नीचे स्टेनलेस स्टील की लेज़र कटिंग, बेंडिंग, वेल्डिंग, पॉलिशिंग और PVD कोटिंग करते हैं।¦Cortamos con láser, curvamos, soldamos, pulimos y recubrimos con PVD acero inoxidable bajo un mismo techo en Surat, para contratistas de hoteles, aeropuertos y comercios.¦Nous découpons au laser, cintrons, soudons, polissons et revêtons l'inox par PVD sous un même toit à Surat, pour les entreprises qui construisent hôtels, aéroports et commerces.¦ホテル、空港、商業施設を手がける施工会社様のために、ステンレスのレーザー加工、曲げ、溶接、研磨、PVDコーティングをスーラトの自社工場で一貫して行います。
+34¦सैंपल मँगाएँ¦Pedir muestras¦Demander des échantillons¦サンプルを依頼
+35¦प्रमुख प्रोजेक्ट देखें¦Ver proyectos destacados¦Voir les grands projets¦代表的な施工事例
+36¦5,895+ प्रोजेक्ट पूरे¦5895+ proyectos entregados¦5 895+ projets livrés¦納入実績 5,895件以上
+37¦16+ प्रमुख होटल और एयरपोर्ट¦16+ hoteles y aeropuertos¦16+ hôtels et aéroports de référence¦有名ホテル・空港 16か所以上
+38¦25 देशों में सप्लाई¦25 países atendidos¦25 pays servis¦25か国に納入
+39¦यहाँ लगा है हमारा काम¦instalado en¦installé chez¦納入先
+40¦तस्वीर में दिख रही लॉबी हमारा अपना 3D चित्रण है।¦El vestíbulo de la imagen es una visualización 3D propia.¦Le hall de l'image est notre propre visualisation 3D.¦画像のロビーは当社が制作した3Dイメージです。
+41¦पहले स्केच। {फिर सोने की चमक।}¦Primero el dibujo. {Después, el oro.}¦D'abord le dessin. {Ensuite, l'or.}¦まず描く。{金で仕上げる。}
+42¦इस ग्लोब का हर घेरा हमारे अपने काम से बना है: हमारे बनाए पीस की हज़ारों तस्वीरें। पास से देखिए।¦Cada anillo de este globo está hecho con nuestro propio trabajo: miles de fotografías de piezas que hemos fabricado. Mire de cerca.¦Chaque anneau de ce globe est fait de notre propre travail : des milliers de photos de pièces que nous avons réalisées. Regardez de plus près.¦この地球儀の輪は、当社が作った製品の写真数千枚でできています。近くでご覧ください。
+43¦स्केच¦boceto¦croquis¦スケッチ
+44¦गोल्ड, हमारे प्रोजेक्ट से बना¦oro, hecho con nuestros proyectos¦or, composé de nos projets¦当社の施工事例でできた金
+45¦पास से देखने के लिए ग्लोब पर टैप करें¦toque el globo para acercarse¦touchez le globe pour zoomer¦地球儀をタップして拡大
+46¦हर टाइल SVJ का असली प्रोजेक्ट है¦cada mosaico es un proyecto real de SVJ¦chaque vignette est un vrai projet SVJ¦一枚一枚がSVJの実際の施工事例です
+47¦पीछे जाएँ¦volver atrás¦reculer¦戻る
+48¦चुनिंदा काम¦trabajos seleccionados¦réalisations choisies¦主な製品
+49¦तैयार हुआ {सूरत में।}¦Acabado {en Surat.}¦Fini {à Surat.}¦仕上げは{スーラトで。}
+50¦सारा काम देखें¦Ver todos los trabajos¦Voir toutes les réalisations¦すべて見る
+51¦गैलरी में सौ से ज़्यादा पीस और हैं: टेबल, स्क्रीन, रेलिंग, लिफ़्ट, कटलरी और बहुत कुछ।¦Más de cien piezas más en la galería: mesas, celosías, barandillas, ascensores, cubertería y mucho más.¦Plus de cent autres pièces dans la galerie : tables, claustras, garde-corps, ascenseurs, couverts et plus encore.¦ギャラリーにはテーブル、スクリーン、手すり、エレベーター、カトラリーなど、さらに100点以上を掲載しています。
+52¦गैलरी खोलें¦Abrir la galería¦Ouvrir la galerie¦ギャラリーを見る
+53¦PVD कोटिंग स्टूडियो। सूरत, 2018 से।¦estudio de recubrimiento pvd. surat, desde 2018.¦atelier de revêtement pvd. surat, depuis 2018.¦PVDコーティング工房。スーラト、2018年創業。
+54¦दो बड़े वैक्यूम चैंबर।¦dos cámaras de vacío de gran volumen.¦deux chambres à vide de grand volume.¦大型真空チャンバー2基。
+55¦ऐसा रंग जो उतरता नहीं।¦color que no se desgasta.¦une couleur qui ne s'use pas.¦色が落ちない仕上げ。
+56¦हम क्या करते हैं¦qué hacemos¦ce que nous faisons¦事業内容
+57¦हम धातु पर पेंट नहीं करते। हम वैक्यूम के अंदर धातु को {भाप} बनाते हैं और उसे आपके प्रोडक्ट पर ऐसे रंग के रूप में जमने देते हैं जो न उखड़े, न फीका पड़े, न छिले।¦No pintamos el metal. Convertimos metal en {vapor}, dentro del vacío, y dejamos que se deposite en su producto como un color que no se descascara, no se decolora ni se pela.¦Nous ne peignons pas le métal. Nous transformons le métal en {vapeur}, sous vide, et le laissons se déposer sur votre produit en une couleur qui ne s'écaille pas, ne pâlit pas et ne pèle pas.¦金属に塗装はしません。真空の中で金属を{蒸気}に変え、欠けず、色あせず、はがれない色として製品の表面に定着させます。
+58¦चार हुनर, {एक छत।}¦Cuatro oficios, {un solo techo.}¦Quatre métiers, {un seul toit.}¦四つの技術を{一つの工場で。}
+59¦ज़्यादातर फ़िनिशिंग यूनिट सिर्फ़ कोटिंग करती हैं। हम कटिंग, बेंडिंग, निर्माण और कोटिंग सब करते हैं, इसलिए ड्रॉइंग से डिस्पैच तक आपका प्रोजेक्ट एक ही टीम के पास रहता है।¦La mayoría de los talleres de acabado solo recubren. Nosotros cortamos, curvamos, construimos y recubrimos, así su proyecto queda en manos de un solo equipo, del plano al envío.¦La plupart des ateliers de finition ne font que revêtir. Nous découpons, cintrons, fabriquons et revêtons : votre projet reste entre les mains d'une seule équipe, du plan à l'expédition.¦多くの表面処理会社はコーティングだけを行います。当社は切断、曲げ、製作、コーティングまで手がけるので、図面から出荷まで一つのチームが担当します。
+60¦कोटिंग¦CUBRIR¦REVÊTIR¦蒸着
+61¦धातु हमारे दो बड़े वैक्यूम चैंबर में भाप बनती है और आपके प्रोडक्ट पर ऐसे रंग के रूप में जमती है जो न उखड़े, न फीका पड़े, न छिले। गोल्ड, रोज़ गोल्ड, ब्लैक, ब्रॉन्ज़, रेनबो और 15+ फ़िनिश।¦El metal se vaporiza en nuestras dos cámaras de vacío de gran volumen y se deposita en su producto como un color que no se descascara, no se decolora ni se pela. Oro, oro rosa, negro, bronce, arcoíris y más de 15 acabados.¦Le métal est vaporisé dans nos deux chambres à vide de grand volume et se dépose sur votre produit en une couleur qui ne s'écaille pas, ne pâlit pas et ne pèle pas. Or, or rose, noir, bronze, arc-en-ciel et plus de 15 finitions.¦大型真空チャンバー2基で金属を蒸発させ、欠けず、色あせず、はがれない色として製品に定着させます。ゴールド、ローズゴールド、ブラック、ブロンズ、レインボーなど15種類以上。
+62¦PVD कोटिंग देखें¦Ver recubrimiento PVD¦Voir le revêtement PVD¦PVDコーティングを見る
+63¦कटिंग¦CORTAR¦COUPER¦切断
+64¦स्टेनलेस शीट की फ़ाइबर लेज़र कटिंग: जाली स्क्रीन, पैनल, पार्टीशन और फ़र्नीचर के पार्ट्स, 0.1 mm की सटीकता तक।¦Corte láser de fibra en chapa de acero inoxidable: celosías, paneles, mamparas y piezas de muebles, con una tolerancia de 0,1 mm.¦Découpe laser à fibre de tôle inox : claustras jali, panneaux, cloisons et pièces de mobilier, avec une tolérance de 0,1 mm.¦ステンレス板をファイバーレーザーで切断。透かしスクリーン、パネル、間仕切り、家具部品を公差0.1 mmで仕上げます。
+65¦लेज़र कटिंग देखें¦Ver corte láser¦Voir la découpe laser¦レーザー加工を見る
+66¦ट्यूब बेंडिंग और फ़ॉर्मिंग¦Curvado y conformado de tubo¦Cintrage et formage de tubes¦パイプ曲げ・成形
+67¦बेंडिंग¦CURVAR¦PLIER¦曲げ
+68¦स्टेनलेस ट्यूब और शीट ड्रॉइंग के मुताबिक़ मोड़ी जाती है, ताकि हर कुर्सी का फ़्रेम और हर रेलिंग एक जैसी बने।¦Tubo y chapa de acero inoxidable conformados según plano, para que cada estructura de silla y cada barandilla salgan iguales, pieza tras pieza.¦Tubes et tôles inox mis en forme selon le plan, pour que chaque structure de chaise et chaque garde-corps soit identique, pièce après pièce.¦図面どおりにステンレスのパイプや板を成形。椅子のフレームも手すりも、何本作っても同じ形に仕上がります。
+69¦ट्यूब बेंडिंग और फ़ॉर्मिंग देखें¦Ver curvado y conformado¦Voir le cintrage et le formage¦パイプ曲げ・成形を見る
+70¦फैब्रिकेशन और फ़र्नीचर¦Fabricación y muebles¦Fabrication et mobilier¦製作・家具
+71¦निर्माण¦CREAR¦BÂTIR¦製作
+72¦एक ही छत के नीचे वेल्डिंग, ग्राइंडिंग, पॉलिशिंग और फ़िनिशिंग। कंसोल, टेबल, कुर्सियाँ, स्क्रीन और आर्किटेक्चरल मेटलवर्क, ऑर्डर पर तैयार।¦Soldado, desbastado, pulido y acabado bajo un mismo techo. Consolas, mesas, sillas, celosías y metalistería arquitectónica, hechas por encargo.¦Soudé, meulé, poli et fini sous un même toit. Consoles, tables, chaises, claustras et métallerie d'architecture, réalisés sur commande.¦溶接、研削、研磨、仕上げまで一つの工場で。コンソール、テーブル、椅子、スクリーン、建築金物を受注生産します。
+73¦फैब्रिकेशन और फ़र्नीचर देखें¦Ver fabricación y muebles¦Voir la fabrication et le mobilier¦製作・家具を見る
+74¦आँकड़ों में¦en cifras¦en chiffres¦数字で見るSVJ
+75¦बड़े प्रोजेक्ट की क्षमता। {हाथों की बारीकी।}¦Capacidad para grandes obras. {Acabado a mano.}¦Une capacité de grand chantier. {Fini à la main.}¦大規模工事に応える生産力。{仕上げは手で。}
+76¦प्रोजेक्ट पूरे किए¦proyectos entregados¦projets livrés¦納入プロジェクト
+77¦प्रोफ़ेशनल टीम¦profesionales en el equipo¦professionnels dans l'équipe¦専門スタッフ
+78¦ब्रांड और संस्थाएँ¦marcas y organizaciones atendidas¦marques et organisations servies¦取引ブランド・企業
+79¦ग्राहक संतुष्टि¦satisfacción del cliente¦satisfaction client¦顧客満足度
+80¦बड़े कोटिंग चैंबर¦cámaras de recubrimiento de gran volumen¦chambres de revêtement de grand volume¦大型コーティングチャンバー
+81¦PVD फ़िनिश¦acabados PVD¦finitions PVD¦PVD仕上げ
+82¦देशों में सप्लाई¦países atendidos¦pays servis¦納入国数
+83¦लेज़र कटिंग की सटीकता¦tolerancia de corte láser¦tolérance de découpe laser¦レーザー加工の公差
+84¦ग्राहक¦clientes¦clients¦納入先
+85¦जहाँ हमारी फ़िनिश {चमकती है।}¦Donde vive {nuestro acabado.}¦Là où vivent {nos finitions.}¦私たちの仕上げが{息づく場所。}
+86¦भारत भर के होटल, एयरपोर्ट और ब्रांड, और कुछ निजी घर जिनका नाम हम नहीं बता सकते। ये कुछ जगहें हैं जहाँ आज हमारा काम लगा है।¦Hoteles, aeropuertos y marcas de toda la India, además de casas particulares que no podemos nombrar. Algunos de los lugares donde hoy está nuestro trabajo.¦Hôtels, aéroports et marques dans toute l'Inde, ainsi que des maisons privées que nous ne pouvons pas citer. Voici quelques lieux où se trouve notre travail.¦インド各地のホテル、空港、ブランド、そしてお名前を出せない個人邸。当社の製品が使われている場所の一部です。
+87¦पूरे भारत में¦en toda la India¦dans toute l'Inde¦インド各地
+88¦जयपुर¦=¦=¦ジャイプール
+89¦मुंबई¦Bombay¦Bombay¦ムンバイ
+90¦द्वारका, नई दिल्ली¦Dwarka, Nueva Delhi¦=¦ニューデリー・ドワルカ
+91¦दिल्ली एयरपोर्ट¦Aeropuerto de Delhi¦Aéroport de Delhi¦デリー空港
+92¦नई दिल्ली¦Nueva Delhi¦=¦ニューデリー
+93¦नवी मुंबई एयरपोर्ट¦Aeropuerto de Navi Mumbai¦Aéroport de Navi Mumbai¦ナビムンバイ空港
+94¦नवी मुंबई¦=¦=¦ナビムンバイ
+95¦+ कई निजी घर और व्यक्तिगत ग्राहक¦+ muchas residencias privadas y clientes particulares¦+ de nombreuses résidences privées et clients particuliers¦ほか、個人邸・個人のお客様多数
+96¦सेवाएँ¦especialidades¦métiers¦事業分野
+97¦अपना {दरवाज़ा चुनिए।}¦Elija su {puerta.}¦Choisissez votre {porte.}¦扉を{選んでください。}
+98¦हर सेवा का अपना पेज है, जिसमें प्रोसेस, फ़िनिश और असली काम दिखाया गया है।¦Cada servicio tiene su propia página, con el proceso, los acabados y trabajos reales.¦Chaque service a sa propre page, avec le procédé, les finitions et des réalisations.¦サービスごとに、工程、仕上げ、実際の製品を紹介しています。
+99¦स्टेनलेस स्टील, पीतल और दूसरी धातुओं के लिए सजावटी और टिकाऊ रंग।¦Color decorativo y funcional para acero inoxidable, latón y más.¦Couleur décorative et fonctionnelle pour l'inox, le laiton et plus encore.¦ステンレス、真鍮などに施す装飾・機能性カラー。
+100¦देखें¦Ver más¦Découvrir¦詳しく見る
+101¦कंसोल, टेबल, कुर्सियाँ और बेड, बनाना और फ़िनिश करना सब हमारे यहाँ।¦Consolas, mesas, sillas y camas, fabricadas y acabadas en casa.¦Consoles, tables, chaises et lits, fabriqués et finis chez nous.¦コンソール、テーブル、椅子、ベッドを自社で製作・仕上げ。
+102¦जाली स्क्रीन, पैनल और पार्ट्स की 0.1 mm तक सटीक कटिंग।¦Celosías, paneles y piezas cortadas con precisión de 0,1 mm.¦Claustras jali, panneaux et pièces découpés à 0,1 mm près.¦透かしスクリーン、パネル、部品を0.1 mmの精度で切断。
+103¦होटल, शोरूम और एयरपोर्ट के लिए आर्किटेक्चरल मेटलवर्क।¦Metalistería arquitectónica para hoteles, showrooms y aeropuertos.¦Métallerie d'architecture pour hôtels, showrooms et aéroports.¦ホテル、ショールーム、空港向けの建築金物。
+104¦रंग¦COLOR¦COULEUR¦色彩
+105¦फ़िनिश¦los acabados¦les finitions¦仕上げ
+106¦आठ ख़ास रंग, और माँगने पर {आपका अपना शेड।}¦Ocho colores propios y {tonos a medida} por encargo.¦Huit couleurs signature et des {teintes sur mesure} à la demande.¦定番の8色と、ご希望に合わせた{特注色。}
+107¦गोल्ड¦Oro¦Or¦ゴールド
+108¦रोज़ गोल्ड¦Oro rosa¦Or rose¦ローズゴールド
+109¦शैंपेन¦Champán¦Champagne¦シャンパン
+110¦ब्लैक क्रोम¦Cromo negro¦Chrome noir¦ブラッククローム
+111¦एंटीक ब्रॉन्ज़¦Bronce envejecido¦Bronze antique¦アンティークブロンズ
+112¦कॉपर¦Cobre¦Cuivre¦カッパー
+113¦गनमेटल¦Gunmetal¦Canon de fusil¦ガンメタル
+114¦रेनबो¦Arcoíris¦Arc-en-ciel¦レインボー
+115¦सभी फ़िनिश देखें¦Ver todos los acabados¦Voir toutes les finitions¦すべての仕上げを見る
+116¦PVD कोटिंग सर्विस {भारत में।}¦Servicio de recubrimiento PVD {en la India.}¦Service de revêtement PVD {en Inde.}¦PVDコーティングの専門会社、{インドから。}
+117¦सूरत, गुजरात में SS फैब्रिकेशन और PVD कोटिंग निर्माता, जो पूरे भारत के कॉन्ट्रैक्टर, आर्किटेक्ट और ब्रांड के साथ काम करते हैं।¦Fabricantes en acero inoxidable y especialistas en PVD en Surat, Gujarat. Trabajamos con contratistas, arquitectos y marcas de toda la India.¦Fabricants inox et spécialistes du revêtement PVD à Surat, Gujarat. Nous travaillons avec des entreprises, des architectes et des marques dans toute l'Inde.¦グジャラート州スーラトのステンレス製作・PVDコーティング会社です。インド各地の施工会社、建築家、ブランドと仕事をしています。
+118¦PVD कोटिंग और जॉब वर्क¦Recubrimiento PVD y trabajos por encargo¦Revêtement PVD et travail à façon¦PVDコーティングと受託加工
+119¦स्टेनलेस स्टील और पीतल पर सजावटी PVD कोटिंग: गोल्ड, रोज़ गोल्ड, ब्लैक, एंटीक और एंटी-फ़िंगरप्रिंट फ़िनिश।¦Recubrimiento PVD decorativo sobre acero inoxidable y latón en oro, oro rosa, negro, envejecido y antihuellas.¦Revêtement PVD décoratif sur inox et laiton : or, or rose, noir, antique et anti-traces.¦ステンレスと真鍮への装飾PVDコーティング。ゴールド、ローズゴールド、ブラック、アンティーク、指紋防止仕上げ。
+120¦PVD कोटिंग सेवाएँ¦Servicios de recubrimiento PVD¦Services de revêtement PVD¦PVDコーティングサービス
+121¦PVD कोटिंग के साथ SS फैब्रिकेशन¦Fabricación en inox con recubrimiento PVD¦Fabrication inox avec revêtement PVD¦ステンレス製作+PVDコーティング
+122¦डिज़ाइनर SS पार्टीशन और पैनल, रेलिंग, क्लैडिंग और लिफ़्ट पैनल, लेज़र कटिंग और फैब्रिकेशन हमारे यहाँ।¦Mamparas y paneles de diseño en inox, barandillas, revestimientos y paneles de ascensor, cortados con láser y fabricados en casa.¦Cloisons et panneaux design en inox, garde-corps, habillages et panneaux d'ascenseur, découpés au laser et fabriqués chez nous.¦デザイン間仕切りとパネル、手すり、化粧パネル、エレベーターパネルを自社でレーザー加工・製作します。
+123¦लेज़र कटिंग और फैब्रिकेशन¦Corte láser y fabricación¦Découpe laser et fabrication¦レーザー加工・製作
+124¦कस्टमाइज़्ड स्टेनलेस स्टील फ़र्नीचर¦Muebles de acero inoxidable a medida¦Mobilier inox sur mesure¦特注ステンレス家具
+125¦टेबल, कंसोल, सीटिंग और वैनिटी फ़्रेम, ऑर्डर पर बनाकर PVD कोटिंग के साथ।¦Mesas, consolas, asientos y estructuras de lavabo, hechos por encargo y recubiertos con PVD.¦Tables, consoles, assises et structures de meuble vasque, réalisées sur commande et revêtues par PVD.¦テーブル、コンソール、椅子、洗面台フレームを受注生産し、PVDコーティングで仕上げます。
+126¦होटल और हॉस्पिटैलिटी प्रोजेक्ट¦Proyectos de hotelería¦Projets d'hôtellerie¦ホテル・宿泊施設の案件
+127¦होटल प्रोजेक्ट के लिए SS PVD कोटिंग वेंडर: लॉबी, लिफ़्ट, कमरे और रेस्टोरेंट।¦Proveedores de recubrimiento PVD para hoteles: vestíbulos, ascensores, habitaciones y restaurantes.¦Fournisseurs de revêtement PVD pour l'hôtellerie : halls, ascenseurs, chambres et restaurants.¦ホテル案件向けのPVDコーティング。ロビー、エレベーター、客室、レストランに対応します。
+128¦PVD कोटेड SS शीट और प्रोफ़ाइल¦Chapas y perfiles de inox con PVD¦Tôles et profilés inox revêtus PVD¦PVDコーティング済みステンレス板・形材
+129¦फैब्रिकेटर और इंटीरियर कॉन्ट्रैक्टर के लिए कोटेड स्टेनलेस स्टील शीट, पाइप और प्रोफ़ाइल।¦Chapas, tubos y perfiles de acero inoxidable recubiertos, para fabricantes y contratistas de interiores.¦Tôles, tubes et profilés inox revêtus, pour fabricants et entreprises d'agencement.¦製作会社・内装会社様向けの、コーティング済みステンレス板、パイプ、形材。
+130¦ISO प्रमाणित, पूरे भारत में और एक्सपोर्ट¦Certificación ISO, toda la India y exportación¦Certifié ISO, toute l'Inde et export¦ISO認証、インド全土と輸出に対応
+131¦ISO 9001:2015 क्वालिटी, सूरत में दो बड़े PVD चैंबर, पूरे भारत में डिलीवरी और एक्सपोर्ट।¦Calidad ISO 9001:2015, dos cámaras PVD de gran volumen en Surat, entregas en toda la India y exportación.¦Qualité ISO 9001:2015, deux chambres PVD de grand volume à Surat, livraison dans toute l'Inde et export.¦ISO 9001:2015の品質管理、スーラトの大型PVDチャンバー2基、インド全土への配送と輸出。
+132¦वीडियो¦vídeos¦films¦動画
+133¦काम {देखिए।}¦Vea el {trabajo.}¦Le travail {en images.}¦仕事を{見る。}
+134¦एंटी-फ़िंगरप्रिंट¦Antihuellas¦Anti-traces¦指紋防止
+135¦एंटीक फ़िनिश¦Acabados envejecidos¦Finitions antiques¦アンティーク仕上げ
+136¦रेनबो PVD¦PVD arcoíris¦PVD arc-en-ciel¦レインボーPVD
+137¦आइए, बात करें¦hablemos de metal¦parlons métal¦ご相談ください
+138¦पार्ट्स आपके? {रंग हमारा।}¦¿Tiene piezas? {Tenemos el color.}¦Vous avez les pièces ? {Nous avons la couleur.}¦部品があれば、{色はお任せ。}
+139¦ड्रॉइंग, फ़ोटो या सैंपल भेजिए। हम सही फ़िनिश, क़ीमत और समय बताकर जवाब देंगे।¦Envíe un plano, una foto o una muestra. Le responderemos con el acabado adecuado, un precio y un plazo.¦Envoyez un plan, une photo ou un échantillon. Nous vous répondrons avec la bonne finition, un prix et un délai.¦図面、写真、サンプルをお送りください。最適な仕上げ、価格、納期をお返事します。
+140¦प्रोजेक्ट शुरू करें¦Iniciar un proyecto¦Lancer un projet¦プロジェクトを相談
+141¦WhatsApp करें¦Escríbanos por WhatsApp¦Écrivez-nous sur WhatsApp¦WhatsAppで相談
+142¦कैटलॉग¦Catálogo¦Catalogue¦カタログ
+143¦PVD कोटिंग, स्टील फ़र्नीचर, लेज़र कटिंग और SS फैब्रिकेशन। सूरत, गुजरात, 2018 से। ISO 9001:2015 प्रमाणित।¦Recubrimiento PVD, muebles de acero, corte láser y fabricación en inox. Surat, Gujarat, desde 2018. Certificación ISO 9001:2015.¦Revêtement PVD, mobilier en acier, découpe laser et fabrication inox. Surat, Gujarat, depuis 2018. Certifié ISO 9001:2015.¦PVDコーティング、スチール家具、レーザー加工、ステンレス製作。グジャラート州スーラト、2018年創業。ISO 9001:2015認証取得。
+144¦पेज¦Páginas¦Pages¦ページ
+145¦कैटलॉग डाउनलोड करें¦Descargar catálogo¦Télécharger le catalogue¦カタログをダウンロード
+146¦फ़ॉलो करें¦Síganos¦Nous suivre¦SNS
+147¦=¦=¦=¦=
+148¦ऐसा ही कुछ बनवाएँ¦Pedir algo similar¦Demander une pièce similaire¦似たものを相談する
+149¦सूरत, गुजरात में PVD कोटिंग सर्विस: PVD जॉब वर्क, PVD के साथ SS फैब्रिकेशन, डिज़ाइनर SS पार्टीशन और पैनल, PVD कोटेड SS प्रोफ़ाइल और शीट, और होटल प्रोजेक्ट के लिए कस्टमाइज़्ड स्टेनलेस स्टील फ़र्नीचर। ISO 9001:2015।¦Servicio de recubrimiento PVD en Surat, India: PVD por encargo, fabricación en acero inoxidable, mamparas y paneles de diseño, chapas y perfiles con PVD y muebles a medida para hoteles. ISO 9001:2015.¦Service de revêtement PVD à Surat, Inde : PVD à façon, fabrication inox, cloisons et panneaux design, tôles et profilés revêtus et mobilier inox sur mesure pour l'hôtellerie. ISO 9001:2015.¦インド・スーラトのPVDコーティング会社。PVD受託加工、ステンレス製作、デザイン間仕切り・パネル、コーティング済み板・形材、ホテル向け特注ステンレス家具。ISO 9001:2015。
+150¦SVJ Technocoat — सूरत में PVD कोटिंग और SS फैब्रिकेशन¦SVJ Technocoat — Recubrimiento PVD y fabricación en acero inoxidable, Surat (India)¦SVJ Technocoat — Revêtement PVD et fabrication inox, Surat (Inde)¦SVJ Technocoat — PVDコーティングとステンレス製作(インド・スーラト)
+151¦SVJ Technocoat होम¦Inicio de SVJ Technocoat¦Accueil SVJ Technocoat¦SVJ Technocoat ホーム
+152¦मुख्य¦Principal¦Principal¦メイン
+153¦SVJ Technocoat — PVD कोटिंग सेवाएँ¦SVJ Technocoat — Servicios de recubrimiento PVD¦SVJ Technocoat — Services de revêtement PVD¦SVJ Technocoat — PVDコーティングサービス
+154¦काँच की छत वाली ऊँची होटल लॉबी, जिसमें रोज़ गोल्ड घुमावदार सीढ़ी, पूरी ऊँचाई की काली जाली स्क्रीन, शैंपेन गोल्ड कॉलम और सुनहरी बालकनी है।¦Vestíbulo de hotel de gran altura con techo de cristal, escalera de caracol en oro rosa, celosía negra de suelo a techo, columnas en oro champán y balcón dorado.¦Grand hall d'hôtel sous une verrière, avec un escalier hélicoïdal or rose, un claustra noir toute hauteur, des colonnes or champagne et un balcon doré.¦ガラス屋根の高いホテルロビー。ローズゴールドのらせん階段、全高の黒い透かしスクリーン、シャンパンゴールドの柱、金色のバルコニー。
+155¦क्लोज़-अप¦Primer plano¦Gros plan¦拡大表示
+156¦पिछला काम¦Oficio anterior¦Métier précédent¦前の技術
+157¦अगला काम¦Oficio siguiente¦Métier suivant¦次の技術
+158¦जहाँ हमारा काम लगा है¦Dónde está instalado nuestro trabajo¦Où notre travail est installé¦納入先
+159¦सुनहरा ग्लोब¦El globo dorado¦Le globe d'or¦金の地球儀
+160¦SVJ के प्रोजेक्ट की हज़ारों छोटी तस्वीरों से बना ग्लोब। दूर से यह सुनहरा दिखता है; बायाँ तिहाई हिस्सा पेंसिल स्केच है। पास से देखने के लिए टैप करें।¦Esfera armilar hecha con miles de pequeñas fotografías de proyectos de SVJ. De lejos se ve dorada; el tercio izquierdo es un boceto a lápiz. Toque un punto para acercarse.¦Sphère armillaire faite de milliers de petites photos de projets SVJ. De loin, elle paraît dorée ; le tiers gauche est un croquis au crayon. Touchez un point pour zoomer.¦SVJの施工事例の小さな写真数千枚でできた天球儀。遠くからは金色に見え、左の3分の1は鉛筆のスケッチです。タップすると拡大します。
+161¦गहरी हरी दीवार के आगे गोल्ड PVD कैंटिलीवर कुर्सी, मार्बल साइड टेबल और आर्क लैंप¦Silla cantilever con PVD oro, mesa auxiliar de mármol y lámpara de arco ante una pared verde oscuro¦Chaise cantilever PVD or, table d'appoint en marbre et lampe arc devant un mur vert foncé¦深緑の壁の前に置かれたゴールドPVDのカンチレバーチェア、大理石のサイドテーブル、アークランプ
+162¦SVJ Technocoat के बारे में¦Sobre SVJ Technocoat¦À propos de SVJ Technocoat¦SVJ Technocoatについて
+163¦चित्र: PVD कोटिंग¦Ilustración: recubrimiento PVD¦Illustration : revêtement PVD¦イラスト:PVDコーティング
+164¦चित्र: लेज़र कटिंग¦Ilustración: corte láser¦Illustration : découpe laser¦イラスト:レーザー加工
+165¦चित्र: ट्यूब बेंडिंग और फ़ॉर्मिंग¦Ilustración: curvado y conformado de tubo¦Illustration : cintrage et formage de tubes¦イラスト:パイプ曲げ・成形
+166¦चित्र: फैब्रिकेशन और फ़र्नीचर¦Ilustración: fabricación y muebles¦Illustration : fabrication et mobilier¦イラスト:製作・家具
+167¦फ़िटिंग के औज़ारों का रेखाचित्र: गुनिया, स्पिरिट लेवल, मेज़रिंग टेप, कंपास और एलन की¦Dibujo de herramientas de montaje: escuadra, nivel, cinta métrica, compás y llave Allen¦Dessin d'outils de pose : équerre, niveau à bulle, mètre ruban, compas et clé Allen¦取付工具の線画:直角定規、水平器、巻尺、コンパス、六角レンチ
+168¦WhatsApp पर चैट करें¦Chatear por WhatsApp¦Discuter sur WhatsApp¦WhatsAppでチャット
+169¦फ़ोटो व्यूअर¦Visor de fotos¦Visionneuse de photos¦写真ビューア
+170¦पिछली फ़ोटो¦Foto anterior¦Photo précédente¦前の写真
+171¦अगली फ़ोटो¦Foto siguiente¦Photo suivante¦次の写真
+172¦सूरत में PVD कोटिंग सेवाएँ¦Servicios de recubrimiento PVD en Surat¦Services de revêtement PVD à Surat¦スーラトのPVDコーティングサービス
+173¦सूरत, भारत¦Surat, India¦Surat, Inde¦インド・スーラト
+174¦सोच¦la idea¦l'idée¦考え方
+175¦पेंट नहीं। {प्लेटिंग भी नहीं।}¦No es pintura. {Ni galvanizado.}¦Ni peinture. {Ni placage.}¦塗装ではなく、{めっきでもない。}
+176¦PVD सीधे धातु से जुड़ जाता है, इसलिए यह पेंट या इलेक्ट्रोप्लेटिंग की तरह उखड़ता, छिलता या काला नहीं पड़ता। यह सूखी प्रक्रिया है: न ज़हरीला क्रोमियम बाथ, न केमिकल कचरा।¦El PVD se une al propio metal, por eso no se descascara ni se deslustra como la pintura o la galvanoplastia. Además es un proceso en seco, sin baños tóxicos de cromo ni residuos químicos.¦Le PVD se lie au métal lui-même : il ne s'écaille pas et ne ternit pas comme la peinture ou la galvanoplastie. C'est aussi un procédé à sec, sans bains de chrome toxiques ni déchets chimiques.¦PVDは金属そのものに密着するため、塗装や電気めっきのように欠けたり、はがれたり、変色したりしません。有毒なクロム浴も化学廃棄物も出ない乾式の工程です。
+177¦स्टेनलेस स्टील¦Acero inoxidable¦Acier inoxydable¦ステンレス
+178¦पीतल¦Latón¦Laiton¦真鍮
+179¦वैक्यूम के अनुकूल दूसरी धातुएँ¦Otros metales aptos para vacío¦Autres métaux compatibles avec le vide¦真空対応のその他の金属
+180¦मिरर · सैटिन · हेयरलाइन¦Espejo · satinado · hairline¦Miroir · satiné · hairline¦鏡面 · サテン · ヘアライン
+181¦सैंपल बोर्ड¦muestrario¦nuancier¦サンプルボード
+182¦असली स्टील। {अपना सैंपल चुनिए।}¦Acero real. {Elija sus muestras.}¦Du vrai acier. {Choisissez vos échantillons.}¦本物のステンレス。{サンプルを選ぶ。}
+183¦ये प्लेटें हमारे अपने सैंपल बोर्ड की तस्वीरें हैं। जो पसंद आएँ उन पर टैप करें और WhatsApp पर मँगाएँ।¦Estas placas son fotos de nuestro propio muestrario. Toque las que le gusten y pídalas por WhatsApp.¦Ces plaques sont photographiées sur notre propre nuancier. Touchez celles qui vous plaisent et demandez-les sur WhatsApp.¦当社のサンプルボードを撮影したものです。気に入ったものをタップし、WhatsAppでご依頼ください。
+184¦शैंपेन गोल्ड¦Oro champán¦Or champagne¦シャンパンゴールド
+185¦ब्लैक¦Negro¦Noir¦ブラック
+186¦ब्रॉन्ज़¦Bronce¦Bronze¦ブロンズ
+187¦हेयरलाइन¦hairline¦hairline¦ヘアライン
+188¦एंटीक¦envejecido¦antique¦アンティーク
+189¦जोड़ने के लिए प्लेट पर टैप करें।¦Toque una placa para añadirla.¦Touchez une plaque pour l'ajouter.¦プレートをタップして追加してください。
+190¦ये सैंपल मँगाएँ¦Pedir estas muestras¦Demander ces échantillons¦このサンプルを依頼
+191¦मिरर और सैटिन सतह, कॉपर, गनमेटल, रेनबो और कस्टम शेड भी उपलब्ध हैं। स्क्रीन पर रंग थोड़ा बदल जाता है, इसलिए ऑर्डर से पहले असली सैंपल देखकर मंज़ूर करें।¦También hay superficies espejo y satinadas, cobre, gunmetal, arcoíris y tonos a medida. Las pantallas alteran un poco los colores: apruebe una muestra física antes de hacer el pedido.¦Également disponibles : surfaces miroir et satinées, cuivre, canon de fusil, arc-en-ciel et teintes sur mesure. Les écrans modifient légèrement les couleurs : validez un échantillon réel avant de commander.¦鏡面・サテン、カッパー、ガンメタル、レインボー、特注色もあります。画面では色が少し違って見えるため、ご注文前に実物のサンプルをご確認ください。
+192¦जगह पर रंग¦el color en su lugar¦la couleur en situation¦使用イメージ
+193¦देखिए {असली पीस पर।}¦Véalo {en la pieza.}¦Voyez-la {sur la pièce.}¦実物の{色を見る。}
+194¦एक ही रंग आकार, रोशनी और इस्तेमाल के साथ बदलता है। देखने के लिए पैनल खोलें।¦El mismo color cambia con el tamaño, la luz y el uso. Abra un panel para verlo.¦Une même couleur change selon la taille, la lumière et l'usage. Ouvrez un panneau pour voir.¦同じ色でも、大きさ、光、用途で表情が変わります。パネルを開いてご覧ください。
+195¦{होटल की चेफ़िंग डिश}बुफ़े, टेबलवेयर और फ़िटिंग के लिए मिरर गोल्ड।¦{Chafing dishes de hotel}Oro espejo para bufés, vajilla y accesorios.¦{Chafing dishes d'hôtel}Or miroir pour buffets, arts de la table et accessoires.¦{ホテルのチェーフィングディッシュ}ビュッフェ、食器、金具向けの鏡面ゴールド。
+196¦{लिफ़्ट लॉबी}दरवाज़े, फ़्रेम और पैनल एक ही फ़िनिश में।¦{Vestíbulo de ascensores}Puertas, marcos y paneles en un mismo acabado.¦{Hall d'ascenseurs}Portes, cadres et panneaux assortis dans une seule finition.¦{エレベーターホール}ドア、枠、パネルを一つの仕上げで統一。
+197¦{नेस्टिंग टेबल}लाउंज और प्रीमियम फ़र्नीचर के लिए हल्का, सादा गोल्ड।¦{Mesas nido}Un oro pálido y sereno para salones y muebles de alta gama.¦{Tables gigognes}Un or pâle et discret pour salons et mobilier haut de gamme.¦{ネストテーブル}ラウンジや高級家具に合う、淡く落ち着いたゴールド。
+198¦{जाली स्क्रीन और काउंटर}लॉबी और रिसेप्शन के लिए लेज़र-कट स्क्रीन और काउंटर।¦{Celosía y mostrador}Celosías y mostradores cortados con láser para vestíbulos y recepciones.¦{Claustra et comptoir}Claustras et comptoirs découpés au laser pour halls et réceptions.¦{透かしスクリーンとカウンター}ロビーや受付向けのレーザー加工スクリーンとカウンター。
+199¦{कटलरी}टेबलवेयर, ट्रिम और फ़िटिंग के लिए गर्म कॉपर रंग।¦{Cubertería}Cobre cálido para vajilla, molduras y accesorios.¦{Couverts}Cuivre chaud pour les arts de la table, moulures et accessoires.¦{カトラリー}食器、トリム、金具に合う温かみのあるカッパー。
+200¦ख़ासियतें¦especialidades¦spécialités¦特殊仕上げ
+201¦सादे गोल्ड से {आगे।}¦Más allá {del oro.}¦Au-delà {de l'or.}¦金だけでは{終わらない。}
+202¦एंटीक PVD¦PVD envejecido¦PVD antique¦アンティークPVD
+203¦गहरा, विंटेज और शानदार लुक, जो टिकाऊ है और हर पीस में एक जैसा रहता है।¦Un aspecto rico, vintage y lujoso, duradero y uniforme en cada pieza.¦Un aspect riche, vintage et luxueux, durable et uniforme sur chaque pièce.¦深みのあるビンテージ調の高級感。耐久性があり、どの製品も均一に仕上がります。
+204¦उँगलियों के निशान, तेल और पानी को रोककर ज़्यादा इस्तेमाल वाली सतहों को बेदाग़ रखता है, ताकि चमक बनी रहे।¦Mantiene impecables las superficies de mucho uso: repele huellas, aceite y agua para que el brillo dure.¦Garde impeccables les surfaces très sollicitées en repoussant traces, huile et eau, pour un éclat durable.¦指紋、油、水をはじき、人がよく触れる表面をきれいに保ちます。輝きが長く続きます。
+205¦कटलरी, सजावट, कला और ख़ास फ़र्नीचर के लिए इंद्रधनुषी फ़िनिश।¦Un acabado iridiscente para cubertería, decoración, arte y muebles singulares.¦Une finition irisée pour couverts, décoration, art et mobilier d'exception.¦カトラリー、装飾品、アート、個性的な家具向けの虹色仕上げ。
+206¦चैंबर के अंदर¦dentro de la cámara¦dans la chambre¦チャンバーの中
+207¦धातु भाप बनती है, {और रंग बनकर लौटती है।}¦Metal hecho vapor, {reconstruido en color.}¦Le métal devenu vapeur, {recréé en couleur.}¦金属は蒸気になり、{色として生まれ変わる。}
+208¦तैयारी¦preparando¦préparation¦準備中
+209¦तैयारी¦preparación¦préparation¦前処理
+210¦सफ़ाई, {अणु के स्तर तक।}¦Limpio {hasta la molécula.}¦Nettoyé {à la molécule.}¦分子レベルまで{洗浄。}
+211¦हर पार्ट की जाँच होती है, आपकी चुनी सतह (मिरर, सैटिन या हेयरलाइन) तक पॉलिश होती है और कई चरणों में अल्ट्रासोनिक सफ़ाई होती है। PVD नीचे की सतह की हूबहू नक़ल करता है, इसलिए फ़िनिश की क्वालिटी तैयारी से तय होती है।¦Cada pieza se inspecciona, se pule hasta la superficie deseada (espejo, satinada o hairline) y pasa por una limpieza ultrasónica en varias etapas. El PVD copia exactamente la superficie de debajo, así que la preparación define la calidad del acabado.¦Chaque pièce est contrôlée, polie jusqu'à la surface voulue (miroir, satinée ou hairline) puis nettoyée aux ultrasons en plusieurs étapes. Le PVD reproduit exactement la surface en dessous : la préparation fait donc la qualité de la finition.¦すべての部品を検査し、ご希望の表面(鏡面、サテン、ヘアライン)に研磨してから、多段階の超音波洗浄を行います。PVDは下地をそのまま写すため、前処理が仕上がりを決めます。
+212¦वैक्यूम¦vacío¦vide¦真空
+213¦शून्य {के भीतर।}¦Hacia {el vacío.}¦Dans {le vide.}¦真空の{中へ。}
+214¦पार्ट्स घूमने वाले फ़िक्सचर पर लगाकर हमारे दो बड़े चैंबर में से एक में बंद किए जाते हैं। फिर हवा तब तक निकाली जाती है जब तक कोटिंग को ख़राब करने वाला कुछ न बचे।¦Las piezas se montan en soportes giratorios y se sellan en una de nuestras dos cámaras de gran volumen. Luego se extrae el aire hasta que no queda nada que contamine el recubrimiento.¦Les pièces sont montées sur des supports rotatifs et enfermées dans l'une de nos deux chambres de grand volume. L'air est ensuite pompé jusqu'à ce qu'il ne reste rien pour contaminer le revêtement.¦部品を回転治具に取り付け、大型チャンバーに密閉します。コーティングを汚すものがなくなるまで空気を抜きます。
+215¦प्लाज़्मा एचिंग¦grabado por plasma¦décapage plasma¦プラズマエッチング
+216¦प्लाज़्मा {सतह को जगाता है।}¦El plasma {despierta la superficie.}¦Le plasma {réveille la surface.}¦プラズマが{表面を目覚めさせる。}
+217¦इनर्ट गैस का प्लाज़्मा, यानी वह बैंगनी चमक, बचे हुए ऑक्साइड हटा देता है। धातु साफ़ और जुड़ने के लिए तैयार हो जाती है।¦Un plasma de gas inerte, el resplandor violeta, elimina los últimos óxidos. El metal queda limpio y listo para adherirse.¦Un plasma de gaz inerte, la lueur violette, élimine les derniers oxydes. Le métal est propre et prêt à accrocher.¦紫色に光る不活性ガスのプラズマが残った酸化物を取り除き、密着しやすい清浄な金属面にします。
+218¦डिपोज़िशन¦deposición¦dépôt¦成膜
+219¦भाप {रंग बन जाती है।}¦El vapor {se hace color.}¦La vapeur {devient couleur.}¦蒸気が{色になる。}
+220¦धातु के टार्गेट भाप बनकर प्रोसेस गैसों से मिलते हैं। फिर यह भाप हर सतह पर घनी और बेहद पतली परत बनकर जम जाती है। रेसिपी बदलने से रंग बदलता है।¦Los blancos metálicos se vaporizan y reaccionan con gases de proceso. El vapor se deposita en cada superficie como una película densa y ultrafina. Al cambiar la receta, cambia el color.¦Des cibles métalliques sont vaporisées et réagissent avec des gaz de procédé. La vapeur se dépose sur chaque surface en un film dense et ultrafin. Changer la recette change la couleur.¦金属ターゲットを蒸発させてプロセスガスと反応させると、緻密でごく薄い膜がすべての面に付きます。条件を変えると色が変わります。
+221¦क्वालिटी¦calidad¦qualité¦品質
+222¦जाँचा, पैक किया, {पहुँचाया।}¦Revisado, embalado, {entregado.}¦Contrôlé, emballé, {livré.}¦検査し、梱包し、{お届けする。}
+223¦लौटाने से पहले हर बैच में रंग का मेल, पकड़ और फ़िनिश हमारे ISO 9001:2015 क्वालिटी सिस्टम के तहत जाँची जाती है। माल लगाने के लिए तैयार पहुँचता है।¦Cada lote se revisa en color, adherencia y acabado según nuestro sistema de calidad ISO 9001:2015 antes de volver a usted, listo para instalar.¦Chaque lot est contrôlé (couleur, adhérence, finition) selon notre système qualité ISO 9001:2015 avant de vous revenir, prêt à poser.¦ISO 9001:2015の品質管理のもと、ロットごとに色合わせ、密着性、仕上がりを検査し、すぐ取り付けられる状態でお返しします。
+224¦PVD क्यों¦por qué pvd¦pourquoi le pvd¦PVDを選ぶ理由
+225¦ख़ूबसूरती जो {उतरती नहीं।}¦Belleza que {no se desgasta.}¦Une beauté qui {ne s'use pas.}¦美しさは{色あせない。}
+226¦पर्यावरण पर कम असर¦Menos impacto¦Moins d'impact¦環境負荷を減らす
+227¦वैक्यूम में होने वाली सूखी प्रक्रिया। न ज़हरीला क्रोमियम बाथ, न ख़तरनाक केमिकल कचरा।¦Proceso en seco y al vacío. Sin baños tóxicos de cromo ni residuos químicos peligrosos.¦Un procédé à sec, sous vide. Pas de bains de chrome toxiques ni de déchets chimiques dangereux.¦真空中の乾式工程。有毒なクロム浴も、有害な化学廃棄物もありません。
+228¦कस्टम रंग¦Colores a medida¦Couleurs sur mesure¦特注色
+229¦आठ ख़ास फ़िनिश और कस्टम शेड, हर बैच में एक जैसे।¦Ocho acabados propios más tonos a medida, iguales lote tras lote.¦Huit finitions signature et des teintes sur mesure, identiques lot après lot.¦定番の8仕上げと特注色。どのロットでも同じ色にそろえます。
+230¦लागत कम करें¦Menos costes¦Moins de coûts¦コストを抑える
+231¦ठोस पीतल या सोने जैसा लुक, बहुत कम प्रति-पीस लागत पर। बड़ी मात्रा भी किफ़ायती रहती है।¦El aspecto del latón macizo o del oro por una fracción del coste por pieza. Las grandes series siguen siendo económicas.¦L'aspect du laiton massif ou de l'or pour une fraction du coût par pièce. Les grandes séries restent économiques.¦無垢の真鍮や金のような見た目を、わずかな単価で実現します。大量生産でも経済的です。
+232¦काम आसान¦Más sencillo¦Plus simple¦手間を減らす
+233¦तैयारी से पैकिंग तक एक ही पार्टनर, इसलिए सप्लाई चेन और समय दोनों कम होते हैं।¦Un solo proveedor, de la preparación al embalaje: su cadena de suministro y sus plazos se acortan.¦Un seul partenaire, de la préparation à l'emballage : votre chaîne d'approvisionnement et vos délais raccourcissent.¦前処理から梱包まで一社で対応。調達の手間と納期が短くなります。
+234¦SVJ PVD कोटिंग¦Recubrimiento PVD de SVJ¦Revêtement PVD SVJ¦SVJのPVDコーティング
+235¦इलेक्ट्रोप्लेटिंग¦Galvanoplastia¦Galvanoplastie¦電気めっき
+236¦पाउडर कोट / पेंट¦Pintura en polvo / pintura¦Thermolaquage / peinture¦粉体塗装・塗装
+237¦खरोंच और घिसाव¦Rayado y desgaste¦Rayures et usure¦傷・摩耗
+238¦बेहतरीन¦Excelente¦Excellent¦とても強い
+239¦ठीक-ठाक¦Moderado¦Moyen¦普通
+240¦फीका और काला पड़ना¦Decoloración y deslustre¦Décoloration et ternissement¦色あせ・変色
+241¦रंग स्थिर¦Color estable¦Couleur stable¦色が安定
+242¦काला पड़ सकता है¦Puede deslustrarse¦Peut ternir¦変色することがある
+243¦फीका पड़ सकता है¦Puede decolorarse¦Peut fariner ou pâlir¦粉吹きや色あせがある
+244¦लुक¦Aspecto¦Aspect¦見た目
+245¦असली धातु की चमक¦Brillo metálico auténtico¦Véritable éclat métallique¦本物の金属光沢
+246¦धात्विक¦Metálico¦Métallique¦金属調
+247¦नक़ली धातु जैसा¦Imitación de metal¦Imitation métal¦金属風の色
+248¦बारीक डिज़ाइन¦Detalle fino¦Détails fins¦細かな模様
+249¦बरक़रार: परत कुछ माइक्रोन की¦Se conserva: micras de espesor¦Conservés : quelques microns¦数ミクロンなので残る
+250¦किनारों पर जमाव¦Se acumula en los bordes¦Accumulation sur les arêtes¦角に厚く付く
+251¦मोटी परत किनारे दबा देती है¦La capa gruesa suaviza los bordes¦La couche épaisse adoucit les arêtes¦厚い膜で角が鈍る
+252¦पर्यावरण¦Medio ambiente¦Environnement¦環境
+253¦सूखी, ज़हरीले बाथ नहीं¦En seco, sin baños tóxicos¦À sec, sans bains toxiques¦乾式、有毒な浴なし
+254¦केमिकल गंदा पानी¦Efluentes químicos¦Effluents chimiques¦化学排水が出る
+255¦VOC और ओवरस्प्रे¦COV y exceso de pulverización¦COV et brouillard de peinture¦VOCと飛散が出る
+256¦सजावटी फ़िनिशिंग तरीक़ों की सामान्य तुलना। असली नतीजा धातु, सतह की तैयारी और चुनी गई फ़िनिश पर निर्भर करता है।¦Comparación general de métodos de acabado decorativo. El rendimiento real depende del metal base, la preparación de la superficie y el acabado elegido.¦Comparaison générale des méthodes de finition décorative. Les performances réelles dépendent du métal de base, de la préparation et de la finition choisie.¦装飾仕上げの一般的な比較です。実際の性能は、素材、下地処理、選んだ仕上げによって変わります。

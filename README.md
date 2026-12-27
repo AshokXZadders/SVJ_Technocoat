@@ -19,3 +19,10 @@ Live at https://ashokxzadders.github.io/SVJ_Technocoat/
 - Where 3D isn't available, the globe on the home page shows a still instead: `assets/globe/still.webp` / `still-m.webp` (globe).
 - Figures: 5,895+ projects, 125+ team, 100+ brands, 100% client satisfaction, 2 chambers and 2018 match the old svjtechnocoat.com (checked Dec 2026). 16+ hotels and airports, 25 countries, 15+ finishes and 0.1 mm were not found on its main pages: confirm with the owner.
 - The opening picture (`assets/lobby/atrium*.webp`: large, `-s` medium, `-m` phones) is a lobby modelled in Blender. The crafts on it (laser cutting, fabrication, welding, tube bending, PVD) are the `CRAFTS` list in `build.py`; tapping one zooms the picture to `assets/lobby/zoom-*.webp` (`zoom-m-*` for phones), which must cover exactly the box given in the list. Label positions are `.t-laser` etc. in `site.css`. It is a visualisation, not a project photo: keep the note under the hotel names.
+
+## Languages
+- English (India) is the master in `build.py`. `en-us/ hi/ es/ fr/ ja/` are made from it by `python3 build.py`: never edit those folders by hand.
+- Translations: `build/i18n/a.txt b.txt c.txt`, one line each: `number¦Hindi¦Spanish¦French¦Japanese`; the English for each number is in `build/i18n/en.txt`. `{ }` marks the pen-hand accent. US spelling is done by rules in `build/i18n.py`.
+- After changing English text, change the same line in `en.txt` and its translations. The build prints `NOT TRANSLATED` for anything missing.
+- After changing Japanese text, run `PYTHONPATH=build python3 build/ja_fonts.py <node_modules>` so the font holds the new characters.
+- Enquiries sent from any language arrive in English with a "Website language" line.

@@ -829,3 +829,51 @@ h1:has(.serif):not(.atr-h),h2:has(.serif){padding-bottom:.2em}
 .f-word{font-size:8.5vw;line-height:1}
 @media (max-width:900px){.atr-h{font-size:clamp(40px,11.4vw,80px)}.scard .big{font-size:clamp(50px,17vw,130px)}.atr .tag b{font-size:10.5px;letter-spacing:.01em}.atr .tag span{padding:5px 8px 5px}}
 @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr)!important;gap:30px!important}}
+
+/* ---------- languages ---------- */
+.lang-btn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 4px;font-size:13px;font-weight:600;color:inherit;background:none;border:0;cursor:pointer;opacity:.9;white-space:nowrap}
+.lang-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.5}.lang-btn:hover{opacity:1}
+.top .top-r{gap:14px}
+.langs{position:fixed;z-index:65;min-width:190px;padding:8px;border-radius:18px;background:rgba(24,22,19,.97);color:#f3ece0;border:1px solid rgba(226,194,126,.35);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.langs[hidden]{display:none}
+.langs a{display:block;padding:11px 16px;border-radius:12px;font-size:15.5px}.langs a b{font-weight:500}
+.langs a:hover,.langs a:focus-visible{background:rgba(226,194,126,.16);outline:0}.langs a[aria-current]{color:var(--gold-l)}.langs a[aria-current]::after{content:"✓";float:right}
+.menu-langs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.menu-langs a{padding:9px 15px;border:1px solid rgba(239,233,223,.28);border-radius:99px;font-size:14.5px}.menu-langs a b{font-weight:500}.menu-langs a[aria-current]{border-color:var(--gold-l);color:var(--gold-l)}
+.langs a[lang=hi],.menu-langs a[lang=hi]{font-family:"Hindi Text",var(--sans)}
+@media (min-width:1101px){.top .top-r{max-width:300px}}
+@media (max-width:760px){.top .top-r{gap:8px}.lang-btn span{display:none}.lang-btn{width:36px;justify-content:center;padding:0}.top .pill{padding:10px 14px}}
+/* Hindi */
+:lang(hi){--sans:"Archivo","Hindi Text",system-ui,sans-serif;--disp:"Outfit","Hindi Head",system-ui,sans-serif;--tech:"SVJ Cut","Hindi Head",system-ui,sans-serif;--hand:"Hindi Hand","Allison",cursive;--mono:"JetBrains Mono","Hindi Text",monospace;--serif:"Hindi Head",serif}
+/* Japanese */
+:lang(ja){--sans:"Archivo","JA Text","Hiragino Sans","Noto Sans JP",sans-serif;--disp:"Outfit","JA Head",sans-serif;--tech:"SVJ Cut","JA Head",sans-serif;--hand:"JA Hand",cursive;--mono:"JetBrains Mono","JA Text",monospace;--serif:"JA Head",serif}
+:lang(es) .scard .big,:lang(fr) .scard .big{font-size:clamp(38px,6.1vw,112px)}
+:lang(hi) .scard .big{font-size:clamp(44px,7vw,124px);line-height:1.15}
+:lang(ja) .scard .big{font-size:clamp(56px,8.6vw,154px);line-height:1}
+@media (max-width:900px){:lang(es) .scard .big,:lang(fr) .scard .big{font-size:clamp(38px,12vw,96px)}:lang(hi) .scard .big{font-size:clamp(44px,14vw,110px)}}
+/* Hindi: letters hang from a top line and carry marks above and below, so everything needs more height and no squeezing */
+:lang(hi) :is(h1:not(.sr),h2,h3,.h-xl,.h-l,.h-m,.nums b,.facts b,.cl b,.pv-t b,.statement p.big,.quote,.menu nav a,.door h3,.br,.atr .tag b,.phero .crumb,.pgrid .crumb,.mega){letter-spacing:0}
+:lang(hi) :is(h1:not(.sr),h2){line-height:1.3}
+:lang(hi) :is(.h-xl){font-size:clamp(38px,5.6vw,98px)}:lang(hi) .h-l{font-size:clamp(33px,4.1vw,72px)}
+:lang(hi) :is(.serif,.h-xl .serif,.h-l .serif,.h-m .serif,.phero h1 .serif,.pgrid h1 .serif,.gg-h .serif,.contact h2 .serif,.st h3 .serif,.statement p.big .serif){font-size:1.06em;line-height:1.2;letter-spacing:0;-webkit-text-stroke:0}
+:lang(hi) .atr-h{font-size:clamp(36px,min(3.7vw,7.2vh),78px);line-height:1.25;max-width:11em}:lang(hi) .atr-h .serif{font-size:1.45em;line-height:1.25;margin:0;-webkit-text-stroke:0}
+:lang(hi) .kin .kw{padding-top:.08em;margin-top:.06em}:lang(hi) .kin .serif .kw{padding-top:.075em;margin-top:.055em}
+:lang(hi) .statement p.big{line-height:1.38;font-size:clamp(28px,3.7vw,60px);max-width:24ch}
+:lang(hi) .mega{font-size:19vw;line-height:1.25}:lang(hi) .br{font-size:13px;font-weight:600}:lang(hi) .door h3{line-height:1.35;font-weight:600}:lang(hi) .st h3{line-height:1.3}
+/* Japanese: full-width characters, breaks between words, a brush hand for the accent */
+:lang(ja) :is(h1:not(.sr),h2,h3,.h-xl,.h-l,.h-m,.cl b,.pv-t b,.statement p.big,.quote,.menu nav a,.door h3,.br,.atr .tag b,.phero .crumb,.pgrid .crumb,.mega,p,summary){letter-spacing:0;font-feature-settings:"palt";line-break:strict;word-break:auto-phrase}
+:lang(ja) :is(h1:not(.sr),h2){line-height:1.25}
+:lang(ja) .h-xl{font-size:clamp(34px,5.2vw,92px)}:lang(ja) .h-l{font-size:clamp(30px,3.9vw,68px)}
+:lang(ja) :is(.serif,.h-xl .serif,.h-l .serif,.h-m .serif,.phero h1 .serif,.pgrid h1 .serif,.gg-h .serif,.contact h2 .serif,.st h3 .serif,.statement p.big .serif){font-size:1.1em;line-height:1.12;letter-spacing:0;-webkit-text-stroke:.006em currentColor}
+:lang(ja) .atr-h{font-size:clamp(32px,min(3.5vw,6.8vh),74px);line-height:1.25;max-width:10em}:lang(ja) .atr-h .serif{font-size:1.75em;line-height:1.15;margin:.04em 0 0}
+:lang(ja) .kin .kw{padding-top:.14em;margin-top:.08em}:lang(ja) .kin .serif .kw{padding-top:.1em;margin-top:.07em}
+:lang(ja) .statement p.big{line-height:1.45;font-size:clamp(26px,3.4vw,56px);max-width:20em}
+:lang(ja) .mega{font-size:26vw;line-height:1.1}:lang(ja) .quote{font-size:clamp(24px,2.7vw,44px);line-height:1.4}
+:lang(hi) :is(h1,h2,h3,.statement p.big){word-spacing:.06em}:lang(hi) .serif{word-spacing:.12em}
+.pct{position:absolute;font-family:var(--sans)!important;font-weight:600!important;letter-spacing:0!important}
+:lang(es) .atr-h .serif,:lang(fr) .atr-h .serif{margin-bottom:.1em}
+@media (max-width:900px){:lang(es) .atr .tag b,:lang(fr) .atr .tag b{font-size:9.5px}:lang(hi) .atr .tag b{font-size:12px}:lang(ja) .atr .tag b{font-size:11px}
+:lang(hi) .atr-h{font-size:clamp(33px,9.4vw,66px)}:lang(ja) .atr-h{font-size:clamp(31px,8.9vw,62px)}:lang(es) .atr-h,:lang(fr) .atr-h{font-size:clamp(34px,9.8vw,70px)}:lang(es) .atr-h .serif,:lang(fr) .atr-h .serif{font-size:1.9em}}
+@media (max-width:480px){:is(:lang(es),:lang(fr)) :is(.t-pvd,.t-tube) span{white-space:normal;width:min-content;min-width:92px}}
+@media (max-width:600px){.vs{min-width:0!important;table-layout:fixed;width:100%}.vs :is(th,td){padding:12px 8px 12px 0!important;font-size:13px!important;overflow-wrap:anywhere;hyphens:auto}.vs :is(th,td):first-child{width:24%}.vs thead th{font-size:11px!important}}
+.top .pill,.lang-btn{white-space:nowrap}.menu.glass{background:rgba(20,18,16,.95)}
