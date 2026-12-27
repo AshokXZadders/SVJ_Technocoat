@@ -795,7 +795,7 @@ footer:hover .f-word{color:#2d2a25}
   .atr-panel{bottom:auto;top:calc(56.25vw - 24px);translate:0 -100%}
 }
 
-/* ---------- type: Outfit for headings and figures, Syncopate for labels and giant words, Allison pen hand for the accent, Archivo for reading ---------- */
+/* ---------- type: Outfit for headings, SVJ Cut (own sliced capitals) for labels, figures and giant words, Allison pen hand for the accent, Archivo for reading ---------- */
 /* the thin line over every heading word is wanted: keep it, and lift it clear of the pen-hand letters */
 .kin .kw{border-top:1px solid currentColor;padding-top:.2em;margin-top:.1em}
 .kin .serif .kw{padding-top:.082em;margin-top:.062em}
@@ -813,10 +813,19 @@ h1:has(.serif):not(.atr-h),h2:has(.serif){padding-bottom:.2em}
 .atr-h{font-size:clamp(44px,min(4.7vw,9vh),100px);max-width:9em}
 .atr-h .serif{display:block;font-size:2.05em;line-height:.72;margin:.02em 0 0 -.02em}
 .ap h2{font-weight:700;line-height:1.08}
-.br{font-family:var(--tech);font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
-.logo-word{font-family:var(--tech);font-size:11.5px;letter-spacing:.12em;font-weight:700}
-.scard .big{font-family:var(--tech);font-stretch:100%;font-weight:700;text-transform:uppercase;font-size:clamp(54px,9.4vw,164px);letter-spacing:-.07em;margin-left:-.03em}
-.mega{font-family:var(--tech);font-stretch:100%;font-weight:700;text-transform:uppercase;font-size:14.6vw;letter-spacing:-.07em;line-height:.95}
-.f-word{font-family:var(--tech);font-stretch:100%;font-weight:700;text-transform:uppercase;font-size:8.3vw;letter-spacing:-.07em}
-@media (max-width:900px){.atr-h{font-size:clamp(40px,11.4vw,80px)}.scard .big{font-size:clamp(50px,16vw,130px)}}
+/* SVJ Cut: capitals sliced like laser-cut metal. Labels, figures, service names and giant words */
+.br,.logo-word,.nums b,.door h3,.atr .tag b,.scard .big,.mega,.f-word,.marq-t span,.menu nav a,.phero .crumb,.pgrid .crumb,.rk-num b{font-family:var(--tech);font-stretch:100%;font-weight:400;text-transform:uppercase;letter-spacing:0}
+.br{font-size:12px;letter-spacing:.07em}
+.logo-word{font-size:15px;letter-spacing:.09em}
+.nums b{font-size:clamp(38px,4.7vw,80px);line-height:1}.nums-8 b{font-size:clamp(38px,4.5vw,78px)}
+.nums b sup{font-family:var(--disp);font-weight:700;text-transform:none;font-size:.42em;letter-spacing:0}
+.door h3{font-size:clamp(21px,1.62vw,28px);line-height:1.15;letter-spacing:.01em}
+.atr .tag b{font-size:13.5px;letter-spacing:.035em;line-height:1.35}
+.phero .crumb,.pgrid .crumb{font-size:12px;letter-spacing:.07em;opacity:.85}
+.marq-t span{letter-spacing:.01em}
+.menu nav a{font-size:clamp(25px,3.9vw,58px);line-height:1.2}
+.scard .big{font-size:clamp(56px,9.6vw,172px);line-height:.86;margin-left:-.02em}
+.mega{font-size:18.4vw;line-height:.95}
+.f-word{font-size:8.5vw;line-height:1}
+@media (max-width:900px){.atr-h{font-size:clamp(40px,11.4vw,80px)}.scard .big{font-size:clamp(50px,17vw,130px)}.atr .tag b{font-size:10.5px;letter-spacing:.01em}.atr .tag span{padding:5px 8px 5px}}
 @media (max-width:760px){.split{grid-template-columns:minmax(0,1fr)!important;gap:30px!important}}
