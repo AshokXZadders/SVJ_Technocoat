@@ -71,22 +71,22 @@ def head(title, desc, slug, schema=()):
 '''
 
 def header():
-    ICON = {p: '<circle cx="12" cy="12" r="3.6"/>' for p, _ in PAGES}   # compact bar: one dot per page
-    links = ''.join(f'<a href="{p}.html" data-page="{p}" data-label="{n}"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">{ICON[p]}</svg><span class="nt">{n}</span></a>' for p, n in PAGES[1:6])
+    links = ''.join(f'<a href="{p}.html" data-page="{p}">{n}</a>' for p, n in PAGES[1:5])
     menu = ''.join(f'<a href="{p}.html" data-page="{p}"><span>{i:02d}</span>{n}</a>' for i, (p, n) in enumerate(PAGES, 1))
-    return f'''<header class="top glass" id="top">
-  <a href="index.html" class="brand" aria-label="SVJ Technocoat home"><img class="logo-mark" src="assets/img/svj-mark.webp" alt="SVJ" width="72" height="45"><span class="logo-word">TECHNOCOAT</span></a>
+    return f'''<header class="top" id="top">
+  <a href="index.html" class="brand" aria-label="SVJ Technocoat home"><span class="logo-word">SVJ TECHNOCOAT</span></a>
   <nav class="nav" aria-label="Main">{links}</nav>
   <div class="top-r">
+    <a class="top-about" href="about.html" data-page="about">About</a>
     <button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langs" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>@@CODE@@</span></button>
     <a class="pill q" href="contact.html">Get a quote</a>
     <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">menu <i></i></button>
   </div>
 </header>
 <nav class="langs" id="langs" aria-label="Language" hidden>@@LANGS@@</nav>
-<div class="menu glass" id="menu" aria-hidden="true">
+<div class="menu" id="menu" aria-hidden="true">
   <img src="assets/img/svj-logo-full.webp" alt="SVJ Technocoat — We provide PVD coating services" style="position:absolute;top:22px;left:var(--pad);height:74px;width:auto">
-  <button class="pill close glass" id="closeBtn">close ✕</button>
+  <button class="pill close" id="closeBtn">close ✕</button>
   <nav>{menu}</nav>
   <div class="menu-langs">@@LANGS@@</div>
   <div class="menu-foot mono"><span>+91 96381 03000</span><span>contact@svjtechnocoat.com</span><span>Surat, Gujarat · since 2018</span></div>
@@ -141,7 +141,6 @@ def footer(scripts=()):
 <script src="assets/js/work.js"></script>
 <script src="assets/js/illus.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/glass.js"></script>
 <script src="assets/js/sheets.js"></script>
 <script src="assets/js/clients.js"></script>
 {extra}
@@ -241,19 +240,6 @@ def clients(theme='paper2', title='Where our finish <span class="serif g">lives.
 
 # ============================== HOME ==============================
 ring_pick = 'gal-139,gal-106,gal-157,gal-150,gal-61,gal-77,gal-110,gal-96,gal-66,gal-111,gal-104,gal-26,gal-145,gal-33'
-# opening: each craft is a spot in the lobby picture. Tap it and the picture zooms in to a close-up (assets/lobby/zoom-*.webp).
-# (key, craft, what it is, finish, swatch, text, close-up box in the wide picture x0,x1,y0,y1 in %, same in the phone picture)
-CRAFTS = [
- ('laser', 'Laser cutting', 'Jali screen', 'Black PVD', '#1d1c1e', 'Stainless sheet cut on our own fiber laser, so the pattern runs clean from one panel to the next.', (67.9, 82.9, 23.5, 38.5), (62.5, 90.5, 22.7, 49.3)),
- ('fab', 'SS fabrication', 'Spiral staircase', 'Rose gold PVD', '#c08a76', 'Cut, bent, welded and polished under one roof, then coated in one matching finish from top to bottom.', (26.96, 62.96, 44, 80), (7, 59, 47.3, 96.7)),
- ('weld', 'Welding &amp; polishing', 'Balcony railing', 'Gold PVD', '#c9a457', 'TIG welded, then ground and polished, so the joints are smooth before any colour goes on.', (51.2, 63.7, 36.25, 48.75), (15.5, 35.5, 43, 62)),
- ('tube', 'Tube bending', 'Luggage trolley', 'Gold PVD', '#c9a457', 'Stainless tube bent to the drawing, so every arch matches the next, piece after piece.', (28.68, 44.18, 70.75, 86.25), (0, 25, 68.12, 91.88)),
- ('pvd', 'PVD coating', 'Column cladding', 'Champagne gold PVD', '#d3b98f', 'Hairline steel, coloured inside our vacuum chambers. The colour won’t chip, fade or peel.', (55.9, 70.9, 52.5, 67.5), (48, 70, 54.55, 75.45)),
-]
-# hand-drawn pencil loops around each craft, one drawing per label (viewBox 0 0 100 100)
-LOOPS = ['M19.9 35.8C21.9 33.6 27.1 25.8 32.3 22.3C37.5 18.8 44.4 15.6 51.0 14.8C57.6 14.0 66.2 14.6 72.0 17.5C77.8 20.4 83.0 26.5 85.7 32.0C88.5 37.6 89.2 44.8 88.5 50.9C87.8 57.0 85.4 63.8 81.5 68.9C77.7 74.0 71.6 78.6 65.5 81.4C59.4 84.3 51.7 86.5 45.0 86.1C38.3 85.8 30.9 83.0 25.6 79.4C20.3 75.8 15.7 70.1 13.3 64.4C11.0 58.8 10.6 51.8 11.5 45.5C12.3 39.2 14.5 32.1 18.6 26.5C22.7 20.9 29.2 14.8 36.1 11.7C43.1 8.7 52.8 7.1 60.5 8.2C68.1 9.3 76.8 13.4 82.0 18.3C87.2 23.2 90.7 31.2 91.8 37.8C92.9 44.5 90.9 51.9 88.5 58.2C86.1 64.4 82.2 70.1 77.4 75.3C72.6 80.5 66.8 85.8 59.4 89.3C52.1 92.8 37.5 95.1 33.1 96.2', 'M72.4 18.6C75.1 21.3 84.6 28.7 88.5 34.7C92.3 40.8 95.3 48.3 95.4 54.9C95.4 61.5 92.7 68.9 88.7 74.3C84.6 79.6 77.9 84.9 71.0 87.1C64.1 89.3 54.6 89.1 47.3 87.5C39.9 85.8 32.4 81.5 27.0 77.2C21.6 72.8 17.3 66.9 14.6 61.2C12.0 55.6 10.7 49.3 11.0 43.4C11.3 37.4 12.6 30.5 16.3 25.7C20.0 20.9 26.7 16.5 33.3 14.5C39.8 12.5 48.7 12.0 55.8 13.6C62.9 15.2 70.6 19.5 76.0 24.0C81.3 28.5 85.7 34.9 87.9 40.8C90.1 46.6 90.6 53.5 89.3 59.2C88.0 64.9 84.6 71.0 80.1 74.7C75.5 78.4 68.3 80.9 62.1 81.6C55.9 82.4 48.4 81.2 42.8 79.0C37.2 76.8 31.9 72.3 28.5 68.3C25.2 64.3 23.5 57.0 22.5 54.8', 'M17.3 54.6C17.7 52.0 17.1 43.7 19.3 38.6C21.5 33.5 25.5 27.6 30.5 23.9C35.5 20.1 42.9 16.9 49.3 16.0C55.8 15.1 63.6 16.1 69.3 18.6C74.9 21.0 80.1 25.8 83.2 30.6C86.3 35.4 88.0 41.8 88.0 47.6C88.0 53.5 86.5 60.4 83.2 65.8C79.9 71.3 74.1 77.2 68.1 80.3C62.1 83.5 53.9 85.1 47.2 85.0C40.5 84.9 33.1 82.9 28.0 79.8C22.8 76.7 18.9 71.4 16.3 66.3C13.6 61.2 11.9 55.3 12.1 49.3C12.2 43.4 13.7 36.4 17.3 30.5C20.8 24.6 26.5 17.5 33.2 13.8C39.9 10.2 49.8 8.0 57.5 8.4C65.3 8.8 74.0 12.0 79.6 16.3C85.2 20.5 89.4 27.5 91.3 33.8C93.2 40.1 92.7 47.6 91.0 54.1C89.2 60.6 85.7 67.0 81.0 72.7C76.4 78.4 70.4 84.4 63.1 88.1C55.8 91.9 41.5 94.3 37.1 95.5', 'M40.6 14.7C44.2 14.7 55.7 12.5 62.1 14.6C68.6 16.6 75.3 22.1 79.3 27.2C83.4 32.3 85.6 39.3 86.4 45.4C87.2 51.4 86.3 58.1 84.0 63.6C81.6 69.1 77.4 74.4 72.4 78.4C67.4 82.5 60.7 86.8 53.8 87.9C46.9 88.9 37.8 87.8 31.2 84.8C24.6 81.9 18.1 75.9 14.1 70.0C10.1 64.1 7.3 56.2 7.3 49.4C7.2 42.6 10.0 34.9 13.8 29.2C17.7 23.5 23.9 18.4 30.4 15.3C36.8 12.2 45.3 10.1 52.5 10.7C59.8 11.3 68.1 14.8 73.8 19.1C79.5 23.3 84.2 29.9 86.9 36.1C89.6 42.3 90.5 49.6 89.9 56.2C89.3 62.9 87.4 70.5 83.3 76.2C79.2 81.9 72.6 87.1 65.2 90.6C57.8 94.1 48.2 97.8 38.9 97.4C29.7 96.9 14.6 89.5 9.8 87.9', 'M36.9 19.8C40.1 19.1 49.9 15.4 56.3 15.7C62.7 16.1 70.2 18.4 75.2 21.9C80.1 25.4 84.1 31.4 85.9 36.8C87.7 42.1 87.5 48.6 86.1 54.0C84.8 59.4 81.7 64.9 77.9 69.3C74.1 73.7 68.9 78.0 63.2 80.5C57.5 82.9 50.1 84.5 43.7 84.1C37.3 83.7 30.0 81.4 24.8 78.1C19.6 74.7 14.9 69.3 12.4 63.8C9.9 58.4 8.9 51.5 9.8 45.5C10.8 39.6 13.9 33.0 18.1 28.0C22.2 22.9 28.4 18.1 35.0 15.3C41.5 12.5 50.1 10.4 57.1 11.2C64.2 11.9 72.2 15.4 77.3 19.6C82.3 23.8 85.8 30.4 87.5 36.2C89.2 42.0 88.7 48.5 87.3 54.2C85.9 59.8 83.0 65.3 79.2 70.2C75.4 75.0 70.6 80.4 64.5 83.5C58.5 86.5 50.7 88.2 42.9 88.6C35.2 88.9 25.8 88.7 18.1 85.6C10.4 82.4 0.2 72.3 -3.3 69.6']
-lead_tags = ''.join(f'<button type="button" class="tag t-{k}" data-zoom="{k}" data-w="{",".join(map(str, w))}" data-m="{",".join(map(str, m))}"><svg class="pcl" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="{LOOPS[i]}"/></svg><span><b>{t}</b><em>{o}</em></span></button>' for i, (k, t, o, f, c, x, w, m) in enumerate(CRAFTS))
-lead_panel = '<div class="atr-panel" id="atrPanel" role="dialog" aria-label="Close-up" aria-hidden="true" inert>' + ''.join(f'<div class="ap" data-k="{k}"><p class="ap-n">{i} / {len(CRAFTS)}</p><h2 tabindex="-1">{t}</h2><p class="ap-f"><i style="background:{c}"></i>{o}, {f[0].lower() + f[1:] if not f.startswith("PVD") else f}</p><p class="ap-t">{x}</p></div>' for i, (k, t, o, f, c, x, w, m) in enumerate(CRAFTS, 1)) + '<div class="ap-nav"><button type="button" data-step="-1" aria-label="Previous craft">←</button><button type="button" data-step="1" aria-label="Next craft">→</button><button type="button" class="ap-x" data-close>Back to the lobby</button></div></div>'
 reel_pick = 'gal-127,gal-147,gal-153,gal-134,gal-70,gal-116,gal-149,gal-23,gal-117,gal-42'
 stack = [
     ('COAT', 'PVD coating', 'chamber', 'Metal is vaporised in our two large-volume vacuum chambers and settles on your product as a colour that won\'t chip, fade or peel. Gold, rose gold, black, bronze, rainbow and 15+ more.', 'pvd-coating.html'),
@@ -274,29 +260,21 @@ doors = [
 doors_html = ''.join(f'<a class="door rv" href="{p}.html"><div class="art"><div data-illus="{il}"></div></div><h3>{t}</h3><p>{d}</p><span class="go">Explore <span>→</span></span></a>' for p, il, t, d in doors)
 
 home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication with PVD Coating, Surat', 'PVD coating service provider in Surat, Gujarat: PVD coating job work, SS fabrication with PVD coating, designer SS partitions and panels, PVD coated SS profiles and sheets, and customized stainless steel furniture for hotel projects. ISO 9001:2015.', 'index') + header() + f'''
-<section class="atr" id="lead" data-theme="dark" data-edge="28,24,19">
-  <div class="atr-bg">
-    <div class="atr-stage">
-      <picture><source media="(max-width:900px)" srcset="assets/lobby/atrium-m.webp" width="1080" height="1305"><img srcset="assets/lobby/atrium-s.webp 1920w, assets/lobby/atrium.webp 3200w" sizes="max(100vw,178vh)" src="assets/lobby/atrium-s.webp" width="1920" height="1080" fetchpriority="high" alt="A tall hotel lobby under a glass roof, with a rose gold spiral staircase, a full-height black jali screen, champagne gold columns and a gold balcony."></picture>
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4.5 0 3.55" result="g"/><feComposite in="d" in2="g" operator="in"/></filter></svg>
-      {lead_tags}
-    </div>
-  </div>
-  {lead_panel}
-  <div class="wrap atr-copy">
-    <h1 class="atr-h lead-in">PVD coating &amp; architectural <span class="serif">metalwork.</span></h1>
-    <p class="atr-p lead-in">We laser cut, bend, weld, polish and PVD coat stainless steel under one roof in Surat, for contractors building hotels, airports and retail.</p>
-    <div class="atr-cta lead-in"><a class="btn goldb" href="pvd-coating.html#finList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM6 9V5h12v4M9 13h6"/></svg>Request samples</a><a class="btn ghost" href="projects.html">View landmark projects <span class="arr">→</span></a></div>
-    <ul class="atr-facts lead-in"><li>5,895+ projects delivered</li><li>16+ landmark hotels &amp; airports</li><li>25 countries served</li><li>ISO 9001:2015</li></ul>
+<section class="rs" id="lead" data-theme="light" data-edge="239,237,233">
+  <picture class="rs-pic"><source media="(max-width:900px),(max-aspect-ratio:1/1)" srcset="assets/lead/steel-m.webp" width="1290" height="1720"><img srcset="assets/lead/steel-s.webp 1920w, assets/lead/steel.webp 3840w" sizes="max(100vw,178vh)" src="assets/lead/steel-s.webp" width="1920" height="1080" fetchpriority="high" alt="Five pieces of steel hang side by side, raw at the top and coloured by PVD lower down: a laser-cut jali sheet bent into a chair in gold, a round pipe in gold and a square pipe in rose gold with laser-cut patterns and the same bend, a C-patti in bronze and a T-patti in black."></picture>
+  <div class="wrap rs-copy">
+    <h1 class="rs-h lead-in">Raw steel.<br>Cut. Bent. <span class="serif">Turned gold.</span></h1>
+    <p class="rs-p lead-in">We laser cut, bend, weld, polish and PVD coat stainless steel under one roof in Surat, for contractors building hotels, airports and retail.</p>
   </div>
 </section>
-<section class="lead floor" data-theme="light" data-edge="239,233,223" aria-label="Where our work is installed">
+<section class="lead floor" data-theme="light" data-edge="239,237,233" aria-label="Where our work is installed">
   <div class="wrap">
     <div class="lead-at"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
-    <p class="floor-note">The lobby in the picture is our own 3D visualisation.</p>
+    <ul class="rs-facts"><li>5,895+ projects delivered</li><li>16+ landmark hotels &amp; airports</li><li>25 countries served</li><li>ISO 9001:2015</li></ul>
+    <p class="floor-note">The pieces in the picture are our own 3D visualisation.</p>
   </div>
 </section>
-<section class="gg" id="gg" data-theme="light" data-edge="239,233,223" aria-label="The gold globe">
+<section class="gg" id="gg" data-theme="light" data-edge="239,237,233" aria-label="The gold globe">
   <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
   <canvas aria-label="An armillary globe built from thousands of small photographs of SVJ projects. From a distance it reads as gold; the left third is drawn as a pencil sketch. Tap a spot to look closer."></canvas>
   <div class="gg-ui">
@@ -361,7 +339,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
 ], 'dark')}
 {films('brand,pvd,laser')}
 {cta()}
-''' + footer(('lead.js', '<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script>',))
+''' + footer(('<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script>',))
 
 # ============================== PVD ==============================
 fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frames, railings, fittings and hospitality interiors.'),

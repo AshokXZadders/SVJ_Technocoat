@@ -41,7 +41,7 @@ function headerState() {
   if (!top) return;
   let cur = null;
   for (const s of themed) { const r = s.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) { cur = s; break; } }
-  top.classList.toggle('on-light', !!cur && cur.dataset.theme === 'light');
+  top.classList.toggle('on-light', scrollY > 40 || (!!cur && cur.dataset.theme === 'light'));   // the solid bar is always off white
   top.classList.toggle('scrolled', scrollY > 40);
 }
 
@@ -367,19 +367,13 @@ if (!('onpagereveal' in window) && !reduce) {
 onScroll();
 })();
 
-/* compact menu bar: page names stay visible at the top of a page; scrolling down shrinks the bar to logo + dots,
-   scrolling up, hover or keyboard focus opens it again */
+/* header: out of the way while reading down, back as soon as you scroll up */
 (() => {
-  const top = document.getElementById('top'); if (!top) return;
-  const wide = matchMedia('(min-width:1101px)'); let t, hov, last = scrollY;
-  const atTop = () => scrollY < innerHeight * .5;
-  const arm = ms => { clearTimeout(t); t = setTimeout(() => { if (wide.matches && !atTop() && !top.matches(':hover,:focus-within')) top.classList.add('mini'); }, ms); };
-  const open = () => { clearTimeout(t); t = 0; top.classList.remove('mini'); };
+  const top = document.getElementById('top'); if (!top) return; let last = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY, d = y - last; if (Math.abs(d) < 8) return; last = y;
-    if (atTop() || d < 0) open(); else if (!top.classList.contains('mini')) arm(120);
+    const o = document.getElementById('langs'); top.classList.toggle('away', d > 0 && y > innerHeight * .6 && (!o || o.hidden));
   }, { passive: true });
-  top.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; hov = setTimeout(open, 450); });   // a quick pass over the dots keeps it compact
-  top.addEventListener('pointerleave', () => { clearTimeout(hov); arm(1400); });
-  top.addEventListener('focusin', open); top.addEventListener('focusout', () => arm(1400));
 })();
+/* opening: soft entrance for the words */
+{ const rs = document.querySelector('.rs'); if (rs) requestAnimationFrame(() => rs.classList.add('in')); }
