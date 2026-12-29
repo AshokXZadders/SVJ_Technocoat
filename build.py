@@ -232,7 +232,7 @@ def clients(theme='paper2', title='Where our finish <span class="serif g">lives.
     item = lambda n, c, k: f'<li class="cl{" wide" if len(c) > 30 else ""}"><b class="{k}">{n}</b>' + (f'<em>{c}</em>' if c else '<em>&nbsp;</em>') + '</li>'
     row = lambda L, d: f'<div class="cl-wrap"><div class="cl-row {d}"><ul class="cl-t">{"".join(item(*x) for x in L)}</ul><ul class="cl-t" aria-hidden="true">{"".join(item(*x) for x in L)}</ul></div></div>'
     return f'''<section class="sec {theme} clients" data-theme="light" aria-label="Clients">
-  <div class="wrap head-row cl-head"><div class="cl-sky" data-illus="tools" data-vb="0 0 900 320" aria-label="Line drawing of fitting tools: set square, spirit level, measuring tape, compass and Allen key"></div><div><span class="br rv">clients</span><h2 class="h-l rv" style="margin-top:16px">{title}</h2></div><p class="muted rv" style="max-width:34ch">Hotels, airports and brands across India, plus private homes we can't name. A few of the places our work stands today.</p></div>
+  <div class="wrap head-row cl-head"><div class="cl-sky" data-illus="tools" aria-label="Line drawing of fitting tools: set square, spirit level, measuring tape, compass and Allen key"></div><div><span class="br rv">clients</span><h2 class="h-l rv" style="margin-top:16px">{title}</h2></div><p class="muted rv" style="max-width:34ch">Hotels, airports and brands across India, plus private homes we can't name. A few of the places our work stands today.</p></div>
   {row(CLIENTS_A, "l")}
   {row(CLIENTS_B, "r")}
   <p class="wrap cl-foot rv"><span class="br">+ many private residences and individual clients</span></p>
@@ -387,7 +387,7 @@ pvd = head('PVD Coating Services & Job Work in Surat — Gold, Rose Gold, Antiqu
   <div><span class="br rv">the idea</span><h2 class="h-l rv" style="margin-top:16px">Not paint. <span class="serif">Not plating.</span></h2>
     <p class="lede muted rv" style="margin-top:24px">PVD bonds to the metal itself, so it won't chip, flake or tarnish like paint or electroplating. It's also a dry process, with no toxic chromium baths and no chemical waste.</p>
     <div class="chip-row rv" style="margin-top:28px"><span>Stainless steel</span><span>Brass</span><span>Other vacuum-compatible metals</span><span>Mirror · satin · hairline</span></div></div>
-  <div class="rv" data-illus="chamber" aria-label="Illustration: an operator loading parts into a PVD vacuum chamber"></div>
+  <div class="rv" data-illus="chamber" aria-label="Drawing: a PVD vacuum chamber with its door open and parts hanging inside"></div>
 </div></section>
 <section class="sec paper2" data-theme="light" id="finList"><div class="wrap">
   <div class="head-row"><div><span class="br rv">sample board</span><h2 class="h-l rv" style="margin-top:16px">Real steel. <span class="serif">Pick your samples.</span></h2></div><p class="muted rv" style="max-width:40ch">These plates are photographed from our own sample board. Tap the ones you like and ask for them on WhatsApp.</p></div>
@@ -435,7 +435,7 @@ FURN_FAQ = [
 furn = head('Customized Stainless Steel Furniture with PVD Coating — Hotels & Restaurants | SVJ Technocoat', 'Customized stainless steel furniture with PVD coating: tables, consoles, chairs, bar stools and hotel vanity frames, plus furniture PVD job work. Luxury hospitality metal furniture made in Surat.', 'steel-furniture', [svc_ld('PVD coated stainless steel furniture', 'steel-furniture', 'Made-to-order stainless steel furniture, fabricated and PVD coated in Surat.'), crumb_ld('Steel furniture', 'steel-furniture'), faq_ld(FURN_FAQ)]) + header() + \
     phero('Steel <span class="serif">furniture.</span>', 'Steel furniture', 'Consoles, dining tables, chairs, bar stools and beds in stainless steel, cut, bent, welded, polished and PVD-coated under one roof.', 'assets/img/steel-furniture.jpg', 'A gold PVD console with a laser-cut jali front, a black chrome chair and a rose gold stool', pos='50% 75%') + f'''
 <section class="sec paper" data-theme="light"><div class="wrap split">
-  <div class="rv" data-illus="furniture" aria-label="Illustration: a cantilever chair, side table and arc lamp"></div>
+  <div class="rv" data-illus="furniture" aria-label="Drawing: a chair bent from one steel sheet and a round side table"></div>
   <div><span class="br rv">made to order</span><h2 class="h-l rv" style="margin-top:16px">Your design, <span class="serif">our workshop.</span></h2>
     <p class="lede muted rv" style="margin-top:24px">Send a drawing, a reference photo or just an idea. We build it in stainless steel and finish it in the PVD colour you choose, for furniture brands, showrooms, hotels, architects and homes.</p>
     <div class="furn-pts rv" style="margin-top:34px;border-color:var(--ink)">
@@ -487,7 +487,7 @@ laser = head('Custom Laser Cutting & PVD Coating — Designer SS Partitions, Pan
 </div></section>
 {gallery('screens', 'screens-work', 'Cut, then <span class="serif">coloured.</span>', 'Laser-cut screens and panels from the SVJ gallery.', 'paper2', 14, False)}
 <section class="sec paper" data-theme="light"><div class="wrap split" style="align-items:center">
-  <div class="rv" data-illus="welder" aria-label="Illustration: a welder in full gear TIG-welding a frame"></div>
+  <div class="rv" data-illus="welder" aria-label="Drawing: a TIG torch welding the corner of a steel frame"></div>
   <div><span class="br rv">SS fabrication</span><h2 class="h-l rv" style="margin-top:16px">Built to the <span class="serif">drawing.</span></h2>
     <p class="lede muted rv" style="margin-top:24px">End-to-end stainless steel fabrication, heavy and architectural: railings, pillars, cladding, display systems, frames and custom metalwork, welded, finished and PVD-coated in one place.</p>
     <div class="rv" data-illus="bender" aria-label="Illustration: a CNC tube bending machine" style="margin-top:30px;max-width:420px"></div></div>

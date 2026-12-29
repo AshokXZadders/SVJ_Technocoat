@@ -107,7 +107,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .stack-side .pct{font-family:var(--mono);font-size:13px;color:var(--gold);margin-left:6px;vertical-align:super}
 .scard{position:sticky;top:calc(100px + var(--i) * 34px);min-height:min(68vh,620px);margin-bottom:12vh;border:1px solid rgba(25,24,20,.28);background:var(--paper2);border-radius:6px;padding:clamp(22px,3vw,40px);
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,3vw,40px);box-shadow:0 -20px 50px -30px rgba(0,0,0,.3);transform-origin:50% 0}
-.scard:nth-child(even){background:#ddd4c5}
+.scard:nth-child(even){background:#dcdad4}
 .scard .big{font-size:clamp(84px,14vw,240px);font-weight:800;font-stretch:118%;letter-spacing:-.06em;line-height:.8}
 .scard .sub{font-family:var(--mono);font-size:12.5px;color:var(--ink3);margin-bottom:16px}
 .scard p{font-size:clamp(16px,1.3vw,19px);color:var(--ink2);max-width:40ch;margin-top:20px}
@@ -116,19 +116,25 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .scard a.more{display:inline-flex;gap:10px;margin-top:26px;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px}
 @media (max-width:900px){.stack-wrap{grid-template-columns:1fr}.stack-side{position:static}.scard{grid-template-columns:1fr;top:calc(80px + var(--i) * 20px);min-height:auto}}
 
-/* ---------- illustrations (gold line art) ---------- */
-.illus svg{overflow:visible}
-.illus .s{vector-effect:non-scaling-stroke;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.illus .f{fill:var(--gold);stroke:none;opacity:.92}
-.illus .f2{fill:var(--gold-l);stroke:none;opacity:.55}
-.illus .k{fill:currentColor;stroke:none}
-.illus .s,.illus .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease)}
-.illus.in .s{stroke-dashoffset:0}
-.illus .f,.illus .f2,.illus .k{opacity:0;transition:opacity .9s .9s}
-.illus.in .f{opacity:.92}.illus.in .f2{opacity:.55}.illus.in .k{opacity:1}
-.illus .spark{animation:spark 1.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
-@keyframes spark{50%{opacity:.25;transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){.illus .s{stroke-dashoffset:0}.illus .f,.illus .k{opacity:1}}
+/* ---------- illustrations: workshop drawings (build/illus_gen.py) ---------- */
+.illus svg{display:block;width:100%;height:auto;overflow:visible}
+.illus path{vector-effect:non-scaling-stroke;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.illus .t{stroke-width:1;opacity:.8}
+.illus .h{stroke:#b07f26;stroke-width:1.6}
+.illus .g,.illus .c{stroke:#b98f3c;stroke-width:1.1}
+.illus .c{stroke-dasharray:14 4 3 4}
+.illus .r{stroke:#e5521f;stroke-width:1.8}
+.illus .gr{stroke-width:1;opacity:.1}
+.illus .d{fill:#b98f3c}
+.illus text{font-family:var(--mono);fill:#7a5a1f}
+.scard .art,.scard .art .illus{width:100%}
+@media (min-width:901px){.scard{grid-template-columns:minmax(0,1fr) minmax(0,1.22fr)}.scard .art{align-items:flex-end}.scard .art svg{max-height:54vh}.scard .big{position:relative;z-index:1}}
+:is(.dark,.forest,.ox) .illus{--gx:#e2c27e}:is(.dark,.forest,.ox) .illus :is(.g,.c,.h){stroke:var(--gx)}:is(.dark,.forest,.ox) .illus :is(text,.d){fill:var(--gx)}
+.illus :is(.s,.t,.h,.g,.r){stroke-dasharray:2.4;stroke-dashoffset:2.4;transition:stroke-dashoffset 2.6s cubic-bezier(.35,.1,.3,1)}
+.illus .h{transition-delay:.7s}.illus .g{transition-delay:1.2s;transition-duration:1.2s}.illus .r{transition-delay:1.7s;transition-duration:.6s}
+.illus :is(.c,.d,text){opacity:0;transition:opacity .7s 1.9s}
+.illus.in :is(.s,.t,.h,.g,.r){stroke-dashoffset:0}.illus.in :is(.c,.d,text){opacity:1}
+@media (prefers-reduced-motion:reduce){.illus :is(.s,.t,.h,.g,.r){stroke-dashoffset:0;transition:none}.illus :is(.c,.d,text){opacity:1;transition:none}}
 
 /* ---------- numbers ---------- */
 .nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line-d)}

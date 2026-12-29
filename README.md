@@ -9,7 +9,7 @@ Live at https://ashokxzadders.github.io/SVJ_Technocoat/
 | `assets/css/base.css`, `assets/css/site.css` | Design system: ink & off-white sections, gold accents, components |
 | `assets/js/site.js` | Shared behaviour: 3D work carousel, stacking cards, horizontal reel, gallery filters + photo viewer, films, finish library, count-ups, cursor, page transitions, WhatsApp quote form |
 | `assets/js/work.js` | **Gallery data** — add/remove photos and videos here (file path on svjtechnocoat.com, category, caption, size) |
-| `assets/js/illus.js` | Gold line illustrations (chamber, laser, bender, welder, furniture) that draw themselves on scroll |
+| `assets/js/illus.js` | Workshop drawings (chamber, laser, bender, welder, furniture, tools) that draw themselves on scroll. Made by `build/illus_gen.py`; change that file and run it |
 | `assets/js/making.js`, `assets/js/laser.js` | Scroll animations: "From tube to chair" and laser cutting |
 | `assets/img/` | Blender renders + SVJ logo |
 
