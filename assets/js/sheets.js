@@ -68,7 +68,8 @@
       if (prev.dataset.padBase === undefined) prev.dataset.padBase = getComputedStyle(prev).paddingBottom;
       prev.style.paddingBottom = ''; prev.style.setProperty('--sheet-clear', '0px');
       const need = over + (+pk.dataset.lift || 0) + 16, r = prev.getBoundingClientRect();
-      if (hasSticky(prev) || hasText(prev, r.bottom - need - 6, r.bottom + 1))
+      if (prev.dataset.under !== undefined) prev.style.setProperty('--sheet-clear', Math.round(need) + 'px');   // its picture may run on under the sheets
+      else if (hasSticky(prev) || hasText(prev, r.bottom - need - 6, r.bottom + 1))
         { prev.style.paddingBottom = `calc(${prev.dataset.padBase} + ${Math.round(need)}px)`; prev.style.setProperty('--sheet-clear', Math.round(need) + 'px'); }   // --sheet-clear: for layers pinned to the bottom of a fixed-height section
     });
   }

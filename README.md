@@ -16,7 +16,7 @@ Live at https://ashokxzadders.github.io/SVJ_Technocoat/
 ## Good to know
 - Gallery photos (112, WebP, max 1400 px) live in `assets/work/`, named from the old upload path (`2026/06/gal-139.jpeg` → `2026-06-gal-139.webp`). Only the catalogue PDF still links to svjtechnocoat.com.
 - The quote form needs only a name and phone. It opens WhatsApp (+91 96381 03000) or the visitor's email app with the enquiry pre-filled — no server needed.
-- Where 3D isn't available, the globe on the home page shows a still instead: `assets/globe/still.webp` / `still-m.webp` (globe).
+- "Drawn first. Finished in PVD." on the home page: `build/table_gen.py` makes the drawing and scroll effect (`assets/js/drawn.js`); the finished table and room are one Blender picture, `assets/table/table.webp` (`-m` for phones), with the room fading into the page colour. The chair in it is a public domain (CC0) model, "Sheen Chair" from the Khronos glTF sample assets.
 - Figures: 5,895+ projects, 125+ team, 100+ brands, 100% client satisfaction, 2 chambers and 2018 match the old svjtechnocoat.com (checked Dec 2026). 16+ hotels and airports, 25 countries, 15+ finishes and 0.1 mm were not found on its main pages: confirm with the owner.
 - The opening picture (`assets/lead/steel*.webp`: large, `-s` medium, `-m` phones) is modelled in Blender: a laser-cut jali sheet bent into a chair, a round and a square pipe with laser-cut bands, a C-patti and a T-patti, each going from raw steel to its PVD colour. It is a visualisation, not a project photo: keep the note under the hotel names. Its background is the site's off white, so keep `--paper` (#efede9) and the picture in step.
 

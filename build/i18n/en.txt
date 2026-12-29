@@ -39,10 +39,10 @@
 38¦25 countries served
 39¦installed at
 40¦The lobby in the picture is our own 3D visualisation.
-41¦Drawn first. {Finished in gold.}
-42¦Every ring of this globe is built from our own work: thousands of photographs of pieces we have made. Look closer.
+41¦Drawn first. {Finished in PVD.}
+42¦Your drawing goes in. The finished piece comes out of the same workshop.
 43¦sketch
-44¦gold, made of our projects
+44¦side table in black PVD, our own 3D visualisation
 45¦tap the globe to look closer
 46¦every tile is a real SVJ project
 47¦step back
@@ -157,8 +157,8 @@
 156¦Previous craft
 157¦Next craft
 158¦Where our work is installed
-159¦The gold globe
-160¦An armillary globe built from thousands of small photographs of SVJ projects. From a distance it reads as gold; the left third is drawn as a pencil sketch. Tap a spot to look closer.
+159¦From drawing to finished piece
+160¦A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room
 161¦A PVD gold cantilever chair, marble side table and arc floor lamp against a deep green wall
 162¦About SVJ Technocoat
 163¦Illustration: PVD coating

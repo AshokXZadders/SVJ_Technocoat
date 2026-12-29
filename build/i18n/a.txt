@@ -39,10 +39,10 @@
 38¦25 देशों में सप्लाई¦25 países atendidos¦25 pays servis¦25か国に納入
 39¦यहाँ लगा है हमारा काम¦instalado en¦installé chez¦納入先
 40¦तस्वीर में दिख रही लॉबी हमारा अपना 3D चित्रण है।¦El vestíbulo de la imagen es una visualización 3D propia.¦Le hall de l'image est notre propre visualisation 3D.¦画像のロビーは当社が制作した3Dイメージです。
-41¦पहले स्केच। {फिर सोने की चमक।}¦Primero el dibujo. {Después, el oro.}¦D'abord le dessin. {Ensuite, l'or.}¦まず描く。{金で仕上げる。}
-42¦इस ग्लोब का हर घेरा हमारे अपने काम से बना है: हमारे बनाए पीस की हज़ारों तस्वीरें। पास से देखिए।¦Cada anillo de este globo está hecho con nuestro propio trabajo: miles de fotografías de piezas que hemos fabricado. Mire de cerca.¦Chaque anneau de ce globe est fait de notre propre travail : des milliers de photos de pièces que nous avons réalisées. Regardez de plus près.¦この地球儀の輪は、当社が作った製品の写真数千枚でできています。近くでご覧ください。
+41¦पहले स्केच। {फिर PVD फ़िनिश।}¦Primero el dibujo. {Después, el PVD.}¦D'abord le dessin. {Ensuite, le PVD.}¦まず描く。{PVDで仕上げる。}
+42¦आपकी ड्रॉइंग अंदर जाती है। तैयार पीस उसी वर्कशॉप से बाहर आता है।¦Entra su dibujo. La pieza terminada sale del mismo taller.¦Votre dessin entre. La pièce finie sort du même atelier.¦図面をお預かりし、完成品まで同じ工場で仕上げます。
 43¦स्केच¦boceto¦croquis¦スケッチ
-44¦गोल्ड, हमारे प्रोजेक्ट से बना¦oro, hecho con nuestros proyectos¦or, composé de nos projets¦当社の施工事例でできた金
+44¦ब्लैक PVD में साइड टेबल, हमारा अपना 3D विज़ुअल¦mesa auxiliar en PVD negro, visualización 3D propia¦table d’appoint en PVD noir, notre propre visualisation 3D¦ブラックPVDのサイドテーブル(自社3Dイメージ)
 45¦पास से देखने के लिए ग्लोब पर टैप करें¦toque el globo para acercarse¦touchez le globe pour zoomer¦地球儀をタップして拡大
 46¦हर टाइल SVJ का असली प्रोजेक्ट है¦cada mosaico es un proyecto real de SVJ¦chaque vignette est un vrai projet SVJ¦一枚一枚がSVJの実際の施工事例です
 47¦पीछे जाएँ¦volver atrás¦reculer¦戻る
@@ -157,8 +157,8 @@
 156¦पिछला काम¦Oficio anterior¦Métier précédent¦前の技術
 157¦अगला काम¦Oficio siguiente¦Métier suivant¦次の技術
 158¦जहाँ हमारा काम लगा है¦Dónde está instalado nuestro trabajo¦Où notre travail est installé¦納入先
-159¦सुनहरा ग्लोब¦El globo dorado¦Le globe d'or¦金の地球儀
-160¦SVJ के प्रोजेक्ट की हज़ारों छोटी तस्वीरों से बना ग्लोब। दूर से यह सुनहरा दिखता है; बायाँ तिहाई हिस्सा पेंसिल स्केच है। पास से देखने के लिए टैप करें।¦Esfera armilar hecha con miles de pequeñas fotografías de proyectos de SVJ. De lejos se ve dorada; el tercio izquierdo es un boceto a lápiz. Toque un punto para acercarse.¦Sphère armillaire faite de milliers de petites photos de projets SVJ. De loin, elle paraît dorée ; le tiers gauche est un croquis au crayon. Touchez un point pour zoomer.¦SVJの施工事例の小さな写真数千枚でできた天球儀。遠くからは金色に見え、左の3分の1は鉛筆のスケッチです。タップすると拡大します。
+159¦ड्रॉइंग से तैयार पीस तक¦Del dibujo a la pieza terminada¦Du dessin à la pièce finie¦図面から完成品まで
+160¦लेज़र-कट स्टार जाली बेस वाली गोल साइड टेबल: पहले नाप के साथ वर्कशॉप ड्रॉइंग, फिर धूप वाले कमरे में ब्लैक PVD फ़िनिश में¦Mesa auxiliar redonda con base de celosía de estrellas cortada a láser: primero como plano de taller con medidas, después terminada en PVD negro en una sala soleada¦Table d’appoint ronde à base en jali étoilé découpé au laser : d’abord en dessin d’atelier coté, puis finie en PVD noir dans une pièce ensoleillée¦レーザーカットの星形ジャリ脚の丸いサイドテーブル。寸法入りの図面から、日の差す部屋に置かれたブラックPVDの完成品へ
 161¦गहरी हरी दीवार के आगे गोल्ड PVD कैंटिलीवर कुर्सी, मार्बल साइड टेबल और आर्क लैंप¦Silla cantilever con PVD oro, mesa auxiliar de mármol y lámpara de arco ante una pared verde oscuro¦Chaise cantilever PVD or, table d'appoint en marbre et lampe arc devant un mur vert foncé¦深緑の壁の前に置かれたゴールドPVDのカンチレバーチェア、大理石のサイドテーブル、アークランプ
 162¦SVJ Technocoat के बारे में¦Sobre SVJ Technocoat¦À propos de SVJ Technocoat¦SVJ Technocoatについて
 163¦चित्र: PVD कोटिंग¦Ilustración: recubrimiento PVD¦Illustration : revêtement PVD¦イラスト:PVDコーティング

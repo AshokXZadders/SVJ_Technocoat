@@ -274,19 +274,20 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
     <p class="floor-note">The pieces in the picture are our own 3D visualisation.</p>
   </div>
 </section>
-<section class="gg" id="gg" data-theme="light" data-edge="239,237,233" aria-label="The gold globe">
-  <div class="gg-bg" aria-hidden="true"><div class="gg-glow"></div></div>
-  <canvas aria-label="An armillary globe built from thousands of small photographs of SVJ projects. From a distance it reads as gold; the left third is drawn as a pencil sketch. Tap a spot to look closer."></canvas>
-  <div class="gg-ui">
-    <div>
-      <span class="br">svj technocoat · surat</span>
-      <h2 class="gg-h">Drawn first. <span class="serif g">Finished in gold.</span></h2>
-      <p class="gg-sub">Every ring of this globe is built from our own work: thousands of photographs of pieces we have made. Look closer.</p>
+<section class="df" id="df" data-under data-theme="light" data-edge="239,237,233" aria-label="From drawing to finished piece">
+  <div class="df-in">
+    <div class="df-st illus">
+      <svg class="df-dr" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
+      <picture><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/table-m.webp"><img src="assets/table/table.webp" width="2000" height="2000" loading="lazy" decoding="async" alt="A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room"></picture>
+      <i class="df-line" aria-hidden="true"></i>
     </div>
-    <div class="gg-legend"><span><i></i>sketch</span><span><i class="g"></i>gold, made of our projects</span><span class="gg-hint">tap the globe to look closer</span></div>
+    <div class="df-tx">
+      <span class="br">svj technocoat · surat</span>
+      <h2 class="df-h">Drawn first. <span class="serif g">Finished in PVD.</span></h2>
+      <p class="df-sub">Your drawing goes in. The finished piece comes out of the same workshop.</p>
+    </div>
+    <p class="df-cap">side table in black PVD, our own 3D visualisation</p>
   </div>
-  <p class="gg-cap">every tile is a real SVJ project</p>
-  <button class="gg-back" type="button">← step back</button>
 </section>
 <section class="reel" id="reel" data-theme="dark">
   <div class="reel-stick">
@@ -339,7 +340,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
 ], 'dark')}
 {films('brand,pvd,laser')}
 {cta()}
-''' + footer(('<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script><script type="module" src="assets/js/gglobe.js"></script>',))
+''' + footer(('<script src="assets/js/drawn.js"></script>',))
 
 # ============================== PVD ==============================
 fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frames, railings, fittings and hospitality interiors.'),
