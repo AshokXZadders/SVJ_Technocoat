@@ -434,14 +434,11 @@ footer:hover .f-word{color:#2d2a25}
 .df-h{font-size:clamp(38px,4.8vw,104px);line-height:.95;letter-spacing:-.045em;margin-top:16px}
 .df-h .serif{display:block;color:#94702c;margin-top:.08em}
 .df-sub{margin-top:clamp(14px,2.4vh,26px);max-width:30ch;color:var(--ink2);font-size:clamp(15px,1.2vw,18px);line-height:1.5}
-.df-cap{position:absolute;z-index:2;left:var(--pad);bottom:calc(clamp(14px,3vh,30px) + var(--sheet-clear,0px));font:400 11px/1.4 var(--mono);color:var(--ink3)}
 @media (max-width:900px),(max-aspect-ratio:6/5){
  .df{height:180svh}
  .df-st{--w:min(112vw,59svh);left:50%;top:auto;bottom:32svh;transform:translate(-50%,50%)}
  .df-tx{top:clamp(76px,11svh,130px);transform:none;right:var(--pad)}.df-h{font-size:clamp(38px,11.4vw,84px)}.df-sub{max-width:34ch}
- .df-cap{bottom:calc(8px + var(--sheet-clear,0px));font-size:10px;max-width:46vw;opacity:var(--cap,1)}
 }
-@media (max-width:900px) and (max-height:700px){.df-cap{display:none}}
 @media (prefers-reduced-motion:reduce){.df{height:100svh}}
 
 /* ---------- opening: a contractor-scale first screen ---------- */
@@ -624,7 +621,6 @@ footer:hover .f-word{color:#2d2a25}
 .floor.lead{display:block;min-height:0;padding:clamp(26px,4.4vh,44px) 0 calc(clamp(34px,6vh,60px) + 22svh)}
 .floor.lead::before{display:none}
 .floor .lead-at{border-top:0;padding-top:0}
-.floor-note{margin-top:12px;font-size:14px;color:var(--ink2)}
 @media (max-width:900px),(max-aspect-ratio:1/1){
   .rs{height:auto;background:var(--paper);padding-top:66px}
   .rs-pic{display:block;position:relative;height:min(128vw,62svh);min-height:340px}

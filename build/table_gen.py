@@ -55,7 +55,7 @@ JS="""/* SVJ Technocoat: "Drawn first". A workshop drawing that turns into the f
     const p = still ? .5 : Math.min(1, Math.max(0, -r.top / (r.height - vh))), w = st.offsetWidth, left = st.getBoundingClientRect().left;
     const t = still ? 0 : Math.min(1, Math.max(0, (p - .06) / .8)), a = innerWidth - left + 12, b = w * .04, x = still ? w / 2 : a + (b - a) * (t * t * (3 - 2 * t));
     st.style.setProperty('--x', x.toFixed(1) + 'px'); st.style.setProperty('--lo', still ? 1 : Math.min(1, t * 12, (1 - t) * 9).toFixed(2));
-    sec.style.setProperty('--cap', still ? 0 : Math.max(0, t * 9 - 8).toFixed(2)); st.style.setProperty('--dr', still ? 1 : Math.min(1, (1 - t) * 9).toFixed(2));
+    st.style.setProperty('--dr', still ? 1 : Math.min(1, (1 - t) * 9).toFixed(2));
   }
   const ask = () => { q = q || requestAnimationFrame(step); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); step();

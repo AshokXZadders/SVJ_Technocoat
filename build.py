@@ -271,14 +271,13 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
   <div class="wrap">
     <div class="lead-at"><span class="br">installed at</span><span class="lead-names">Taj Hotels · Marriott · Grand Hyatt · Fairmont · Radisson · Holiday Inn Express · Delhi Airport · Navi Mumbai Airport</span></div>
     <ul class="rs-facts"><li>5,895+ projects delivered</li><li>16+ landmark hotels &amp; airports</li><li>25 countries served</li><li>ISO 9001:2015</li></ul>
-    <p class="floor-note">The pieces in the picture are our own 3D visualisation.</p>
   </div>
 </section>
 <section class="df" id="df" data-under data-theme="light" data-edge="239,237,233" aria-label="From drawing to finished piece">
   <div class="df-in">
     <div class="df-st illus">
       <svg class="df-dr" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-      <picture><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/table-m.webp"><img src="assets/table/table.webp" width="2000" height="2000" loading="lazy" decoding="async" alt="A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room"></picture>
+      <picture><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/table-m.webp?v=2"><img src="assets/table/table.webp?v=2" width="2000" height="2000" loading="lazy" decoding="async" alt="A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room"></picture>
       <i class="df-line" aria-hidden="true"></i>
     </div>
     <div class="df-tx">
@@ -286,7 +285,6 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
       <h2 class="df-h">Drawn first. <span class="serif g">Finished in PVD.</span></h2>
       <p class="df-sub">Your drawing goes in. The finished piece comes out of the same workshop.</p>
     </div>
-    <p class="df-cap">side table in black PVD, our own 3D visualisation</p>
   </div>
 </section>
 <section class="reel" id="reel" data-theme="dark">
@@ -297,7 +295,6 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
     </div>
   </div>
 </section>
-{old('hero').replace('<h1 class="word"', '<p class="word"').replace('</span></span></h1>', '</span></span></p>').replace('<section class="hero" id="hero" data-theme="dark" data-name="">', '<section class="hero" id="hero" data-theme="dark">')}
 {old('statement').replace(' data-name="— what we do"', '')}
 <section class="sec paper2 stack-sec" id="stack" data-theme="light">
   <div class="wrap stack-wrap">
