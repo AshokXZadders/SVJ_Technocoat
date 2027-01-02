@@ -267,3 +267,10 @@
 716¦कच्चा स्टील।~कटा। मुड़ा। {सुनहरा हुआ।}¦Acero en bruto.~Cortado. Curvado. {Hecho oro.}¦Acier brut.~Découpé. Cintré. {Changé en or.}¦ただの鋼を~切る。曲げる。{金に変える。}
 717¦तस्वीर में दिखाए गए पीस हमारा अपना 3D विज़ुअलाइज़ेशन हैं।¦Las piezas de la imagen son una visualización 3D nuestra.¦Les pièces de l’image sont notre propre visualisation 3D.¦画像の作品は当社制作の3Dイメージです。
 718¦साथ-साथ लटके स्टील के पाँच पीस, ऊपर कच्चा स्टील और नीचे PVD रंग: कुर्सी की तरह मुड़ी लेज़र-कट जाली शीट गोल्ड में, लेज़र डिज़ाइन और उसी मोड़ वाला गोल पाइप गोल्ड में और चौकोर पाइप रोज़ गोल्ड में, C-पट्टी ब्रॉन्ज़ में और T-पट्टी ब्लैक में।¦Cinco piezas de acero colgadas una junto a otra, en bruto arriba y con color PVD abajo: una chapa con celosía cortada con láser y curvada como una silla en oro, un tubo redondo en oro y otro cuadrado en oro rosa con dibujos cortados con láser y la misma curva, un perfil en C en bronce y un perfil en T en negro.¦Cinq pièces d’acier suspendues côte à côte, brutes en haut et colorées par PVD en bas : une tôle ajourée au laser et cintrée en forme de chaise en or, un tube rond en or et un tube carré en or rose découpés au laser avec le même cintrage, un profilé en C en bronze et un profilé en T en noir.¦並んで吊られた5つの鋼材。上は素地、下はPVDの色。レーザーで透かし模様を切り椅子の形に曲げたゴールドの板、レーザー模様と同じ曲げのゴールドの丸パイプとローズゴールドの角パイプ、ブロンズのC形材、ブラックのT形材。
+719¦सैटिन गोल्ड PVD¦PVD oro satinado¦PVD or satiné¦サテンゴールドPVD
+720¦शैंपेन ब्रास PVD¦PVD latón champán¦PVD laiton champagne¦シャンパンブラスPVD
+721¦टाइटेनियम गोल्ड PVD¦PVD oro titanio¦PVD or titane¦チタンゴールドPVD
+722¦पोर्टल फ़्रेम¦Marcos del pórtico¦Cadres du portique¦ポータル枠
+723¦रिसेप्शन काउंटर¦Mostrador de recepción¦Comptoir de réception¦受付カウンター
+724¦दीवार की पट्टियाँ¦Molduras de pared¦Moulures murales¦壁の見切り
+725¦हमारे फ़िनिश देखें¦Ver nuestros acabados¦Voir nos finitions¦仕上げを見る

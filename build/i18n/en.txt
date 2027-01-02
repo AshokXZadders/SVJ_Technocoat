@@ -39,10 +39,10 @@
 38¦25 countries served
 39¦installed at
 40¦The lobby in the picture is our own 3D visualisation.
-41¦Drawn first. {Finished in PVD.}
-42¦Your drawing goes in. The finished piece comes out of the same workshop.
+41¦Architectural steel, {finished in PVD.}
+42¦Order a sample box
 43¦sketch
-44¦side table in black PVD, our own 3D visualisation
+44¦Request engineering quote
 45¦tap the globe to look closer
 46¦every tile is a real SVJ project
 47¦step back
@@ -157,8 +157,8 @@
 156¦Previous craft
 157¦Next craft
 158¦Where our work is installed
-159¦From drawing to finished piece
-160¦A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room
+159¦PVD finishes in a hotel reception
+160¦Hotel reception seen through tall bronze-gold metal portals, with a metal-topped counter and metal wall trims
 161¦A PVD gold cantilever chair, marble side table and arc floor lamp against a deep green wall
 162¦About SVJ Technocoat
 163¦Illustration: PVD coating
@@ -717,3 +717,10 @@
 716¦Raw steel.~Cut. Bent. {Turned gold.}
 717¦The pieces in the picture are our own 3D visualisation.
 718¦Five pieces of steel hang side by side, raw at the top and coloured by PVD lower down: a laser-cut jali sheet bent into a chair in gold, a round pipe in gold and a square pipe in rose gold with laser-cut patterns and the same bend, a C-patti in bronze and a T-patti in black.
+719¦Satin Gold PVD
+720¦Champagne Brass PVD
+721¦Titanium Gold PVD
+722¦Portal frames
+723¦Reception counter
+724¦Wall trims
+725¦See our finishes

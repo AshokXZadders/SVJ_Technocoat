@@ -273,19 +273,10 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
     <ul class="rs-facts"><li>5,895+ projects delivered</li><li>16+ landmark hotels &amp; airports</li><li>25 countries served</li><li>ISO 9001:2015</li></ul>
   </div>
 </section>
-<section class="df" id="df" data-under data-theme="light" data-edge="239,237,233" aria-label="From drawing to finished piece">
-  <div class="df-in">
-    <div class="df-st illus">
-      <svg class="df-dr" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-      <div class="df-zm"><div class="df-pic"><picture><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/table-m.webp?v=3"><img src="assets/table/table.webp?v=3" width="2000" height="2000" loading="lazy" decoding="async" alt="A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room"></picture><picture class="df-cl"><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/close-m.webp?v=1"><img src="assets/table/close.webp?v=1" width="2500" height="2300" loading="lazy" decoding="async" alt=""></picture></div></div>
-      <i class="df-line" aria-hidden="true"></i>
-    </div>
-    <div class="df-tx">
-      <span class="br">svj technocoat · surat</span>
-      <h2 class="df-h">Drawn first. <span class="serif g">Finished in PVD.</span></h2>
-      <p class="df-sub">Your drawing goes in. The finished piece comes out of the same workshop.</p>
-    </div>
-  </div>
+<section class="hp" id="hp" data-under data-theme="dark" data-edge="16,15,13" aria-label="PVD finishes in a hotel reception">
+  <div class="hp-ph"><img src="assets/work/2026-06-gal-144.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Hotel reception seen through tall bronze-gold metal portals, with a metal-topped counter and metal wall trims"><button type="button" class="hp-dot" style="left:84.6%;top:47%" aria-expanded="false" aria-controls="hp0" aria-label="Satin Gold PVD"></button><div class="hp-tag" id="hp0" style="right:18.4%;top:calc(47% + 10px)"><b>Satin Gold PVD</b><span>Portal frames</span><a href="pvd-coating.html#finList">See our finishes <span class="arr">→</span></a></div><button type="button" class="hp-dot" style="left:49%;top:63.6%" aria-expanded="false" aria-controls="hp1" aria-label="Champagne Brass PVD"></button><div class="hp-tag" id="hp1" style="left:52%;top:calc(63.6% + 10px)"><b>Champagne Brass PVD</b><span>Reception counter</span><a href="pvd-coating.html#finList">See our finishes <span class="arr">→</span></a></div><button type="button" class="hp-dot" style="left:69.3%;top:37%" aria-expanded="false" aria-controls="hp2" aria-label="Titanium Gold PVD"></button><div class="hp-tag" id="hp2" style="right:33.7%;top:calc(37% + 10px)"><b>Titanium Gold PVD</b><span>Wall trims</span><a href="pvd-coating.html#finList">See our finishes <span class="arr">→</span></a></div></div>
+  <div class="hp-tx"><h2 class="df-h">Architectural steel, <span class="serif g">finished in PVD.</span></h2>
+    <div class="cta-row"><a class="btn goldb" href="pvd-coating.html#finList">Order a sample box</a><a class="btn" href="contact.html">Request engineering quote</a></div></div>
 </section>
 <section class="reel" id="reel" data-theme="dark">
   <div class="reel-stick">
@@ -337,7 +328,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
 ], 'dark')}
 {films('brand,pvd,laser')}
 {cta()}
-''' + footer(('<script src="assets/js/drawn.js"></script>',))
+''' + footer()
 
 # ============================== PVD ==============================
 fins = [('#d9b46a', 'Gold', 'Our signature. Warm yellow gold for furniture frames, railings, fittings and hospitality interiors.'),

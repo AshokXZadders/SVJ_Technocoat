@@ -231,6 +231,16 @@ $$('[data-films]').forEach(box => {
   set(0, false);
 });
 
+/* ---------- hotel reception: gold dots open the finish names ---------- */
+const hp = $('#hp');
+if (hp) {
+  const dots = $$('.hp-dot', hp), tags = $$('.hp-tag', hp);
+  const open = i => dots.forEach((d, k) => { d.setAttribute('aria-expanded', k === i); tags[k].classList.toggle('on', k === i); });
+  dots.forEach((d, i) => { d.addEventListener('click', e => { e.stopPropagation(); open(i); }); d.addEventListener('pointerenter', e => e.pointerType === 'mouse' && open(i)); });
+  hp.addEventListener('click', e => { if (!e.target.closest('.hp-tag')) open(-1); });
+  addEventListener('keydown', e => e.key === 'Escape' && open(-1));
+}
+
 /* ---------- sample board: pick plates, ask for them on WhatsApp ---------- */
 const board = $('#board');
 if (board) {
