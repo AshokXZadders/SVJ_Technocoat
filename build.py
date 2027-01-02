@@ -277,7 +277,7 @@ home = head('SVJ Technocoat — PVD Coating Service Provider & SS Fabrication wi
   <div class="df-in">
     <div class="df-st illus">
       <svg class="df-dr" viewBox="0 0 1000 1000" aria-hidden="true"></svg>
-      <picture><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/table-m.webp?v=2"><img src="assets/table/table.webp?v=2" width="2000" height="2000" loading="lazy" decoding="async" alt="A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room"></picture>
+      <div class="df-zm"><div class="df-pic"><picture><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/table-m.webp?v=3"><img src="assets/table/table.webp?v=3" width="2000" height="2000" loading="lazy" decoding="async" alt="A round side table with a laser-cut star jali base, first as a workshop drawing with sizes, then finished in black PVD in a sunlit room"></picture><picture class="df-cl"><source media="(max-width:900px),(max-aspect-ratio:6/5)" srcset="assets/table/close-m.webp?v=1"><img src="assets/table/close.webp?v=1" width="2500" height="2300" loading="lazy" decoding="async" alt=""></picture></div></div>
       <i class="df-line" aria-hidden="true"></i>
     </div>
     <div class="df-tx">

@@ -44,7 +44,7 @@ JS="""/* SVJ Technocoat: "Drawn first". A workshop drawing that turns into the f
    Made by build/table_gen.py: change that file, not this one. */
 (() => {
   const sec = document.getElementById('df'); if (!sec) return;
-  const st = sec.querySelector('.df-st'), svg = sec.querySelector('.df-dr'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const st = sec.querySelector('.df-st'), zm = sec.querySelector('.df-zm'), inn = sec.querySelector('.df-in'), svg = sec.querySelector('.df-dr'), still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let g = ''; for (let i = 50; i < 1000; i += 50) g += `M${i} 40V960M40 ${i}H960`;
   svg.innerHTML = `<path class="gr" d="${g}"/>%s`;
   svg.querySelectorAll('.s,.t,.g').forEach(p => p.setAttribute('pathLength', '1'));
@@ -53,9 +53,16 @@ JS="""/* SVJ Technocoat: "Drawn first". A workshop drawing that turns into the f
   function step() {
     q = 0; const r = sec.getBoundingClientRect(), vh = innerHeight; if (r.bottom < -50 || r.top > vh + 50) return;
     const p = still ? .5 : Math.min(1, Math.max(0, -r.top / (r.height - vh))), w = st.offsetWidth, left = st.getBoundingClientRect().left;
-    const t = still ? 0 : Math.min(1, Math.max(0, (p - .06) / .8)), a = innerWidth - left + 12, b = w * .04, x = still ? w / 2 : a + (b - a) * (t * t * (3 - 2 * t));
+    const t = still ? 0 : Math.min(1, Math.max(0, (p - .03) / .47)), a = innerWidth - left + 12, b = w * .04, x = still ? w / 2 : t >= 1 ? -w : a + (b - a) * (t * t * (3 - 2 * t));
     st.style.setProperty('--x', x.toFixed(1) + 'px'); st.style.setProperty('--lo', still ? 1 : Math.min(1, t * 12, (1 - t) * 9).toFixed(2));
     st.style.setProperty('--dr', still ? 1 : Math.min(1, (1 - t) * 9).toFixed(2));
+    // then the view moves in on the jali. 1.9 units = the width of the drawing; X, Y are measured from its middle
+    let e = still ? 0 : Math.min(1, Math.max(0, (p - .56) / .32)); e = e * e * (3 - 2 * e);
+    const u = w / 1.9, tall = innerWidth <= 900 || innerWidth / vh < 1.2, W = innerWidth, sx = .5 * W, sy = .5 * vh, X = 0, Y = .16;
+    const Z = Math.max(1, (tall ? Math.min(1.9 * W, 1.3 * vh) : Math.min(1.14 * W, 2200)) / u), k = Math.pow(Z, e), m = Z > 1 ? (k - 1) / (Z - 1) : 0;
+    const mid = st.getBoundingClientRect(), cx = mid.left + mid.width / 2, my = mid.top - inn.getBoundingClientRect().top + mid.height / 2;
+    zm.style.transform = e ? `translate(${((sx - cx - X * u * Z) * m).toFixed(1)}px,${((sy - my - Y * u * Z) * m).toFixed(1)}px) scale(${k.toFixed(4)})` : '';
+    sec.style.setProperty('--t1', Math.max(0, 1 - e * 3.2).toFixed(2));
   }
   const ask = () => { q = q || requestAnimationFrame(step); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); addEventListener('load', ask); step();
